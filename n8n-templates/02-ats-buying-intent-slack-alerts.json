@@ -1,0 +1,107 @@
+{
+  "name": "Daily ATS Buying-Intent Hiring Alerts (Greenhouse, Lever & Ashby)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "node-daily-schedule",
+      "name": "Daily 9AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lafa800~b2b-ats-buying-intent-jobs/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"boards\": [\n    \"greenhouse:anthropic\",\n    \"ashby:linear\",\n    \"lever:zoox\"\n  ],\n  \"maxJobsPerBoard\": 25,\n  \"keywordFilter\": [\"Snowflake\", \"Salesforce\", \"Kubernetes\", \"AI\", \"Account Executive\"],\n  \"onlyWithSalary\": false,\n  \"postedWithinDays\": 7,\n  \"includeFullDescription\": false\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "node-apify-ats-feed",
+      "name": "Apify: Multi-ATS Buying-Intent Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300],
+      "notes": "Set Header Auth credential: Name=Authorization, Value=Bearer YOUR_APIFY_TOKEN"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-ok",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ok",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-filter-valid-jobs",
+      "name": "Filter: Active Matching Roles",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "m1",
+              "name": "alertMarkdown",
+              "value": "={{ `*${$json.companyName}* (${$json.atsProvider}) is hiring *${$json.title}* [${$json.seniorityLevel} | ${$json.departmentCategory}]\\nTech Intent: ${($json.techSignals || []).join(', ') || 'N/A'}\\nSalary: ${$json.salaryMin ? $json.salaryCurrency + ' ' + $json.salaryMin + '-' + $json.salaryMax : 'Not disclosed'}\\nApply: ${$json.jobUrl}` }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-format-slack",
+      "name": "Format Buying-Intent Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1000, 300],
+      "notes": "Connect this node to Slack, Discord, Microsoft Teams, or HubSpot."
+    }
+  ],
+  "connections": {
+    "Daily 9AM Trigger": {
+      "main": [[{ "node": "Apify: Multi-ATS Buying-Intent Jobs", "type": "main", "index": 0 }]]
+    },
+    "Apify: Multi-ATS Buying-Intent Jobs": {
+      "main": [[{ "node": "Filter: Active Matching Roles", "type": "main", "index": 0 }]]
+    },
+    "Filter: Active Matching Roles": {
+      "main": [[{ "node": "Format Buying-Intent Alert", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

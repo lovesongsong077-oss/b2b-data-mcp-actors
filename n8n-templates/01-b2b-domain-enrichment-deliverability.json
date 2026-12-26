@@ -1,0 +1,112 @@
+{
+  "name": "B2B Domain Contact, Tech Stack & Deliverability Enrichment (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "enrich-b2b-domains",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "node-webhook-trigger",
+      "name": "Webhook: Receive Domains",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lafa800~b2b-domain-contact-tech-verifier/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"targets\": {{ JSON.stringify($json.body?.targets || [\"apify.com\", \"linear.app\", \"stripe.com\"]) }},\n  \"maxContactPages\": 2,\n  \"checkAiReadiness\": true,\n  \"concurrency\": 10\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "node-apify-domain-audit",
+      "name": "Apify: B2B Domain & DMARC Auditor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300],
+      "notes": "Set Header Auth credential: Name=Authorization, Value=Bearer YOUR_APIFY_TOKEN"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-billable",
+              "leftValue": "={{ $json.billable }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cond-score",
+              "leftValue": "={{ $json.deliverabilityScore }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "node-filter-high-quality",
+      "name": "Filter: High-Deliverability Leads (>=70)",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "a1", "name": "domain", "value": "={{ $json.domain }}", "type": "string" },
+            { "id": "a2", "name": "companyName", "value": "={{ $json.companyName }}", "type": "string" },
+            { "id": "a3", "name": "primaryEmail", "value": "={{ ($json.emails || [])[0] || '' }}", "type": "string" },
+            { "id": "a4", "name": "emailProvider", "value": "={{ $json.emailProvider }}", "type": "string" },
+            { "id": "a5", "name": "deliverabilityScore", "value": "={{ $json.deliverabilityScore }}", "type": "number" },
+            { "id": "a6", "name": "techStack", "value": "={{ ($json.techStack || []).join(', ') }}", "type": "string" },
+            { "id": "a7", "name": "hasLlmsTxt", "value": "={{ $json.hasLlmsTxt }}", "type": "boolean" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-format-crm",
+      "name": "Format CRM-Ready Lead Row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Webhook: Receive Domains": {
+      "main": [[{ "node": "Apify: B2B Domain & DMARC Auditor", "type": "main", "index": 0 }]]
+    },
+    "Apify: B2B Domain & DMARC Auditor": {
+      "main": [[{ "node": "Filter: High-Deliverability Leads (>=70)", "type": "main", "index": 0 }]]
+    },
+    "Filter: High-Deliverability Leads (>=70)": {
+      "main": [[{ "node": "Format CRM-Ready Lead Row", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "updatedAtUtc": "2026-12-26T17:39:57Z",
+  "actors": [
+    {
+      "date_utc": "2026-12-26",
+      "sku": "SKU-1",
+      "actor_slug": "lafa800/b2b-domain-contact-tech-verifier",
+      "is_public": true,
+      "is_listed": "",
+      "days_since_launch": 0,
+      "total_users": 1,
+      "u7": 0,
+      "u30": 0,
+      "runs_total": 2,
+      "runs_30d_total": 0,
+      "runs_30d_succeeded": 0,
+      "runs_30d_failed": 0,
+      "fail_rate_30d_pct": 0.0,
+      "review_count": 0,
+      "review_rating": 0.0,
+      "pricing_model": "PAY_PER_EVENT",
+      "signal": "YELLOW",
+      "action_note": "Day 0: u30=0"
+    },
+    {
+      "date_utc": "2026-12-26",
+      "sku": "SKU-3",
+      "actor_slug": "lafa800/b2b-ats-buying-intent-jobs",
+      "is_public": true,
+      "is_listed": "",
+      "days_since_launch": 0,
+      "total_users": 1,
+      "u7": 0,
+      "u30": 0,
+      "runs_total": 2,
+      "runs_30d_total": 0,
+      "runs_30d_succeeded": 0,
+      "runs_30d_failed": 0,
+      "fail_rate_30d_pct": 0.0,
+      "review_count": 0,
+      "review_rating": 0.0,
+      "pricing_model": "PAY_PER_EVENT",
+      "signal": "YELLOW",
+      "action_note": "Day 0: u30=0"
+    }
+  ],
+  "redAlerts": []
+}

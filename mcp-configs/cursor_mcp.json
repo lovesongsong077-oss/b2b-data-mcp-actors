@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "b2b-domain-auditor": {
+      "url": "https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier",
+      "headers": {
+        "Authorization": "Bearer ${env:APIFY_TOKEN}"
+      }
+    },
+    "b2b-ats-intent-jobs": {
+      "url": "https://mcp.apify.com?tools=lafa800/b2b-ats-buying-intent-jobs",
+      "headers": {
+        "Authorization": "Bearer ${env:APIFY_TOKEN}"
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "End-to-End B2B Outbound Pipeline: ATS Buying Intent -> Domain & DMARC Verification",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "node-manual-trigger",
+      "name": "Manual / Scheduled Run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lafa800~b2b-ats-buying-intent-jobs/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"boards\": [\n    \"greenhouse:anthropic\",\n    \"ashby:linear\",\n    \"lever:zoox\"\n  ],\n  \"maxJobsPerBoard\": 10,\n  \"keywordFilter\": [\"Python\", \"Sales\", \"AI\"],\n  \"postedWithinDays\": 30\n}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "node-step1-ats",
+      "name": "Step 1: Pull Hiring Intent (SKU-3)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const domainMap = { anthropic: 'anthropic.com', linear: 'linear.app', zoox: 'zoox.com' };\nconst seen = new Set();\nconst targets = [];\nfor (const item of $input.all()) {\n  const slug = (item.json.boardSlug || '').toLowerCase();\n  if (!slug || item.json.status !== 'ok') continue;\n  const domain = domainMap[slug] || `${slug}.com`;\n  if (!seen.has(domain)) {\n    seen.add(domain);\n    targets.push(domain);\n  }\n}\nreturn [{ json: { targets } }];"
+      },
+      "id": "node-extract-domains",
+      "name": "Deduplicate Target Domains",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lafa800~b2b-domain-contact-tech-verifier/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"targets\": {{ JSON.stringify($json.targets) }},\n  \"maxContactPages\": 2,\n  \"checkAiReadiness\": true\n}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "node-step2-domain",
+      "name": "Step 2: Verify Contacts, Tech & DMARC (SKU-1)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 300]
+    }
+  ],
+  "connections": {
+    "Manual / Scheduled Run": {
+      "main": [[{ "node": "Step 1: Pull Hiring Intent (SKU-3)", "type": "main", "index": 0 }]]
+    },
+    "Step 1: Pull Hiring Intent (SKU-3)": {
+      "main": [[{ "node": "Deduplicate Target Domains", "type": "main", "index": 0 }]]
+    },
+    "Deduplicate Target Domains": {
+      "main": [[{ "node": "Step 2: Verify Contacts, Tech & DMARC (SKU-1)", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

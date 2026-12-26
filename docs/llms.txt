@@ -1,0 +1,36 @@
+# B2B Data & Buying-Intent MCP Toolkit
+
+> Two lightweight, zero-browser, Pay-Per-Event Apify Actors engineered for AI agents (MCP), Clay, n8n, and RevOps pipelines: (1) B2B domain contact, 35+ web & DNS-TXT tech stack, and MX/SPF/DMARC deliverability auditing; (2) unified Greenhouse, Lever, and Ashby buying-intent job feed with bare-slug auto-discovery and pre-billing filtering.
+
+## Hosted MCP Endpoint
+
+- Combined MCP Server URL: `https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier,lafa800/b2b-ats-buying-intent-jobs`
+- Authentication: OAuth via Apify MCP or `Authorization: Bearer <APIFY_TOKEN>`
+
+## Tool 1: B2B Domain Contact, Tech Stack & Email Deliverability Auditor
+
+- Actor ID: `lafa800/b2b-domain-contact-tech-verifier`
+- Store Page: https://apify.com/lafa800/b2b-domain-contact-tech-verifier
+- MCP Endpoint: `https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier`
+- Pricing (Pay-Per-Event): `$0.00035` per valid `domain-audited` event (`$0.35 / 1,000 domains`) + `$0.00005` Actor start. Invalid, NXDOMAIN, and dead domains emit `billable: false` at `$0.00`.
+- Zero-config input: `{}` runs a 3-domain live showcase (`apify.com`, `linear.app`, `stripe.com`).
+- Inputs: `targets` (array of domains, URLs, or emails), `maxContactPages` (0-5, default 2), `checkAiReadiness` (bool, default true), `concurrency` (1-30, default 10), `requestTimeoutSecs` (3-30, default 10).
+- Outputs: `domain`, `status`, `billable`, `companyName`, `websiteUrl`, `emails`, `phones`, `socialLinks`, `techStack`, `dnsVerifiedSaas`, `emailProvider`, `hasMx`, `mxRecords`, `hasSpf`, `spfStrictness`, `hasDmarc`, `dmarcPolicy`, `isDisposableDomain`, `deliverabilityScore` (0-100), `deliverabilityTier` (`high|medium|low|undeliverable`), `hasLlmsTxt`.
+
+## Tool 2: B2B Buying-Intent ATS Jobs Feed (Greenhouse, Lever & Ashby)
+
+- Actor ID: `lafa800/b2b-ats-buying-intent-jobs`
+- Store Page: https://apify.com/lafa800/b2b-ats-buying-intent-jobs
+- MCP Endpoint: `https://mcp.apify.com?tools=lafa800/b2b-ats-buying-intent-jobs`
+- Pricing (Pay-Per-Event): `$0.00030` per matched `job-extracted` event (`$0.30 / 1,000 jobs`) + `$0.00005` Actor start. Server-side filters run BEFORE billing; empty or 404 boards emit `billable: false` at `$0.00`.
+- Zero-config input: `{}` runs a live 3-ATS showcase (`greenhouse:anthropic`, `ashby:linear`, `lever:zoox`).
+- Inputs: `boards` (array of `provider:slug`, full ATS URLs, or bare company slugs with concurrent auto-discovery), `maxJobsPerBoard` (default 10), `keywordFilter` (string array), `remoteOnly` (bool), `onlyWithSalary` (bool), `postedWithinDays` (int), `includeFullDescription` (bool).
+- Outputs: `status`, `billable`, `atsProvider`, `boardSlug`, `companyName`, `jobId`, `title`, `department`, `departmentCategory`, `seniorityLevel`, `location`, `workplaceType`, `isRemote`, `salaryMin`, `salaryMax`, `salaryCurrency`, `salaryInterval`, `techSignals` (40+ enterprise SaaS/cloud buying-intent tags), `publishedAt`, `jobUrl`, `applyUrl`, `descriptionSnippet`.
+
+## Workflow Templates
+
+- [n8n Domain Enrichment & Deliverability](./n8n-templates/01-b2b-domain-enrichment-deliverability.json)
+- [n8n ATS Buying-Intent Alerts](./n8n-templates/02-ats-buying-intent-slack-alerts.json)
+- [n8n Chained ATS-to-Domain Outbound Pipeline](./n8n-templates/03-ats-hiring-to-domain-enrichment-pipeline.json)
+- [Claude Desktop MCP Config](./mcp-configs/claude_desktop_config.json)
+- [Cursor MCP Config](./mcp-configs/cursor_mcp.json)

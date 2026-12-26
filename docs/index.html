@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B2B Data &amp; Buying-Intent MCP Toolkit — Verified Apify Store Benchmarks</title>
+  <meta name="description" content="Compare B2B domain enrichment, MX/SPF/DMARC deliverability auditing, and unified Greenhouse/Lever/Ashby buying-intent job feeds on Apify Store and MCP." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --border: #233046;
+      --text: #e6edf7;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --good: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 64px; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: 1.35rem; margin: 36px 0 12px; }
+    p { color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #111b2c;
+      color: var(--accent);
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .price { font-size: 1.65rem; font-weight: 700; color: var(--good); margin: 8px 0; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    a.btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: var(--accent);
+      color: #06131f;
+    }
+    a.btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.93rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    tr.highlight td { background: rgba(52, 211, 153, 0.08); color: var(--text); font-weight: 600; }
+    .calc-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 14px 0; }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+    .stat { background: #0e1521; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .stat .val { font-size: 1.4rem; font-weight: 700; }
+    .stat .val.save { color: var(--good); }
+    pre {
+      background: #0a0f18;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      color: #cfe4ff;
+    }
+    footer { margin-top: 48px; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">Live Benchmark Snapshot: 2026-12-26 · Apify Store + Hosted MCP</span>
+    <h1>B2B Data &amp; Buying-Intent MCP Toolkit</h1>
+    <p>Two lightweight, zero-browser Pay-Per-Event Apify Actors engineered for Claude, Cursor, n8n, and Clay pipelines—built to eliminate multi-scraper bloat and wasted charges on invalid or filtered-out records.</p>
+
+    <div class="grid">
+      <div class="card">
+        <strong>SKU-1 · Domain Enrichment &amp; Deliverability</strong>
+        <div class="price">$0.35 / 1,000 domains</div>
+        <p>Public emails, social links, 35+ HTML &amp; DNS-TXT SaaS tech stack signals, MX/SPF/DMARC 0–100 score, and <code>/llms.txt</code> check in one pass (~55 MB RAM). Dead/NXDOMAIN rows = <strong>$0.00</strong>.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://apify.com/lafa800/b2b-domain-contact-tech-verifier" target="_blank" rel="noopener">Try on Apify Store</a>
+          <a class="btn secondary" href="https://apify.com/lafa800/b2b-domain-contact-tech-verifier/examples/verify-b2b-saas-domains-mx-dmarc-tech-stack" target="_blank" rel="noopener">Example Task</a>
+        </div>
+      </div>
+      <div class="card">
+        <strong>SKU-3 · Multi-ATS Buying-Intent Jobs Feed</strong>
+        <div class="price">$0.30 / 1,000 jobs</div>
+        <p>Unified Greenhouse, Lever, and Ashby job feed with bare-slug auto-discovery, normalized salaries, 40+ tech buying-intent signals, and pre-billing filters. 404/filtered rows = <strong>$0.00</strong>.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://apify.com/lafa800/b2b-ats-buying-intent-jobs" target="_blank" rel="noopener">Try on Apify Store</a>
+          <a class="btn secondary" href="https://apify.com/lafa800/b2b-ats-buying-intent-jobs/examples/extract-ai-startup-jobs-greenhouse-ashby-lever" target="_blank" rel="noopener">Example Task</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Interactive Monthly Pipeline Cost Calculator</h2>
+    <div class="card">
+      <div class="calc-controls">
+        <div>
+          <label for="domainsRange">Monthly B2B Domains Audited: <strong id="domainsLabel">25,000</strong></label>
+          <input id="domainsRange" type="range" min="1000" max="200000" step="1000" value="25000" />
+        </div>
+        <div>
+          <label for="jobsRange">Monthly Matched ATS Jobs Extracted: <strong id="jobsLabel">20,000</strong></label>
+          <input id="jobsRange" type="range" min="1000" max="200000" step="1000" value="20000" />
+        </div>
+      </div>
+      <div class="calc-out">
+        <div class="stat">
+          <div>Legacy Multi-Tool Baseline</div>
+          <div class="val" id="legacyCost">$137.25</div>
+          <small style="color:var(--muted)">Domains ~$3.89/1K · ATS ~$2.00/1K</small>
+        </div>
+        <div class="stat">
+          <div>This Toolkit (PPE Launch Rate)</div>
+          <div class="val" id="ourCost">$14.75</div>
+          <small style="color:var(--muted)">$0.35/1K domains · $0.30/1K jobs</small>
+        </div>
+        <div class="stat">
+          <div>Estimated Monthly Savings</div>
+          <div class="val save" id="savingsCost">$122.50 (89%)</div>
+          <small style="color:var(--muted)">Plus $0 on invalid/filtered items</small>
+        </div>
+      </div>
+    </div>
+
+    <h2>Verified Apify Store Market Comparison (Snapshot 2026-12-26)</h2>
+    <div class="card" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Actor</th>
+            <th>Observed Price / 1K</th>
+            <th>Observed 30d Active Users</th>
+            <th>Scope</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Domain Contacts</td>
+            <td><code>akhil_rajesh/contact-details-scraper</code></td>
+            <td>$1.00 / 1K</td>
+            <td>1,518</td>
+            <td>Website contacts only</td>
+          </tr>
+          <tr>
+            <td>Email Verification</td>
+            <td><code>bounceverify/bounceverify-email-verifier</code></td>
+            <td>$0.89 / 1K</td>
+            <td>3,721</td>
+            <td>Email validation only</td>
+          </tr>
+          <tr class="highlight">
+            <td>All-in-One Domain</td>
+            <td><code>lafa800/b2b-domain-contact-tech-verifier</code></td>
+            <td>$0.35 / 1K</td>
+            <td>Launch</td>
+            <td>Contacts + Web &amp; DNS-TXT Tech + MX/SPF/DMARC + /llms.txt</td>
+          </tr>
+          <tr>
+            <td>Multi-ATS Jobs</td>
+            <td><code>yugenox/ats-jobs-search</code></td>
+            <td>$2.00 / 1K</td>
+            <td>268</td>
+            <td>Greenhouse, Lever &amp; Ashby jobs</td>
+          </tr>
+          <tr>
+            <td>Multi-ATS Jobs</td>
+            <td><code>factpipe/ats-jobs-feed</code></td>
+            <td>$7.00 / 1K</td>
+            <td>267</td>
+            <td>Career site ATS feed</td>
+          </tr>
+          <tr class="highlight">
+            <td>Buying-Intent ATS</td>
+            <td><code>lafa800/b2b-ats-buying-intent-jobs</code></td>
+            <td>$0.30 / 1K</td>
+            <td>Launch</td>
+            <td>Greenhouse + Lever + Ashby + 40+ tech tags + pre-billing filters</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>One-Line Hosted MCP Configuration (Claude Desktop / Cursor)</h2>
+    <pre>{
+  "mcpServers": {
+    "b2b-data-mcp": {
+      "url": "https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier,lafa800/b2b-ats-buying-intent-jobs",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</pre>
+
+    <footer>
+      Competitor figures captured directly from Apify Store API on 2026-12-26; third-party pricing and user counts may change over time.
+      Independent toolkit — not affiliated with Greenhouse Software, Inc., Lever, or Ashby, Inc.
+      <a href="./llms.txt" style="color:var(--accent)">llms.txt</a>
+    </footer>
+  </div>
+
+  <script>
+    const dRange = document.getElementById('domainsRange');
+    const jRange = document.getElementById('jobsRange');
+    function updateCalc() {
+      const d = Number(dRange.value);
+      const j = Number(jRange.value);
+      document.getElementById('domainsLabel').textContent = d.toLocaleString();
+      document.getElementById('jobsLabel').textContent = j.toLocaleString();
+      const legacy = (d / 1000) * 3.89 + (j / 1000) * 2.00;
+      const ours = (d / 1000) * 0.35 + (j / 1000) * 0.30;
+      const save = Math.max(0, legacy - ours);
+      const pct = legacy > 0 ? Math.round((save / legacy) * 100) : 0;
+      document.getElementById('legacyCost').textContent = '$' + legacy.toFixed(2);
+      document.getElementById('ourCost').textContent = '$' + ours.toFixed(2);
+      document.getElementById('savingsCost').textContent = '$' + save.toFixed(2) + ' (' + pct + '%)';
+    }
+    dRange.addEventListener('input', updateCalc);
+    jRange.addEventListener('input', updateCalc);
+    updateCalc();
+  </script>
+</body>
+</html>
