@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "b2b-data-mcp": {
-      "url": "https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier,lafa800/b2b-ats-buying-intent-jobs",
+    "b2b-data-mcp-suite": {
+      "url": "https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier,lafa800/b2b-ats-buying-intent-jobs,lafa800/shopify-catalog-price-diff-monitor,lafa800/geo-ai-search-readiness-auditor,lafa800/us-form-d-funding-leads",
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_TOKEN"
       }

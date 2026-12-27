@@ -3,243 +3,176 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>B2B Data &amp; Buying-Intent MCP Toolkit — Verified Apify Store Benchmarks</title>
-  <meta name="description" content="Compare B2B domain enrichment, MX/SPF/DMARC deliverability auditing, and unified Greenhouse/Lever/Ashby buying-intent job feeds on Apify Store and MCP." />
+  <title>B2B Sales, E-Commerce & GEO Data MCP Toolkit | 5 Zero-Proxy Apify Actors</title>
+  <meta name="description" content="Five zero-proxy Apify Actors & MCP tools for B2B domain enrichment, ATS buying-intent jobs, Shopify price diffing, GEO & llms.txt audits, and US Form D funding leads." />
+  <link rel="canonical" href="https://lovesongsong077-oss.github.io/b2b-data-mcp-actors/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "B2B Sales, E-Commerce & GEO Data MCP Toolkit",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloud",
+    "url": "https://lovesongsong077-oss.github.io/b2b-data-mcp-actors/",
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "USD",
+      "lowPrice": "0.30",
+      "highPrice": "3.00"
+    }
+  }
+  </script>
   <style>
-    :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --border: #233046;
-      --text: #e6edf7;
-      --muted: #93a4bd;
-      --accent: #38bdf8;
-      --good: #34d399;
-      --warn: #fbbf24;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 64px; }
-    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; }
-    h2 { font-size: 1.35rem; margin: 36px 0 12px; }
-    p { color: var(--muted); }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #111b2c;
-      color: var(--accent);
-      font-size: 0.82rem;
-      margin-bottom: 12px;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 20px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .price { font-size: 1.65rem; font-weight: 700; color: var(--good); margin: 8px 0; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    a.btn {
-      display: inline-block;
-      padding: 9px 14px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      background: var(--accent);
-      color: #06131f;
-    }
-    a.btn.secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.93rem; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-weight: 600; }
-    tr.highlight td { background: rgba(52, 211, 153, 0.08); color: var(--text); font-weight: 600; }
-    .calc-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 14px 0; }
-    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
-    input[type="range"] { width: 100%; accent-color: var(--accent); }
-    .calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
-    .stat { background: #0e1521; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-    .stat .val { font-size: 1.4rem; font-weight: 700; }
-    .stat .val.save { color: var(--good); }
-    pre {
-      background: #0a0f18;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      overflow-x: auto;
-      font-size: 0.85rem;
-      color: #cfe4ff;
-    }
-    footer { margin-top: 48px; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 18px; }
+    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --green:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1100px; margin:0 auto; padding:48px 20px 72px; }
+    header { margin-bottom:40px; }
+    .badge { display:inline-block; background:#0f2942; color:var(--accent); border:1px solid #1e4976; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.03em; }
+    h1 { font-size:clamp(28px,4vw,42px); margin:14px 0 12px; line-height:1.15; }
+    .sub { color:var(--muted); max-width:780px; font-size:17px; margin:0 0 22px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-block; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600; font-size:14px; }
+    .btn-primary { background:var(--accent); color:#04101d; }
+    .btn-ghost { background:var(--card); color:var(--text); border:1px solid var(--border); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:18px; margin:28px 0 42px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; }
+    .sku { font-size:12px; color:var(--green); font-weight:700; letter-spacing:.05em; }
+    .card h2 { font-size:18px; margin:6px 0 8px; }
+    .card p { font-size:14px; color:var(--muted); margin:0 0 14px; }
+    .price { font-size:14px; font-weight:700; color:var(--text); margin-bottom:14px; }
+    .price span { color:var(--green); }
+    .links { display:flex; gap:10px; flex-wrap:wrap; }
+    .links a { font-size:13px; color:var(--accent); text-decoration:none; }
+    .links a:hover { text-decoration:underline; }
+    pre { background:#060a14; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; font-size:13px; color:#e5e7eb; }
+    h3 { font-size:21px; margin:34px 0 12px; }
+    table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; font-size:14px; }
+    th, td { text-align:left; padding:12px 14px; border-bottom:1px solid var(--border); }
+    th { background:#0f172a; color:var(--muted); font-weight:600; }
+    footer { margin-top:48px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); padding-top:20px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <span class="badge">Live Benchmark Snapshot: 2026-12-26 · Apify Store + Hosted MCP</span>
-    <h1>B2B Data &amp; Buying-Intent MCP Toolkit</h1>
-    <p>Two lightweight, zero-browser Pay-Per-Event Apify Actors engineered for Claude, Cursor, n8n, and Clay pipelines—built to eliminate multi-scraper bloat and wasted charges on invalid or filtered-out records.</p>
-
-    <div class="grid">
-      <div class="card">
-        <strong>SKU-1 · Domain Enrichment &amp; Deliverability</strong>
-        <div class="price">$0.35 / 1,000 domains</div>
-        <p>Public emails, social links, 35+ HTML &amp; DNS-TXT SaaS tech stack signals, MX/SPF/DMARC 0–100 score, and <code>/llms.txt</code> check in one pass (~55 MB RAM). Dead/NXDOMAIN rows = <strong>$0.00</strong>.</p>
-        <div class="cta-row">
-          <a class="btn" href="https://apify.com/lafa800/b2b-domain-contact-tech-verifier" target="_blank" rel="noopener">Try on Apify Store</a>
-          <a class="btn secondary" href="https://apify.com/lafa800/b2b-domain-contact-tech-verifier/examples/verify-b2b-saas-domains-mx-dmarc-tech-stack" target="_blank" rel="noopener">Example Task</a>
-        </div>
+  <main class="wrap">
+    <header>
+      <span class="badge">5 LIVE ZERO-PROXY APIFY ACTORS · MCP + n8n READY</span>
+      <h1>B2B Sales, E-Commerce &amp; GEO Data MCP Toolkit</h1>
+      <p class="sub">Zero headless browsers. Zero residential proxies. Connect all 5 production data pipelines to Claude Desktop, Cursor, n8n, or REST workflows with transparent Pay-Per-Event pricing and $0.00 billing on invalid or filtered targets.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/lovesongsong077-oss/b2b-data-mcp-actors">View GitHub Repo &amp; 6 n8n Templates</a>
+        <a class="btn btn-ghost" href="./llms.txt">Inspect /llms.txt</a>
+        <a class="btn btn-ghost" href="https://apify.com/lafa800">Apify Creator Profile</a>
       </div>
-      <div class="card">
-        <strong>SKU-3 · Multi-ATS Buying-Intent Jobs Feed</strong>
-        <div class="price">$0.30 / 1,000 jobs</div>
-        <p>Unified Greenhouse, Lever, and Ashby job feed with bare-slug auto-discovery, normalized salaries, 40+ tech buying-intent signals, and pre-billing filters. 404/filtered rows = <strong>$0.00</strong>.</p>
-        <div class="cta-row">
-          <a class="btn" href="https://apify.com/lafa800/b2b-ats-buying-intent-jobs" target="_blank" rel="noopener">Try on Apify Store</a>
-          <a class="btn secondary" href="https://apify.com/lafa800/b2b-ats-buying-intent-jobs/examples/extract-ai-startup-jobs-greenhouse-ashby-lever" target="_blank" rel="noopener">Example Task</a>
-        </div>
-      </div>
-    </div>
+    </header>
 
-    <h2>Interactive Monthly Pipeline Cost Calculator</h2>
-    <div class="card">
-      <div class="calc-controls">
+    <section class="grid">
+      <article class="card">
         <div>
-          <label for="domainsRange">Monthly B2B Domains Audited: <strong id="domainsLabel">25,000</strong></label>
-          <input id="domainsRange" type="range" min="1000" max="200000" step="1000" value="25000" />
+          <div class="sku">SKU-1 · LEAD GEN &amp; DNS</div>
+          <h2>B2B Domain Contact, Tech Stack &amp; Email Auditor</h2>
+          <p>Extract verified public emails, social profiles, 35+ web &amp; DNS-TXT SaaS signals, MX/SPF/DMARC deliverability score, and /llms.txt in one fast pass.</p>
         </div>
         <div>
-          <label for="jobsRange">Monthly Matched ATS Jobs Extracted: <strong id="jobsLabel">20,000</strong></label>
-          <input id="jobsRange" type="range" min="1000" max="200000" step="1000" value="20000" />
+          <div class="price"><span>$0.35</span> / 1,000 valid domains · $0 on dead domains</div>
+          <div class="links">
+            <a href="https://apify.com/lafa800/b2b-domain-contact-tech-verifier">Apify Store →</a>
+            <a href="https://apify.com/lafa800/b2b-domain-contact-tech-verifier/examples/saas-tech-dmarc-audit">Preset Demo →</a>
+          </div>
         </div>
-      </div>
-      <div class="calc-out">
-        <div class="stat">
-          <div>Legacy Multi-Tool Baseline</div>
-          <div class="val" id="legacyCost">$137.25</div>
-          <small style="color:var(--muted)">Domains ~$3.89/1K · ATS ~$2.00/1K</small>
-        </div>
-        <div class="stat">
-          <div>This Toolkit (PPE Launch Rate)</div>
-          <div class="val" id="ourCost">$14.75</div>
-          <small style="color:var(--muted)">$0.35/1K domains · $0.30/1K jobs</small>
-        </div>
-        <div class="stat">
-          <div>Estimated Monthly Savings</div>
-          <div class="val save" id="savingsCost">$122.50 (89%)</div>
-          <small style="color:var(--muted)">Plus $0 on invalid/filtered items</small>
-        </div>
-      </div>
-    </div>
+      </article>
 
-    <h2>Verified Apify Store Market Comparison (Snapshot 2026-12-26)</h2>
-    <div class="card" style="overflow-x:auto;">
-      <table>
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Actor</th>
-            <th>Observed Price / 1K</th>
-            <th>Observed 30d Active Users</th>
-            <th>Scope</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Domain Contacts</td>
-            <td><code>akhil_rajesh/contact-details-scraper</code></td>
-            <td>$1.00 / 1K</td>
-            <td>1,518</td>
-            <td>Website contacts only</td>
-          </tr>
-          <tr>
-            <td>Email Verification</td>
-            <td><code>bounceverify/bounceverify-email-verifier</code></td>
-            <td>$0.89 / 1K</td>
-            <td>3,721</td>
-            <td>Email validation only</td>
-          </tr>
-          <tr class="highlight">
-            <td>All-in-One Domain</td>
-            <td><code>lafa800/b2b-domain-contact-tech-verifier</code></td>
-            <td>$0.35 / 1K</td>
-            <td>Launch</td>
-            <td>Contacts + Web &amp; DNS-TXT Tech + MX/SPF/DMARC + /llms.txt</td>
-          </tr>
-          <tr>
-            <td>Multi-ATS Jobs</td>
-            <td><code>yugenox/ats-jobs-search</code></td>
-            <td>$2.00 / 1K</td>
-            <td>268</td>
-            <td>Greenhouse, Lever &amp; Ashby jobs</td>
-          </tr>
-          <tr>
-            <td>Multi-ATS Jobs</td>
-            <td><code>factpipe/ats-jobs-feed</code></td>
-            <td>$7.00 / 1K</td>
-            <td>267</td>
-            <td>Career site ATS feed</td>
-          </tr>
-          <tr class="highlight">
-            <td>Buying-Intent ATS</td>
-            <td><code>lafa800/b2b-ats-buying-intent-jobs</code></td>
-            <td>$0.30 / 1K</td>
-            <td>Launch</td>
-            <td>Greenhouse + Lever + Ashby + 40+ tech tags + pre-billing filters</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <article class="card">
+        <div>
+          <div class="sku">SKU-3 · BUYING INTENT</div>
+          <h2>B2B Buying-Intent ATS Jobs Feed</h2>
+          <p>Unified Greenhouse, Lever &amp; Ashby job postings with bare-slug auto-discovery, normalized salaries, 40+ tech buying-intent tags, and pre-billing filters.</p>
+        </div>
+        <div>
+          <div class="price"><span>$0.30</span> / 1,000 matched jobs · $0 on 404 boards</div>
+          <div class="links">
+            <a href="https://apify.com/lafa800/b2b-ats-buying-intent-jobs">Apify Store →</a>
+            <a href="https://apify.com/lafa800/b2b-ats-buying-intent-jobs/examples/ai-data-engineering-jobs">Preset Demo →</a>
+          </div>
+        </div>
+      </article>
 
-    <h2>One-Line Hosted MCP Configuration (Claude Desktop / Cursor)</h2>
-    <pre>{
+      <article class="card">
+        <div>
+          <div class="sku">SKU-4 · E-COMMERCE DIFF</div>
+          <h2>Shopify Catalog, Inventory &amp; Price Diff Monitor</h2>
+          <p>Zero-proxy Shopify catalog extraction with chained CATALOG_SNAPSHOT diffing to flag price drops, restocks, out-of-stock changes, and new SKUs.</p>
+        </div>
+        <div>
+          <div class="price"><span>$1.00</span> / 1,000 products · $0 on non-Shopify</div>
+          <div class="links">
+            <a href="https://apify.com/lafa800/shopify-catalog-price-diff-monitor">Apify Store →</a>
+            <a href="https://apify.com/lafa800/shopify-catalog-price-diff-monitor/examples/shopify-price-drop-monitor">Preset Demo →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="sku">SKU-5 · GEO &amp; AI SEARCH</div>
+          <h2>GEO, AI Search Readiness &amp; llms.txt Auditor</h2>
+          <p>Deterministic 0–100 GEO score: audits 10 AI crawlers in robots.txt (GPTBot, ClaudeBot, PerplexityBot), /llms.txt spec, Schema.org JSON-LD, sitemap &amp; fixes.</p>
+        </div>
+        <div>
+          <div class="price"><span>$2.50</span> / 1,000 sites · 16× cheaper than incumbents</div>
+          <div class="links">
+            <a href="https://apify.com/lafa800/geo-ai-search-readiness-auditor">Apify Store →</a>
+            <a href="https://apify.com/lafa800/geo-ai-search-readiness-auditor/examples/llms-txt-ai-crawler-checker">Preset Demo →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="sku">SKU-6 · FUNDING LEADS</div>
+          <h2>US Form D Startup Funding &amp; Private Placement Leads</h2>
+          <p>Live public Form D XML parser with capital raised, founder/executive roster, phone, state, and B2B lead score. Auto-excludes hedge/PE funds before billing.</p>
+        </div>
+        <div>
+          <div class="price"><span>$3.00</span> / 1,000 qualified leads · $0 on pooled funds</div>
+          <div class="links">
+            <a href="https://apify.com/lafa800/us-form-d-funding-leads">Apify Store →</a>
+            <a href="https://apify.com/lafa800/us-form-d-funding-leads/examples/us-tech-startup-form-d-leads">Preset Demo →</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <h3>1-Click MCP Configuration (All 5 Tools)</h3>
+      <pre>{
   "mcpServers": {
-    "b2b-data-mcp": {
-      "url": "https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier,lafa800/b2b-ats-buying-intent-jobs",
-      "headers": {
-        "Authorization": "Bearer YOUR_APIFY_TOKEN"
-      }
+    "b2b-data-mcp-suite": {
+      "url": "https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier,lafa800/b2b-ats-buying-intent-jobs,lafa800/shopify-catalog-price-diff-monitor,lafa800/geo-ai-search-readiness-auditor,lafa800/us-form-d-funding-leads",
+      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
     }
   }
 }</pre>
+    </section>
+
+    <section>
+      <h3>6 Ready-to-Import n8n Automation Workflows</h3>
+      <table>
+        <thead><tr><th>Workflow Template</th><th>Actors Used</th><th>Use Case</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/lovesongsong077-oss/b2b-data-mcp-actors/blob/main/n8n-templates/01-b2b-domain-enrichment-deliverability.json" style="color:var(--accent)">01 · B2B Domain &amp; DMARC Enrichment</a></td><td>SKU-1</td><td>Webhook CRM lead enrichment &amp; deliverability gating</td></tr>
+          <tr><td><a href="https://github.com/lovesongsong077-oss/b2b-data-mcp-actors/blob/main/n8n-templates/02-ats-buying-intent-slack-alerts.json" style="color:var(--accent)">02 · ATS Buying-Intent Slack Alerts</a></td><td>SKU-3</td><td>Daily Greenhouse/Lever/Ashby tech-stack hiring alerts</td></tr>
+          <tr><td><a href="https://github.com/lovesongsong077-oss/b2b-data-mcp-actors/blob/main/n8n-templates/03-ats-hiring-to-domain-enrichment-pipeline.json" style="color:var(--accent)">03 · Hiring Signal → Domain Audit Pipeline</a></td><td>SKU-3 + SKU-1</td><td>End-to-end outbound prospecting with zero proxies</td></tr>
+          <tr><td><a href="https://github.com/lovesongsong077-oss/b2b-data-mcp-actors/blob/main/n8n-templates/04-form-d-funding-to-domain-audit-slack.json" style="color:var(--accent)">04 · US Form D Funding Leads → Slack Alert</a></td><td>SKU-6</td><td>Weekday fresh startup funding feed (hedge funds excluded)</td></tr>
+          <tr><td><a href="https://github.com/lovesongsong077-oss/b2b-data-mcp-actors/blob/main/n8n-templates/05-shopify-price-drop-restock-diff-monitor.json" style="color:var(--accent)">05 · Shopify Price Drop &amp; Restock Monitor</a></td><td>SKU-4</td><td>6-hour chained snapshot diffing for competitor pricing</td></tr>
+          <tr><td><a href="https://github.com/lovesongsong077-oss/b2b-data-mcp-actors/blob/main/n8n-templates/06-bulk-geo-ai-search-llms-txt-auditor.json" style="color:var(--accent)">06 · Weekly GEO &amp; llms.txt Audit Digest</a></td><td>SKU-5</td><td>Automated AI crawler, Schema.org &amp; llms.txt monitoring</td></tr>
+        </tbody>
+      </table>
+    </section>
 
     <footer>
-      Competitor figures captured directly from Apify Store API on 2026-12-26; third-party pricing and user counts may change over time.
-      Independent toolkit — not affiliated with Greenhouse Software, Inc., Lever, or Ashby, Inc.
-      <a href="./llms.txt" style="color:var(--accent)">llms.txt</a>
+      Automated daily health telemetry tracked in GitHub Actions · <a href="https://github.com/lovesongsong077-oss/b2b-data-mcp-actors/blob/main/ops/latest_status.json" style="color:var(--accent)">latest_status.json</a> · <a href="https://raw.githubusercontent.com/lovesongsong077-oss/b2b-data-mcp-actors/main/server.json" style="color:var(--accent)">MCP Registry server.json</a>
     </footer>
-  </div>
-
-  <script>
-    const dRange = document.getElementById('domainsRange');
-    const jRange = document.getElementById('jobsRange');
-    function updateCalc() {
-      const d = Number(dRange.value);
-      const j = Number(jRange.value);
-      document.getElementById('domainsLabel').textContent = d.toLocaleString();
-      document.getElementById('jobsLabel').textContent = j.toLocaleString();
-      const legacy = (d / 1000) * 3.89 + (j / 1000) * 2.00;
-      const ours = (d / 1000) * 0.35 + (j / 1000) * 0.30;
-      const save = Math.max(0, legacy - ours);
-      const pct = legacy > 0 ? Math.round((save / legacy) * 100) : 0;
-      document.getElementById('legacyCost').textContent = '$' + legacy.toFixed(2);
-      document.getElementById('ourCost').textContent = '$' + ours.toFixed(2);
-      document.getElementById('savingsCost').textContent = '$' + save.toFixed(2) + ' (' + pct + '%)';
-    }
-    dRange.addEventListener('input', updateCalc);
-    jRange.addEventListener('input', updateCalc);
-    updateCalc();
-  </script>
+  </main>
 </body>
 </html>

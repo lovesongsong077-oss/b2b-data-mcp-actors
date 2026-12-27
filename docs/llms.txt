@@ -1,36 +1,45 @@
-# B2B Data & Buying-Intent MCP Toolkit
+# B2B Sales, E-Commerce & GEO Data MCP Toolkit (lafa800)
 
-> Two lightweight, zero-browser, Pay-Per-Event Apify Actors engineered for AI agents (MCP), Clay, n8n, and RevOps pipelines: (1) B2B domain contact, 35+ web & DNS-TXT tech stack, and MX/SPF/DMARC deliverability auditing; (2) unified Greenhouse, Lever, and Ashby buying-intent job feed with bare-slug auto-discovery and pre-billing filtering.
+> Five zero-proxy, zero-browser Apify Actors exposed over Streamable-HTTP MCP (`https://mcp.apify.com`) and REST API. Pay-Per-Event billing with $0.00 on invalid targets, filtered rows, or dead domains.
 
-## Hosted MCP Endpoint
+## Hosted MCP Endpoint (All 5 Tools)
+- URL: https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier,lafa800/b2b-ats-buying-intent-jobs,lafa800/shopify-catalog-price-diff-monitor,lafa800/geo-ai-search-readiness-auditor,lafa800/us-form-d-funding-leads
+- Auth: `Authorization: Bearer YOUR_APIFY_TOKEN`
 
-- Combined MCP Server URL: `https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier,lafa800/b2b-ats-buying-intent-jobs`
-- Authentication: OAuth via Apify MCP or `Authorization: Bearer <APIFY_TOKEN>`
+## Tools
 
-## Tool 1: B2B Domain Contact, Tech Stack & Email Deliverability Auditor
+### 1. B2B Domain Contact, Tech Stack & Email Deliverability Auditor (SKU-1)
+- Store: https://apify.com/lafa800/b2b-domain-contact-tech-verifier
+- MCP: https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier
+- Price: $0.35 / 1,000 valid domains (`domain-audited`: $0.00035, `apify-actor-start`: $0.00005). Dead/NXDOMAIN: $0.00.
+- Capabilities: Public emails, social links, 35+ web & DNS-TXT SaaS tech stack signals, MX/SPF/DMARC deliverability score, `/llms.txt` check.
 
-- Actor ID: `lafa800/b2b-domain-contact-tech-verifier`
-- Store Page: https://apify.com/lafa800/b2b-domain-contact-tech-verifier
-- MCP Endpoint: `https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier`
-- Pricing (Pay-Per-Event): `$0.00035` per valid `domain-audited` event (`$0.35 / 1,000 domains`) + `$0.00005` Actor start. Invalid, NXDOMAIN, and dead domains emit `billable: false` at `$0.00`.
-- Zero-config input: `{}` runs a 3-domain live showcase (`apify.com`, `linear.app`, `stripe.com`).
-- Inputs: `targets` (array of domains, URLs, or emails), `maxContactPages` (0-5, default 2), `checkAiReadiness` (bool, default true), `concurrency` (1-30, default 10), `requestTimeoutSecs` (3-30, default 10).
-- Outputs: `domain`, `status`, `billable`, `companyName`, `websiteUrl`, `emails`, `phones`, `socialLinks`, `techStack`, `dnsVerifiedSaas`, `emailProvider`, `hasMx`, `mxRecords`, `hasSpf`, `spfStrictness`, `hasDmarc`, `dmarcPolicy`, `isDisposableDomain`, `deliverabilityScore` (0-100), `deliverabilityTier` (`high|medium|low|undeliverable`), `hasLlmsTxt`.
+### 2. B2B Buying-Intent ATS Jobs Feed — Greenhouse, Lever & Ashby (SKU-3)
+- Store: https://apify.com/lafa800/b2b-ats-buying-intent-jobs
+- MCP: https://mcp.apify.com?tools=lafa800/b2b-ats-buying-intent-jobs
+- Price: $0.30 / 1,000 matched jobs (`job-extracted`: $0.00030, `apify-actor-start`: $0.00005). Filtered jobs & 404 boards: $0.00.
+- Capabilities: Unified Greenhouse/Lever/Ashby feed, bare company slug auto-discovery, normalized salaries, 40+ tech buying-intent signals.
 
-## Tool 2: B2B Buying-Intent ATS Jobs Feed (Greenhouse, Lever & Ashby)
+### 3. Shopify Product Catalog, Inventory & Price Diff Monitor (SKU-4)
+- Store: https://apify.com/lafa800/shopify-catalog-price-diff-monitor
+- MCP: https://mcp.apify.com?tools=lafa800/shopify-catalog-price-diff-monitor
+- Price: $1.00 / 1,000 matched products (`product-extracted`: $0.001, `apify-actor-start`: $0.00005). Non-Shopify/filtered: $0.00.
+- Capabilities: Zero-proxy `/products.json` + `/meta.json` catalog extraction, variant SKUs, discount %, and stateful `CATALOG_SNAPSHOT` diffing (`price_drop`, `price_increase`, `restocked`, `out_of_stock`, `new`, `removed`).
 
-- Actor ID: `lafa800/b2b-ats-buying-intent-jobs`
-- Store Page: https://apify.com/lafa800/b2b-ats-buying-intent-jobs
-- MCP Endpoint: `https://mcp.apify.com?tools=lafa800/b2b-ats-buying-intent-jobs`
-- Pricing (Pay-Per-Event): `$0.00030` per matched `job-extracted` event (`$0.30 / 1,000 jobs`) + `$0.00005` Actor start. Server-side filters run BEFORE billing; empty or 404 boards emit `billable: false` at `$0.00`.
-- Zero-config input: `{}` runs a live 3-ATS showcase (`greenhouse:anthropic`, `ashby:linear`, `lever:zoox`).
-- Inputs: `boards` (array of `provider:slug`, full ATS URLs, or bare company slugs with concurrent auto-discovery), `maxJobsPerBoard` (default 10), `keywordFilter` (string array), `remoteOnly` (bool), `onlyWithSalary` (bool), `postedWithinDays` (int), `includeFullDescription` (bool).
-- Outputs: `status`, `billable`, `atsProvider`, `boardSlug`, `companyName`, `jobId`, `title`, `department`, `departmentCategory`, `seniorityLevel`, `location`, `workplaceType`, `isRemote`, `salaryMin`, `salaryMax`, `salaryCurrency`, `salaryInterval`, `techSignals` (40+ enterprise SaaS/cloud buying-intent tags), `publishedAt`, `jobUrl`, `applyUrl`, `descriptionSnippet`.
+### 4. GEO, AI Search Readiness, llms.txt & Technical SEO Auditor (SKU-5)
+- Store: https://apify.com/lafa800/geo-ai-search-readiness-auditor
+- MCP: https://mcp.apify.com?tools=lafa800/geo-ai-search-readiness-auditor
+- Price: $2.50 / 1,000 audited sites (`site-audited`: $0.0025, `apify-actor-start`: $0.00005). Unreachable URLs: $0.00.
+- Capabilities: Deterministic 0–100 GEO readiness score (A+ to F), RFC 9309 `robots.txt` check for 10 AI crawlers (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, etc.), `/llms.txt` & `/llms-full.txt` spec validator, Schema.org JSON-LD audit, sitemap check, and prioritized fix recommendations.
 
-## Workflow Templates
+### 5. US Form D Startup Funding & Private Placement Leads (SKU-6)
+- Store: https://apify.com/lafa800/us-form-d-funding-leads
+- MCP: https://mcp.apify.com?tools=lafa800/us-form-d-funding-leads
+- Price: $3.00 / 1,000 qualified leads (`filing-extracted`: $0.003, `apify-actor-start`: $0.00005). Excluded hedge/PE funds: $0.00.
+- Capabilities: Live public US Form D XML extraction with offering & capital raised USD, executive/founder names, phone, state, federal exemptions, B2B startup lead score (0–100), and automatic server-side pooled-fund exclusion before billing.
 
-- [n8n Domain Enrichment & Deliverability](./n8n-templates/01-b2b-domain-enrichment-deliverability.json)
-- [n8n ATS Buying-Intent Alerts](./n8n-templates/02-ats-buying-intent-slack-alerts.json)
-- [n8n Chained ATS-to-Domain Outbound Pipeline](./n8n-templates/03-ats-hiring-to-domain-enrichment-pipeline.json)
-- [Claude Desktop MCP Config](./mcp-configs/claude_desktop_config.json)
-- [Cursor MCP Config](./mcp-configs/cursor_mcp.json)
+## Resources
+- GitHub Repository: https://github.com/lovesongsong077-oss/b2b-data-mcp-actors
+- Live Showcase Page: https://lovesongsong077-oss.github.io/b2b-data-mcp-actors/
+- Official MCP Registry Manifest: https://raw.githubusercontent.com/lovesongsong077-oss/b2b-data-mcp-actors/main/server.json
+- n8n Workflow Templates: https://github.com/lovesongsong077-oss/b2b-data-mcp-actors/tree/main/n8n-templates

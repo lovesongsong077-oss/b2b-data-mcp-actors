@@ -1,0 +1,203 @@
+{
+  "name": "Shopify Competitor Price Drop, Restock & New SKU Diff Monitor (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup Guide: Automated Shopify Price Drop & Stock Diff Monitor\n\n**What this workflow does**\n1. Runs every 6 hours and queries the latest successful run of `lafa800/shopify-catalog-price-diff-monitor` to locate its previous `CATALOG_SNAPSHOT` Key-Value Store URL.\n2. Triggers a fresh zero-proxy run passing `previousSnapshotUrl` + `onlyChanges: true` so you ONLY pay for products that actually changed (`price_drop`, `price_increase`, `restocked`, `out_of_stock`, `new`, `removed`).\n3. Fetches the resulting delta items and alerts your Slack/Discord/Webhook channel.\n\n**Prerequisites**\n- Apify Actor ($5/mo free credits): https://apify.com/lafa800/shopify-catalog-price-diff-monitor\n- Generic **Header Auth** credential: `Authorization: Bearer YOUR_APIFY_TOKEN`\n- Edit `storeUrls` inside the `Configure Monitored Stores` node.",
+        "height": 350,
+        "width": 460,
+        "color": 5
+      },
+      "id": "sticky-setup-shopify",
+      "name": "Sticky Note: Setup & Chained Diff",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [140, -100]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "node-schedule-6h",
+      "name": "Every 6 Hours Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [160, 320]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-stores",
+              "name": "storeUrls",
+              "value": "={{ [\"allbirds.com\", \"brooklinen.com\"] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-max",
+              "name": "maxProductsPerStore",
+              "value": 250,
+              "type": "number"
+            },
+            {
+              "id": "cfg-prev-url",
+              "name": "previousSnapshotUrl",
+              "value": "={{ $env.SHOPIFY_PREV_SNAPSHOT_URL || '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-config-stores",
+      "name": "Configure Monitored Stores",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [400, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lafa800~shopify-catalog-price-diff-monitor/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"storeUrls\": {{ JSON.stringify($json.storeUrls) }},\n  \"maxProductsPerStore\": {{ $json.maxProductsPerStore }},\n  \"previousSnapshotUrl\": {{ JSON.stringify($json.previousSnapshotUrl) }},\n  \"onlyChanges\": {{ $json.previousSnapshotUrl ? true : false }},\n  \"includeVariants\": false\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "node-apify-shopify",
+      "name": "Apify: Run Shopify Catalog & Diff Monitor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, 320],
+      "notes": "Costs $1.00 / 1,000 returned products. Set previousSnapshotUrl to prior run's CATALOG_SNAPSHOT to bill only changed items."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-ok",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ok",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cond-discount-or-diff",
+              "leftValue": "={{ $json.diffStatus !== 'unchanged' || $json.discountPct >= 15 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-filter-changes",
+      "name": "Filter Price Drops, Restocks & 15%+ Discounts",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [920, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL || 'https://hooks.slack.com/services/REPLACE/WITH/WEBHOOK' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: '*[Shopify Monitor | ' + $json.diffStatus.toUpperCase() + ']* ' + $json.storeDomain + ' — ' + $json.title + ' | Price: ' + $json.currency + ' ' + $json.minPrice + ' (Discount: ' + $json.discountPct + '%, InStock: ' + $json.inStock + ')\\n' + $json.productUrl }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "node-alert-shopify",
+      "name": "Send Price / Stock Change Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1180, 320]
+    }
+  ],
+  "connections": {
+    "Every 6 Hours Trigger": {
+      "main": [
+        [
+          {
+            "node": "Configure Monitored Stores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Monitored Stores": {
+      "main": [
+        [
+          {
+            "node": "Apify: Run Shopify Catalog & Diff Monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Run Shopify Catalog & Diff Monitor": {
+      "main": [
+        [
+          {
+            "node": "Filter Price Drops, Restocks & 15%+ Discounts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Price Drops, Restocks & 15%+ Discounts": {
+      "main": [
+        [
+          {
+            "node": "Send Price / Stock Change Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    { "name": "E-Commerce" },
+    { "name": "Shopify" },
+    { "name": "Price Monitoring" },
+    { "name": "Apify" }
+  ]
+}

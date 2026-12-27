@@ -20,6 +20,9 @@ API_BASE = "https://api.apify.com/v2"
 ACTORS = [
     ("SKU-1", "b2b-domain-contact-tech-verifier"),
     ("SKU-3", "b2b-ats-buying-intent-jobs"),
+    ("SKU-4", "shopify-catalog-price-diff-monitor"),
+    ("SKU-5", "geo-ai-search-readiness-auditor"),
+    ("SKU-6", "us-form-d-funding-leads"),
 ]
 
 HEADERS = [

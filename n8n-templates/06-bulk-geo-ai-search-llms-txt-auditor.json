@@ -1,0 +1,182 @@
+{
+  "name": "Weekly Website GEO, AI Crawler & llms.txt Readiness Audit (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup Guide: Weekly GEO & AI Search Readiness Auditor\n\n**What this workflow does**\n1. Runs every Monday at 07:00 UTC to audit your own websites and competitors via `lafa800/geo-ai-search-readiness-auditor`.\n2. Checks RFC 9309 `/robots.txt` access for 10 AI bots (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `OAI-SearchBot`, `Google-Extended`), `/llms.txt` & `/llms-full.txt`, Schema.org JSON-LD, XML sitemap, and citation extractability (0–100 score).\n3. Flags any site scoring below 80, blocking AI bots, or missing `/llms.txt`, and sends prioritized action items to Slack/Webhook.\n\n**Prerequisites**\n- Apify Actor ($5/mo free credits): https://apify.com/lafa800/geo-ai-search-readiness-auditor\n- Generic **Header Auth** credential: `Authorization: Bearer YOUR_APIFY_TOKEN`",
+        "height": 340,
+        "width": 460,
+        "color": 6
+      },
+      "id": "sticky-setup-geo",
+      "name": "Sticky Note: GEO & AI Search Audit Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, -90]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "node-schedule-weekly",
+      "name": "Weekly Monday 07:00 UTC Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lafa800~geo-ai-search-readiness-auditor/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\n    \"https://stripe.com\",\n    \"https://apify.com\",\n    \"https://cloudflare.com\"\n  ],\n  \"checkSitemap\": true,\n  \"checkLlmsFull\": true,\n  \"concurrency\": 5\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "node-apify-geo",
+      "name": "Apify: Run GEO & AI Search Readiness Auditor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 320],
+      "notes": "Costs $2.50 / 1,000 audited sites ($0.0025/site). Unreachable URLs are $0."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-geo-issue",
+              "leftValue": "={{ $json.geoReadinessScore < 80 || !$json.hasLlmsTxt || ($json.blockedAiCrawlers && $json.blockedAiCrawlers.length > 0) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-triage-geo",
+      "name": "Flag Sites Needing GEO Fixes",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [720, 320]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "geo-msg",
+              "name": "reportMarkdown",
+              "value": "={{ '*[GEO Audit Alert]* `' + $json.domain + '` scored *' + $json.geoReadinessScore + '/100 (' + $json.grade + ')*\\n• /llms.txt: ' + ($json.hasLlmsTxt ? 'Present' : 'MISSING') + '\\n• Blocked AI Crawlers: ' + (($json.blockedAiCrawlers && $json.blockedAiCrawlers.length) ? $json.blockedAiCrawlers.join(', ') : 'None') + '\\n• Schema.org: ' + (($json.schemaTypes && $json.schemaTypes.length) ? $json.schemaTypes.slice(0, 5).join(', ') : 'None') + '\\n• Top Fix: ' + (($json.recommendations && $json.recommendations[0]) ? $json.recommendations[0].action : 'All checks healthy') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-format-geo",
+      "name": "Format Prioritized GEO Fix Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [980, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL || 'https://hooks.slack.com/services/REPLACE/WITH/WEBHOOK' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.reportMarkdown }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "node-send-geo-alert",
+      "name": "Send GEO Audit Digest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 320]
+    }
+  ],
+  "connections": {
+    "Weekly Monday 07:00 UTC Trigger": {
+      "main": [
+        [
+          {
+            "node": "Apify: Run GEO & AI Search Readiness Auditor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Run GEO & AI Search Readiness Auditor": {
+      "main": [
+        [
+          {
+            "node": "Flag Sites Needing GEO Fixes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flag Sites Needing GEO Fixes": {
+      "main": [
+        [
+          {
+            "node": "Format Prioritized GEO Fix Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Prioritized GEO Fix Summary": {
+      "main": [
+        [
+          {
+            "node": "Send GEO Audit Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    { "name": "SEO" },
+    { "name": "GEO" },
+    { "name": "AI Search" },
+    { "name": "Apify" }
+  ]
+}

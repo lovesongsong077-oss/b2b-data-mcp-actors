@@ -1,0 +1,233 @@
+{
+  "name": "Fresh US Form D Startup Funding Leads to B2B Domain Audit & Slack Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup Guide: US Form D Funding Leads -> B2B Alert\n\n**What this workflow does**\n1. Runs daily at 08:30 UTC to pull fresh US Form D operating startup funding filings via `lafa800/us-form-d-funding-leads` (hedge/PE funds excluded server-side at $0).\n2. Filters for high-signal startups (`leadScore >= 75` and offering >= `$500,000`).\n3. Formats a clean B2B sales digest with executive names, amount raised, state, and filing URL.\n4. Dispatches alerts to your Slack/Discord/CRM webhook.\n\n**Prerequisites**\n- Create an Apify account ($5/mo free credits): https://apify.com/lafa800/us-form-d-funding-leads\n- Add a Generic **Header Auth** credential: `Authorization: Bearer YOUR_APIFY_TOKEN`\n- Set `SLACK_WEBHOOK_URL` in the final HTTP Request node.",
+        "height": 340,
+        "width": 440,
+        "color": 4
+      },
+      "id": "sticky-setup-formd",
+      "name": "Sticky Note: Setup & Pricing",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, -80]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "node-schedule-weekday",
+      "name": "Weekday 08:30 UTC Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lafa800~us-form-d-funding-leads/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"daysBack\": 3,\n  \"maxResults\": 30,\n  \"excludePooledFunds\": true,\n  \"newFilingsOnly\": false,\n  \"industryGroups\": [\"Technology\", \"Biotechnology\", \"Health\", \"Commercial\"],\n  \"minOfferingAmountUsd\": 500000\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "node-apify-formd",
+      "name": "Apify: Extract US Form D Startup Leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 320],
+      "notes": "Uses Apify Header Auth credential (Authorization: Bearer YOUR_APIFY_TOKEN). Costs $3.00 / 1,000 qualified non-fund leads."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-not-fund",
+              "leftValue": "={{ $json.isPooledInvestmentFund }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cond-lead-score",
+              "leftValue": "={{ $json.leadScore }}",
+              "rightValue": 75,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-filter-high-score",
+      "name": "Filter High-Signal Startups (Score >= 75)",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [700, 320]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fld-company",
+              "name": "company",
+              "value": "={{ $json.entityName }}",
+              "type": "string"
+            },
+            {
+              "id": "fld-industry",
+              "name": "industry",
+              "value": "={{ $json.industryGroup }}",
+              "type": "string"
+            },
+            {
+              "id": "fld-state",
+              "name": "location",
+              "value": "={{ ($json.city || '') + ', ' + ($json.state || '') }}",
+              "type": "string"
+            },
+            {
+              "id": "fld-offering",
+              "name": "offeringUsd",
+              "value": "={{ $json.totalOfferingAmountUsd || 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "fld-raised",
+              "name": "raisedUsd",
+              "value": "={{ $json.totalAmountSoldUsd || 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "fld-exec",
+              "name": "primaryExecutive",
+              "value": "={{ $json.primaryExecutive || 'N/A' }}",
+              "type": "string"
+            },
+            {
+              "id": "fld-score",
+              "name": "leadScore",
+              "value": "={{ $json.leadScore }}",
+              "type": "number"
+            },
+            {
+              "id": "fld-text",
+              "name": "alertText",
+              "value": "={{ '*[Form D Funding Lead | Score ' + $json.leadScore + ']*\\n• *Company*: ' + $json.entityName + ' (' + $json.industryGroup + ')\\n• *Location*: ' + ($json.city || '') + ', ' + ($json.state || '') + '\\n• *Offering / Raised*: $' + (($json.totalOfferingAmountUsd || 0).toLocaleString()) + ' / $' + (($json.totalAmountSoldUsd || 0).toLocaleString()) + '\\n• *Executive*: ' + ($json.primaryExecutive || 'N/A') + '\\n• *Filing*: ' + $json.filingUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-format-lead",
+      "name": "Format B2B Funding Lead Card",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [960, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL || 'https://hooks.slack.com/services/REPLACE/WITH/WEBHOOK' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.alertText }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "node-send-slack",
+      "name": "Post Lead Alert to Slack / Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1220, 320],
+      "notes": "Replace URL with your Slack Incoming Webhook, Discord Webhook, or CRM endpoint."
+    }
+  ],
+  "connections": {
+    "Weekday 08:30 UTC Trigger": {
+      "main": [
+        [
+          {
+            "node": "Apify: Extract US Form D Startup Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Extract US Form D Startup Leads": {
+      "main": [
+        [
+          {
+            "node": "Filter High-Signal Startups (Score >= 75)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter High-Signal Startups (Score >= 75)": {
+      "main": [
+        [
+          {
+            "node": "Format B2B Funding Lead Card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format B2B Funding Lead Card": {
+      "main": [
+        [
+          {
+            "node": "Post Lead Alert to Slack / Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    { "name": "B2B Sales" },
+    { "name": "Lead Generation" },
+    { "name": "Apify" }
+  ]
+}
