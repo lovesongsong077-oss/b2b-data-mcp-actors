@@ -1,13 +1,13 @@
 {
-  "updatedAtUtc": "2026-12-27T22:54:40Z",
+  "updatedAtUtc": "2026-12-28T09:33:19Z",
   "actors": [
     {
-      "date_utc": "2026-12-27",
+      "date_utc": "2026-12-28",
       "sku": "SKU-1",
       "actor_slug": "lafa800/b2b-domain-contact-tech-verifier",
       "is_public": true,
       "is_listed": true,
-      "days_since_launch": 1,
+      "days_since_launch": 2,
       "total_users": 1,
       "u7": 0,
       "u30": 0,
@@ -20,15 +20,15 @@
       "review_rating": 0.0,
       "pricing_model": "PAY_PER_EVENT",
       "signal": "YELLOW",
-      "action_note": "Day 1: u30=0"
+      "action_note": "Day 2: u30=0"
     },
     {
-      "date_utc": "2026-12-27",
+      "date_utc": "2026-12-28",
       "sku": "SKU-3",
       "actor_slug": "lafa800/b2b-ats-buying-intent-jobs",
       "is_public": true,
       "is_listed": true,
-      "days_since_launch": 1,
+      "days_since_launch": 2,
       "total_users": 1,
       "u7": 0,
       "u30": 0,
@@ -41,14 +41,14 @@
       "review_rating": 0.0,
       "pricing_model": "PAY_PER_EVENT",
       "signal": "YELLOW",
-      "action_note": "Day 1: u30=0"
+      "action_note": "Day 2: u30=0"
     },
     {
-      "date_utc": "2026-12-27",
+      "date_utc": "2026-12-28",
       "sku": "SKU-4",
       "actor_slug": "lafa800/shopify-catalog-price-diff-monitor",
       "is_public": true,
-      "is_listed": "",
+      "is_listed": true,
       "days_since_launch": 0,
       "total_users": 1,
       "u7": 0,
@@ -65,11 +65,11 @@
       "action_note": "Day 0: u30=0"
     },
     {
-      "date_utc": "2026-12-27",
+      "date_utc": "2026-12-28",
       "sku": "SKU-5",
       "actor_slug": "lafa800/geo-ai-search-readiness-auditor",
       "is_public": true,
-      "is_listed": "",
+      "is_listed": true,
       "days_since_launch": 0,
       "total_users": 1,
       "u7": 0,
@@ -86,11 +86,11 @@
       "action_note": "Day 0: u30=0"
     },
     {
-      "date_utc": "2026-12-27",
+      "date_utc": "2026-12-28",
       "sku": "SKU-6",
       "actor_slug": "lafa800/us-form-d-funding-leads",
       "is_public": true,
-      "is_listed": "",
+      "is_listed": true,
       "days_since_launch": 0,
       "total_users": 1,
       "u7": 0,
