@@ -1,0 +1,1914 @@
+{
+  "name": "Track US Form D Funded Startups, Tech Stack & Hiring Signals with AI Deal-Flow Analyst",
+  "nodes": [
+    {
+      "id": "sticky-overview",
+      "name": "Sticky Note: Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1060,
+        -540
+      ],
+      "parameters": {
+        "content": "### How it works\nThis workflow gives B2B sales teams, VC associates, and recruiting agencies an automated daily funding-signal pipeline plus an interactive AI Deal-Flow Analyst in Chat. Every weekday it pulls fresh US Form D startup filings via Apify (excluding passive hedge and PE funds), deduplicates against built-in n8n Data Tables so repeated runs never spam duplicates, enriches only new or upsized companies with live domain/MX/DMARC/SaaS tech stack checks and Greenhouse/Lever/Ashby hiring signals, computes a 0–100 deal-readiness score, alerts Slack on HOT leads, drafts personalized Gmail outreach for human review, and stores every record so the Chat AI Agent can answer pipeline questions from verified data.\n\n### Setup\n1. Create an Apify account ($5/mo free credits) and add a Generic **Header Auth** credential (`Name: Authorization`, `Value: Bearer YOUR_APIFY_TOKEN`) to the three Apify HTTP Request nodes.\n2. Open the **Settings** node and replace placeholder values (`slackChannel`, `senderName`, `senderValueProp`, optional `excludeSheetUrl`).\n3. Connect **Slack** (bot token with `chat:write`), **Gmail** (OAuth2, creates drafts only — never auto-sends), and **OpenAI** (for the Chat Analyst).\n4. Click **Test workflow** once to create both Data Tables and populate initial startups, then activate the schedule or ask the Chat Analyst.\n\n### Customization\nAdjust `targetIndustries`, `targetStates`, `minOfferingUsd`, `maxEnrichPerRun`, and `hotLeadScoreThreshold` in **Settings**. Optionally link a Google Sheet with columns `company`, `domain`, and `status` (`exclude` or `target`) to skip existing customers or boost named target accounts.",
+        "width": 840,
+        "height": 640
+      }
+    },
+    {
+      "id": "sticky-entry",
+      "name": "Sticky Note: Entry Points",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        -240
+      ],
+      "parameters": {
+        "content": "## 1. Two ways in\nThe weekday schedule runs funding discovery. The sub-workflow trigger serves live Data Table tools for the Chat AI Analyst.",
+        "width": 360,
+        "height": 640,
+        "color": 7
+      }
+    },
+    {
+      "id": "sticky-settings-warning",
+      "name": "Sticky Note: Edit Settings First",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        320,
+        -240
+      ],
+      "parameters": {
+        "content": "## Edit Settings first\nReplace placeholder Slack channel, sender details, and ICP filters before activating.",
+        "width": 360,
+        "height": 640,
+        "color": 3
+      }
+    },
+    {
+      "id": "sticky-exclusions",
+      "name": "Sticky Note: Target & Exclusion List",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        760,
+        -240
+      ],
+      "parameters": {
+        "content": "## 2. Optional account list & routing\nLoads customer exclusions or priority accounts from Google Sheets, then routes scheduled runs vs analyst tool calls.",
+        "width": 980,
+        "height": 640,
+        "color": 7
+      }
+    },
+    {
+      "id": "sticky-tables-ingest",
+      "name": "Sticky Note: Tables & Form D Extraction",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1820,
+        -540
+      ],
+      "parameters": {
+        "content": "## 3. Initialize tables & pull Form D filings\nAuto-creates Data Tables on first run, prunes stale history, fetches fresh US Form D startup filings, and isolates failures.",
+        "width": 1220,
+        "height": 740,
+        "color": 7
+      }
+    },
+    {
+      "id": "sticky-enrich",
+      "name": "Sticky Note: Multi-Signal Enrichment",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3120,
+        -540
+      ],
+      "parameters": {
+        "content": "## 4. Deduplicate & multi-signal enrich\nSkips already-seen filings, then enriches only new or upsized startups with domain/DMARC/tech stack and ATS hiring signals.",
+        "width": 1340,
+        "height": 740,
+        "color": 7
+      }
+    },
+    {
+      "id": "sticky-persist-route",
+      "name": "Sticky Note: Persist, Alert & Draft",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4540,
+        -540
+      ],
+      "parameters": {
+        "content": "## 5. Persist, route alerts & create Gmail drafts\nUpserts master records, logs history, posts HOT deals to Slack, and prepares human-reviewed Gmail drafts.",
+        "width": 1240,
+        "height": 900,
+        "color": 7
+      }
+    },
+    {
+      "id": "sticky-chat-agent",
+      "name": "Sticky Note: AI Deal-Flow Analyst",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -120,
+        520
+      ],
+      "parameters": {
+        "content": "## 6. Chat with the AI Deal-Flow Analyst\nAnswers sales and sourcing questions strictly from stored Data Table records using three grounded lookup tools.",
+        "width": 1540,
+        "height": 640,
+        "color": 7
+      }
+    },
+    {
+      "id": "sticky-tool-router",
+      "name": "Sticky Note: Analyst Tool Backend",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1820,
+        520
+      ],
+      "parameters": {
+        "content": "## 7. Grounded Data Table tools\nLoads tracked startups and signal history, then returns compact factual answers to the Chat Analyst.",
+        "width": 1380,
+        "height": 740,
+        "color": 7
+      }
+    },
+    {
+      "id": "node-schedule",
+      "name": "Weekday 08:00 UTC Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        -20
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1-5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-exec-trigger",
+      "name": "When the agent uses a tool",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tool"
+            },
+            {
+              "name": "query"
+            },
+            {
+              "name": "state"
+            },
+            {
+              "name": "tier"
+            },
+            {
+              "name": "minOfferingUsd",
+              "type": "number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-settings",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        100
+      ],
+      "notes": "Central configuration node: replace placeholder values before running.",
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-days",
+              "name": "daysBack",
+              "value": 7,
+              "type": "number"
+            },
+            {
+              "id": "cfg-maxf",
+              "name": "maxFilings",
+              "value": 40,
+              "type": "number"
+            },
+            {
+              "id": "cfg-maxe",
+              "name": "maxEnrichPerRun",
+              "value": 12,
+              "type": "number"
+            },
+            {
+              "id": "cfg-inds",
+              "name": "targetIndustries",
+              "value": "={{ [\"Technology\", \"Biotechnology\", \"Health\", \"Commercial\"] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-states",
+              "name": "targetStates",
+              "value": "={{ [] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-minoff",
+              "name": "minOfferingUsd",
+              "value": 500000,
+              "type": "number"
+            },
+            {
+              "id": "cfg-hot",
+              "name": "hotLeadScoreThreshold",
+              "value": 72,
+              "type": "number"
+            },
+            {
+              "id": "cfg-warm",
+              "name": "warmLeadScoreThreshold",
+              "value": 50,
+              "type": "number"
+            },
+            {
+              "id": "cfg-hist",
+              "name": "historyDays",
+              "value": 90,
+              "type": "number"
+            },
+            {
+              "id": "cfg-slack",
+              "name": "slackChannel",
+              "value": "REPLACE_WITH_SLACK_CHANNEL_NAME",
+              "type": "string"
+            },
+            {
+              "id": "cfg-sheet",
+              "name": "excludeSheetUrl",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "cfg-sender",
+              "name": "senderName",
+              "value": "REPLACE_WITH_YOUR_NAME",
+              "type": "string"
+            },
+            {
+              "id": "cfg-val",
+              "name": "senderValueProp",
+              "value": "helping freshly funded teams scale GTM and engineering cleanly",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-if-sheet",
+      "name": "Account sheet configured?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        860,
+        100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c-sheet-url",
+              "leftValue": "={{ String($json.excludeSheetUrl || '').trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-read-sheet",
+      "name": "Read account exclusion sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1100,
+        -40
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Settings').first().json.excludeSheetUrl }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Settings').first().json.excludeSheetUrl }}"
+        },
+        "filtersUI": {},
+        "options": {}
+      }
+    },
+    {
+      "id": "node-collect-excl",
+      "name": "Collect exclusion list",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const rows = $input.all().map((i) => i.json || {});\nconst excludedDomains = new Set();\nconst excludedCompanies = new Set();\nconst targetAccounts = new Set();\n\nfor (const row of rows) {\n  const rawDom = String(row.domain || row.Domain || row.website || row.Website || '').trim().toLowerCase()\n    .replace(/^https?:\\/\\//, '').replace(/^www\\./, '').split('/')[0];\n  const rawCo = String(row.company || row.Company || row.entityName || '').trim().toLowerCase();\n  const status = String(row.status || row.Status || row.type || 'exclude').trim().toLowerCase();\n  if (status === 'target' || status === 'watchlist' || status === 'priority') {\n    if (rawDom) targetAccounts.add(rawDom);\n    if (rawCo) targetAccounts.add(rawCo);\n  } else {\n    if (rawDom) excludedDomains.add(rawDom);\n    if (rawCo) excludedCompanies.add(rawCo);\n  }\n}\n\nreturn [{\n  json: {\n    excludedDomains: Array.from(excludedDomains),\n    excludedCompanies: Array.from(excludedCompanies),\n    targetAccounts: Array.from(targetAccounts),\n    sheetRowsLoaded: rows.length,\n  },\n}];"
+      }
+    },
+    {
+      "id": "node-mode-switch",
+      "name": "Scheduled run or tool call?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1540,
+        100
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Scheduled run",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "sw-sched",
+                    "leftValue": "={{ $('When the agent uses a tool').isExecuted }}",
+                    "rightValue": false,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "outputKey": "Tool call",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "sw-tool",
+                    "leftValue": "={{ $('When the agent uses a tool').isExecuted }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-create-master",
+      "name": "Create startups master table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1920,
+        -260
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "funded_startups_master",
+        "columns": {
+          "column": [
+            {
+              "name": "accessionNumber",
+              "type": "string"
+            },
+            {
+              "name": "cik",
+              "type": "string"
+            },
+            {
+              "name": "entityName",
+              "type": "string"
+            },
+            {
+              "name": "filingType",
+              "type": "string"
+            },
+            {
+              "name": "fileDate",
+              "type": "string"
+            },
+            {
+              "name": "industryGroup",
+              "type": "string"
+            },
+            {
+              "name": "location",
+              "type": "string"
+            },
+            {
+              "name": "state",
+              "type": "string"
+            },
+            {
+              "name": "phone",
+              "type": "string"
+            },
+            {
+              "name": "totalOfferingAmountUsd",
+              "type": "number"
+            },
+            {
+              "name": "totalAmountSoldUsd",
+              "type": "number"
+            },
+            {
+              "name": "capitalDeltaUsd",
+              "type": "number"
+            },
+            {
+              "name": "primaryExecutive",
+              "type": "string"
+            },
+            {
+              "name": "filingUrl",
+              "type": "string"
+            },
+            {
+              "name": "changeType",
+              "type": "string"
+            },
+            {
+              "name": "verifiedDomain",
+              "type": "string"
+            },
+            {
+              "name": "primaryEmail",
+              "type": "string"
+            },
+            {
+              "name": "emailProvider",
+              "type": "string"
+            },
+            {
+              "name": "deliverabilityScore",
+              "type": "number"
+            },
+            {
+              "name": "hasLlmsTxt",
+              "type": "boolean"
+            },
+            {
+              "name": "techStack",
+              "type": "string"
+            },
+            {
+              "name": "openJobsCount",
+              "type": "number"
+            },
+            {
+              "name": "sampleRoles",
+              "type": "string"
+            },
+            {
+              "name": "hiringTechSignals",
+              "type": "string"
+            },
+            {
+              "name": "compositeScore",
+              "type": "number"
+            },
+            {
+              "name": "tier",
+              "type": "string"
+            },
+            {
+              "name": "detectedAt",
+              "type": "date"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "node-create-history",
+      "name": "Create signal history table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2160,
+        -260
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "funding_signal_history",
+        "columns": {
+          "column": [
+            {
+              "name": "accessionNumber",
+              "type": "string"
+            },
+            {
+              "name": "cik",
+              "type": "string"
+            },
+            {
+              "name": "entityName",
+              "type": "string"
+            },
+            {
+              "name": "changeType",
+              "type": "string"
+            },
+            {
+              "name": "capitalDeltaUsd",
+              "type": "number"
+            },
+            {
+              "name": "compositeScore",
+              "type": "number"
+            },
+            {
+              "name": "tier",
+              "type": "string"
+            },
+            {
+              "name": "detectedAt",
+              "type": "date"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "node-prune-history",
+      "name": "Prune expired history rows",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        -340
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "funding_signal_history"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "detectedAt",
+              "condition": "lt",
+              "keyValue": "={{ $now.minus({ days: $('Settings').first().json.historyDays }).toISO() }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-load-existing",
+      "name": "Load existing startups",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2420,
+        -100
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "returnAll": true,
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "funded_startups_master"
+        }
+      }
+    },
+    {
+      "id": "node-fetch-formd",
+      "name": "Fetch Form D filings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2740,
+        -180
+      ],
+      "onError": "continueErrorOutput",
+      "notes": "Connect Generic Header Auth credential: Name=Authorization, Value=Bearer YOUR_APIFY_TOKEN.",
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lafa800~us-form-d-funding-leads/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ daysBack: $('Settings').first().json.daysBack, maxResults: $('Settings').first().json.maxFilings, excludePooledFunds: true, industryGroups: $('Settings').first().json.targetIndustries, states: $('Settings').first().json.targetStates, minOfferingAmountUsd: $('Settings').first().json.minOfferingUsd }) }}",
+        "options": {
+          "timeout": 180000
+        }
+      }
+    },
+    {
+      "id": "node-dedup",
+      "name": "Deduplicate & build candidates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3220,
+        -240
+      ],
+      "parameters": {
+        "jsCode": "const settings = $('Settings').first().json || {};\nconst existingRows = $('Load existing startups').all().map((i) => i.json || {}).filter((r) => r.accessionNumber || r.cik);\nconst rawFilings = $('Fetch Form D filings').all().map((i) => i.json || {}).filter((r) => r.entityName && r.accessionNumber);\n\nconst existingByAcc = new Map();\nconst existingByCik = new Map();\nfor (const row of existingRows) {\n  if (row.accessionNumber) existingByAcc.set(String(row.accessionNumber), row);\n  if (row.cik) existingByCik.set(String(row.cik), row);\n}\n\nconst exclusions = (() => {\n  try {\n    return $('Collect exclusion list').first().json || {};\n  } catch {\n    return { excludedDomains: [], excludedCompanies: [], targetAccounts: [] };\n  }\n})();\nconst excludedCos = new Set((exclusions.excludedCompanies || []).map((s) => String(s).toLowerCase()));\nconst targetSet = new Set((exclusions.targetAccounts || []).map((s) => String(s).toLowerCase()));\n\nfunction cleanBaseName(name) {\n  return String(name || '')\n    .toLowerCase()\n    .replace(/,?\\s*\\b(inc|llc|l\\.l\\.c|corp|corporation|ltd|limited|lp|l\\.p|co|company|holdings|group|labs|technologies|tech|ai|io)\\b\\.?/g, ' ')\n    .replace(/[^a-z0-9\\s]/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\n\nfunction deriveSlug(name) {\n  const cleaned = cleanBaseName(name);\n  const compact = cleaned.replace(/\\s+/g, '');\n  return compact.length >= 3 && compact.length <= 28 ? compact : '';\n}\n\nconst candidates = [];\nconst maxEnrich = Math.max(1, Math.min(25, Number(settings.maxEnrichPerRun) || 12));\n\nfor (const f of rawFilings) {\n  const acc = String(f.accessionNumber || '').trim();\n  const cik = String(f.cik || '').trim();\n  const entityLower = String(f.entityName || '').trim().toLowerCase();\n\n  if (!acc || !entityLower || f.isPooledInvestmentFund === true) continue;\n  if (excludedCos.has(entityLower)) continue;\n\n  const prevAcc = existingByAcc.get(acc);\n  if (prevAcc) continue; // Exact filing already processed\n\n  const prevCik = existingByCik.get(cik);\n  const currSold = Number(f.totalAmountSoldUsd || 0);\n  const prevSold = prevCik ? Number(prevCik.totalAmountSoldUsd || 0) : 0;\n\n  let changeType = 'NEW_OFFERING';\n  if (prevCik) {\n    if (currSold > prevSold + 1000) changeType = 'CAPITAL_INCREASE';\n    else changeType = 'AMENDMENT_UPDATE';\n  }\n\n  const slug = deriveSlug(f.entityName);\n  const guessedDomain = slug ? `${slug}.com` : '';\n  const isTargetAccount = targetSet.has(entityLower) || (guessedDomain && targetSet.has(guessedDomain));\n\n  candidates.push({\n    accessionNumber: acc,\n    cik,\n    entityName: String(f.entityName || '').trim(),\n    filingType: String(f.filingType || 'D'),\n    fileDate: String(f.fileDate || ''),\n    industryGroup: String(f.industryGroup || 'Other'),\n    city: String(f.city || ''),\n    state: String(f.state || ''),\n    phone: String(f.phone || ''),\n    yearOfInc: String(f.yearOfInc || ''),\n    totalOfferingAmountUsd: Number(f.totalOfferingAmountUsd || 0),\n    totalAmountSoldUsd: currSold,\n    capitalDeltaUsd: prevCik ? Math.max(0, currSold - prevSold) : currSold,\n    primaryExecutive: String(f.primaryExecutive || ''),\n    filingUrl: String(f.filingUrl || ''),\n    formDScore: Number(f.leadScore || 0),\n    changeType,\n    atsSlug: slug,\n    candidateDomain: guessedDomain,\n    isTargetAccount,\n  });\n}\n\n// Prioritize biggest raises and target accounts before spending enrichment credits\ncandidates.sort((a, b) => (Number(b.isTargetAccount) - Number(a.isTargetAccount)) || (b.formDScore - a.formDScore) || (b.totalOfferingAmountUsd - a.totalOfferingAmountUsd));\nconst selected = candidates.slice(0, maxEnrich);\nconst domains = Array.from(new Set(selected.map((c) => c.candidateDomain).filter(Boolean)));\nconst slugs = Array.from(new Set(selected.map((c) => c.atsSlug).filter(Boolean)));\n\nreturn [{\n  json: {\n    hasNewCandidates: selected.length > 0,\n    totalScanned: rawFilings.length,\n    selectedCount: selected.length,\n    candidates: selected,\n    domains,\n    atsSlugs: slugs,\n  },\n}];"
+      }
+    },
+    {
+      "id": "node-if-new",
+      "name": "Any new funded startups?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3460,
+        -240
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c-has-new",
+              "leftValue": "={{ $json.hasNewCandidates }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-noop-empty",
+      "name": "No new filings today",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3720,
+        20
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-audit-domains",
+      "name": "Audit candidate domains",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3720,
+        -340
+      ],
+      "onError": "continueRegularOutput",
+      "notes": "Reuse the same Apify Header Auth credential. Audits MX/SPF/DMARC, public contacts, and 35+ SaaS signals ($0 on invalid domains).",
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lafa800~b2b-domain-contact-tech-verifier/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ targets: ($json.domains && $json.domains.length) ? $json.domains : ['skip-placeholder.invalid'], maxContactPages: 1, checkAiReadiness: true, concurrency: 8 }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "node-check-ats",
+      "name": "Check ATS hiring signals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3980,
+        -340
+      ],
+      "onError": "continueRegularOutput",
+      "notes": "Reuse the same Apify Header Auth credential. Checks Greenhouse, Lever, and Ashby public boards ($0 on 404 boards).",
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lafa800~b2b-ats-buying-intent-jobs/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ boards: ($('Deduplicate & build candidates').first().json.atsSlugs && $('Deduplicate & build candidates').first().json.atsSlugs.length) ? $('Deduplicate & build candidates').first().json.atsSlugs : ['nonexistent-skip-board-000'], maxJobsPerBoard: 10 }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "node-merge-score",
+      "name": "Score & draft outreach",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4240,
+        -340
+      ],
+      "parameters": {
+        "jsCode": "const settings = $('Settings').first().json || {};\nconst prep = $('Deduplicate & build candidates').first().json || {};\nconst candidates = Array.isArray(prep.candidates) ? prep.candidates : [];\n\nconst domainItems = (() => {\n  try {\n    return $('Audit candidate domains').all().map((i) => i.json || {});\n  } catch {\n    return [];\n  }\n})();\nconst jobItems = (() => {\n  try {\n    return $('Check ATS hiring signals').all().map((i) => i.json || {});\n  } catch {\n    return [];\n  }\n})();\n\nconst domainMap = new Map();\nfor (const d of domainItems) {\n  const dom = String(d.domain || d.inputTarget || '').trim().toLowerCase();\n  if (dom && d.status && d.status !== 'error') domainMap.set(dom, d);\n}\n\nconst jobsBySlug = new Map();\nfor (const j of jobItems) {\n  const slug = String(j.boardSlug || j.companyName || '').trim().toLowerCase();\n  if (!slug || j.status !== 'ok' || !j.title) continue;\n  if (!jobsBySlug.has(slug)) jobsBySlug.set(slug, []);\n  jobsBySlug.get(slug).push(j);\n}\n\nconst hotThreshold = Number(settings.hotLeadScoreThreshold) || 75;\nconst warmThreshold = Number(settings.warmLeadScoreThreshold) || 55;\nconst nowIso = new Date().toISOString();\n\nconst scored = candidates.map((c) => {\n  const d = domainMap.get(String(c.candidateDomain || '').toLowerCase()) || null;\n  const jobs = jobsBySlug.get(String(c.atsSlug || '').toLowerCase()) || [];\n\n  const verifiedDomain = d ? String(d.domain || c.candidateDomain) : '';\n  const emails = d && Array.isArray(d.emails) ? d.emails : [];\n  const techStack = d && Array.isArray(d.techStack) ? d.techStack : [];\n  const deliverabilityScore = d ? Number(d.deliverabilityScore || 0) : 0;\n  const emailProvider = d ? String(d.emailProvider || 'Unknown') : 'Unknown';\n  const hasLlmsTxt = d ? Boolean(d.hasLlmsTxt) : false;\n\n  const jobSignals = Array.from(new Set(jobs.flatMap((j) => Array.isArray(j.techSignals) ? j.techSignals : []))).slice(0, 10);\n  const sampleRoles = jobs.slice(0, 3).map((j) => String(j.title || '')).filter(Boolean);\n\n  // Deterministic 0-100 Composite Deal-Readiness Score\n  let score = Math.round((Number(c.formDScore || 0) / 100) * 45);\n  if (c.totalOfferingAmountUsd >= 2000000) score += 8;\n  else if (c.totalOfferingAmountUsd >= 500000) score += 4;\n  if (verifiedDomain) score += 10;\n  if (deliverabilityScore >= 70) score += 10;\n  else if (deliverabilityScore >= 40) score += 5;\n  if (techStack.length >= 2) score += 6;\n  if (emails.length > 0) score += 4;\n  if (jobs.length >= 5) score += 18;\n  else if (jobs.length >= 1) score += 12;\n  if (c.isTargetAccount) score += 10;\n  score = Math.min(100, Math.max(0, score));\n\n  const tier = score >= hotThreshold ? 'HOT' : score >= warmThreshold ? 'WARM' : 'WATCH';\n  const primaryEmail = emails[0] || '';\n  const firstName = (c.primaryExecutive || '').split(' ')[0] || 'Team';\n\n  const senderContext = String(settings.senderValueProp || 'helping fast-growing teams scale cleanly after a new round').trim();\n  const outreachSubject = `Congrats on ${c.entityName}'s new raise${jobs.length ? ' + hiring momentum' : ''}`;\n  const outreachBody = [\n    `Hi ${firstName},`,\n    '',\n    `Noticed ${c.entityName}'s recent US Form D filing ($${Number(c.totalOfferingAmountUsd || 0).toLocaleString()} offering in ${c.industryGroup}).`,\n    techStack.length ? `Saw your stack signals (${techStack.slice(0, 4).join(', ')})${jobs.length ? ` alongside ${jobs.length} open role(s) such as ${sampleRoles.join(', ')}` : ''}.` : (jobs.length ? `Saw you are actively hiring across ${jobs.length} open role(s) including ${sampleRoles.join(', ')}.` : `Congrats on the milestone in ${c.city || c.state || 'your market'}.`),\n    `We specialize in ${senderContext}. Worth a quick 10-minute chat next week?`,\n    '',\n    'Best,',\n    String(settings.senderName || 'Your Name'),\n  ].join('\\n');\n\n  return {\n    json: {\n      accessionNumber: c.accessionNumber,\n      cik: c.cik,\n      entityName: c.entityName,\n      filingType: c.filingType,\n      fileDate: c.fileDate,\n      industryGroup: c.industryGroup,\n      location: [c.city, c.state].filter(Boolean).join(', '),\n      state: c.state,\n      phone: c.phone,\n      totalOfferingAmountUsd: c.totalOfferingAmountUsd,\n      totalAmountSoldUsd: c.totalAmountSoldUsd,\n      capitalDeltaUsd: c.capitalDeltaUsd,\n      primaryExecutive: c.primaryExecutive,\n      filingUrl: c.filingUrl,\n      changeType: c.changeType,\n      verifiedDomain,\n      primaryEmail,\n      emailProvider,\n      deliverabilityScore,\n      hasLlmsTxt,\n      techStack: techStack.slice(0, 12).join(', '),\n      openJobsCount: jobs.length,\n      sampleRoles: sampleRoles.join(' | '),\n      hiringTechSignals: jobSignals.join(', '),\n      compositeScore: score,\n      tier,\n      outreachSubject,\n      outreachBody,\n      detectedAt: nowIso,\n    },\n  };\n});\n\nreturn scored;"
+      }
+    },
+    {
+      "id": "node-upsert-master",
+      "name": "Upsert startups master",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4660,
+        -360
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "funded_startups_master"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "cik",
+              "condition": "eq",
+              "keyValue": "={{ $json.cik }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-insert-history",
+      "name": "Log signal history",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4660,
+        -140
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "funding_signal_history"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-if-draft",
+      "name": "HOT lead with verified email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4960,
+        -360
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c-hot",
+              "leftValue": "={{ $json.tier }}",
+              "rightValue": "HOT",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "c-email",
+              "leftValue": "={{ String($json.primaryEmail || '').trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-gmail-draft",
+      "name": "Create Gmail outreach draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        5280,
+        -360
+      ],
+      "onError": "continueRegularOutput",
+      "notes": "Creates a draft for human review — never auto-sends unsolicited cold email.",
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $json.outreachSubject }}",
+        "emailType": "text",
+        "message": "={{ $json.outreachBody }}",
+        "options": {
+          "sendTo": "={{ $json.primaryEmail }}"
+        }
+      }
+    },
+    {
+      "id": "node-compose-digest",
+      "name": "Compose HOT deals Slack digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4960,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all().map((i) => i.json || {}).filter((r) => r.tier === 'HOT');\nif (items.length === 0) {\n  return [{ json: { shouldPost: false, text: '' } }];\n}\n\nitems.sort((a, b) => (b.compositeScore || 0) - (a.compositeScore || 0));\nconst top = items.slice(0, 8);\nconst lines = [\n  `*Deal-Flow Radar: ${items.length} new HOT funded startup(s)*`,\n  '',\n];\n\nfor (const s of top) {\n  const raised = `$${Number(s.totalAmountSoldUsd || 0).toLocaleString()}`;\n  const offering = `$${Number(s.totalOfferingAmountUsd || 0).toLocaleString()}`;\n  const tech = s.techStack ? ` | Stack: ${s.techStack.split(', ').slice(0, 4).join(', ')}` : '';\n  const jobs = s.openJobsCount > 0 ? ` | Hiring: ${s.openJobsCount} role(s)` : '';\n  const draftFlag = s.primaryEmail ? ` | Gmail draft queued (${s.primaryEmail})` : '';\n  lines.push(`• *${s.entityName}* [Score ${s.compositeScore}/100 · ${s.changeType}] — ${s.industryGroup} (${s.location || 'US'})`);\n  lines.push(`  Offering: ${offering} (Raised: ${raised}) | Exec: ${s.primaryExecutive || 'N/A'}${tech}${jobs}${draftFlag}`);\n  lines.push(`  <${s.filingUrl}|View Form D filing>`);\n}\n\nif (items.length > top.length) {\n  lines.push('', `_+${items.length - top.length} more HOT startups stored in Data Table \\`funded_startups_master\\`. Ask the Deal-Flow Analyst in Chat for details._`);\n}\n\nreturn [{ json: { shouldPost: true, count: items.length, text: lines.join('\\n') } }];"
+      }
+    },
+    {
+      "id": "node-if-post",
+      "name": "Anything HOT to post?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5240,
+        -100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c-should-post",
+              "leftValue": "={{ $json.shouldPost }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-compose-fail",
+      "name": "Compose failure alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4960,
+        160
+      ],
+      "parameters": {
+        "jsCode": "const errItem = $input.first()?.json || {};\nconst errMsg = String(errItem.error?.message || errItem.message || errItem.description || 'Upstream Apify Actor request failed');\nconst status = errItem.error?.httpCode || errItem.statusCode || 'unknown';\nreturn [{\n  json: {\n    text: `*Deal-Flow Radar Error Alert*\\n• Stage: Form D Funding Extraction (\\`lafa800/us-form-d-funding-leads\\`)\\n• HTTP Status: \\`${status}\\`\\n• Detail: ${errMsg.slice(0, 300)}\\n• Action: Verify your Apify Header Auth credential and monthly credit balance.`,\n  },\n}];"
+      }
+    },
+    {
+      "id": "node-slack-post",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        5540,
+        20
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slackChannel }}"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "mrkdwn": true,
+          "includeLinkToWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "node-chat-trigger",
+      "name": "When a chat message arrives",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        720
+      ],
+      "parameters": {
+        "public": false,
+        "options": {
+          "title": "B2B Deal-Flow Analyst",
+          "subtitle": "Ask about freshly funded US startups, tech stacks, and hiring signals",
+          "inputPlaceholder": "Which tech startups raised over $1M this week and are hiring?"
+        }
+      }
+    },
+    {
+      "id": "node-ai-agent",
+      "name": "Deal-Flow Analyst Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        320,
+        720
+      ],
+      "parameters": {
+        "options": {
+          "maxIterations": 8,
+          "systemMessage": "You are a B2B deal-flow analyst answering questions from tracked US Form D funding filings enriched with domain/tech stack and ATS hiring data. Always call one of your three tools (Find_funded_startups, Inspect_startup_signals, Pipeline_summary) before answering. Use only verified facts returned by tools; never invent funding numbers, emails, or job counts. Include filing date, USD amounts, and tier score. Keep answers crisp: 1-2 summary sentences followed by up to 8 bullet points."
+        }
+      }
+    },
+    {
+      "id": "node-openai-model",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        220,
+        960
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini",
+          "cachedResultName": "gpt-5-mini"
+        },
+        "options": {},
+        "responsesApiEnabled": false
+      }
+    },
+    {
+      "id": "node-chat-memory",
+      "name": "Chat memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        480,
+        960
+      ],
+      "parameters": {
+        "contextWindowLength": 10
+      }
+    },
+    {
+      "id": "node-tool-find",
+      "name": "Find_funded_startups",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        960
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "description": "Search tracked Form D funded startups by keyword (company, industry, tech stack, role), US state, tier (HOT/WARM/WATCH), or minimum offering amount in USD.",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "tool": "find_startups",
+            "query": "={{ $fromAI('query', 'Optional keyword matching company name, industry, tech stack, or role; empty for all.', 'string') }}",
+            "state": "={{ $fromAI('state', 'Optional 2-letter US state code such as CA, NY, TX; empty for all.', 'string') }}",
+            "tier": "={{ $fromAI('tier', 'Optional tier filter: HOT, WARM, or WATCH; empty for all.', 'string') }}",
+            "minOfferingUsd": "={{ $fromAI('minOfferingUsd', 'Optional minimum offering amount in USD; 0 for no minimum.', 'number') }}"
+          },
+          "schema": [
+            {
+              "id": "tool",
+              "displayName": "tool",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "query",
+              "displayName": "query",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "minOfferingUsd",
+              "displayName": "minOfferingUsd",
+              "type": "number",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-tool-inspect",
+      "name": "Inspect_startup_signals",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1000,
+        960
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "description": "Return a full dossier for one tracked startup: offering size, capital raised, primary executive, verified domain, email deliverability score, tech stack, open ATS jobs, and history events.",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "tool": "inspect_signals",
+            "query": "={{ $fromAI('query', 'Company name or domain to inspect.', 'string') }}",
+            "state": "",
+            "tier": "",
+            "minOfferingUsd": 0
+          },
+          "schema": [
+            {
+              "id": "tool",
+              "displayName": "tool",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "query",
+              "displayName": "query",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "minOfferingUsd",
+              "displayName": "minOfferingUsd",
+              "type": "number",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-tool-summary",
+      "name": "Pipeline_summary",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1240,
+        960
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "description": "Aggregate summary of the funded startups pipeline: counts by HOT/WARM/WATCH tier, total offering USD, hiring count, top industries, and top states.",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "tool": "pipeline_summary",
+            "query": "",
+            "state": "",
+            "tier": "",
+            "minOfferingUsd": 0
+          },
+          "schema": [
+            {
+              "id": "tool",
+              "displayName": "tool",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "query",
+              "displayName": "query",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "state",
+              "displayName": "state",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "type": "string",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "minOfferingUsd",
+              "displayName": "minOfferingUsd",
+              "type": "number",
+              "required": false,
+              "display": true,
+              "removed": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-load-for-tool",
+      "name": "Load startups for analyst",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1940,
+        820
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "returnAll": true,
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "funded_startups_master"
+        }
+      }
+    },
+    {
+      "id": "node-tool-switch",
+      "name": "Which analyst tool?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2220,
+        820
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "find_startups",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "t-find",
+                    "leftValue": "={{ $('When the agent uses a tool').first().json.tool }}",
+                    "rightValue": "find_startups",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "outputKey": "inspect_signals",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "t-insp",
+                    "leftValue": "={{ $('When the agent uses a tool').first().json.tool }}",
+                    "rightValue": "inspect_signals",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "outputKey": "pipeline_summary",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "t-sum",
+                    "leftValue": "={{ $('When the agent uses a tool').first().json.tool }}",
+                    "rightValue": "pipeline_summary",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-ans-find",
+      "name": "Answer: find startups",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        680
+      ],
+      "parameters": {
+        "jsCode": "const args = $('When the agent uses a tool').first().json || {};\nconst rows = $('Load startups for analyst').all().map((i) => i.json || {}).filter((r) => r.entityName);\nconst query = String(args.query || '').trim().toLowerCase();\nconst state = String(args.state || '').trim().toUpperCase();\nconst tier = String(args.tier || '').trim().toUpperCase();\nconst minOffering = Number(args.minOfferingUsd || 0);\n\nlet matches = rows.filter((r) => {\n  if (state && String(r.state || '').toUpperCase() !== state) return false;\n  if (tier && String(r.tier || '').toUpperCase() !== tier) return false;\n  if (minOffering > 0 && Number(r.totalOfferingAmountUsd || 0) < minOffering) return false;\n  if (query) {\n    const hay = `${r.entityName} ${r.industryGroup} ${r.techStack} ${r.sampleRoles} ${r.primaryExecutive}`.toLowerCase();\n    if (!hay.includes(query)) return false;\n  }\n  return true;\n});\n\nmatches.sort((a, b) => (Number(b.compositeScore || 0) - Number(a.compositeScore || 0)) || (Number(b.totalOfferingAmountUsd || 0) - Number(a.totalOfferingAmountUsd || 0)));\nconst top = matches.slice(0, 10);\n\nif (top.length === 0) {\n  return [{ json: { response: `No matching startups found in funded_startups_master (${rows.length} total tracked). Run the daily schedule once or relax filters.` } }];\n}\n\nconst lines = [`Found ${matches.length} startup(s) (showing top ${top.length}):`];\nfor (const s of top) {\n  lines.push(`- ${s.entityName} [${s.tier} ${s.compositeScore}/100] | ${s.industryGroup} | ${s.location} | Offering $${Number(s.totalOfferingAmountUsd || 0).toLocaleString()} (Raised $${Number(s.totalAmountSoldUsd || 0).toLocaleString()}) | Filed ${s.fileDate} | Jobs: ${s.openJobsCount || 0} | Domain: ${s.verifiedDomain || 'unverified'}`);\n}\nreturn [{ json: { response: lines.join('\\n') } }];"
+      }
+    },
+    {
+      "id": "node-load-hist-tool",
+      "name": "Load signal history",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2560,
+        860
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "returnAll": true,
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "funding_signal_history"
+        }
+      }
+    },
+    {
+      "id": "node-ans-inspect",
+      "name": "Answer: inspect startup",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        860
+      ],
+      "parameters": {
+        "jsCode": "const args = $('When the agent uses a tool').first().json || {};\nconst company = String(args.query || '').trim().toLowerCase();\nconst rows = $('Load startups for analyst').all().map((i) => i.json || {}).filter((r) => r.entityName);\nconst history = $('Load signal history').all().map((i) => i.json || {});\n\nconst match = rows.find((r) => String(r.entityName || '').toLowerCase().includes(company) || String(r.verifiedDomain || '').toLowerCase().includes(company));\nif (!match) {\n  return [{ json: { response: `No tracked startup matching \"${args.query || ''}\". Available count: ${rows.length}.` } }];\n}\n\nconst events = history.filter((h) => h.cik === match.cik || h.accessionNumber === match.accessionNumber).slice(0, 5);\nconst lines = [\n  `Company: ${match.entityName} (${match.tier}, Score ${match.compositeScore}/100)`,\n  `Filing: ${match.filingType} on ${match.fileDate} | Offering: $${Number(match.totalOfferingAmountUsd || 0).toLocaleString()} | Raised: $${Number(match.totalAmountSoldUsd || 0).toLocaleString()}`,\n  `Location & Phone: ${match.location || 'N/A'} | ${match.phone || 'N/A'}`,\n  `Primary Executive: ${match.primaryExecutive || 'N/A'}`,\n  `Domain & Email: ${match.verifiedDomain || 'Not verified'} | Contact: ${match.primaryEmail || 'None'} | Email Provider: ${match.emailProvider || 'Unknown'} | Deliverability: ${match.deliverabilityScore || 0}/100`,\n  `Tech Stack: ${match.techStack || 'None detected'}`,\n  `Active Hiring: ${match.openJobsCount || 0} role(s) | Sample Roles: ${match.sampleRoles || 'None'} | Hiring Tech Signals: ${match.hiringTechSignals || 'None'}`,\n  `Filing URL: ${match.filingUrl}`,\n  `Recent History Events (${events.length}): ${events.map((e) => `${e.changeType} on ${String(e.detectedAt || '').slice(0, 10)}`).join('; ') || 'Initial capture'}`,\n];\nreturn [{ json: { response: lines.join('\\n') } }];"
+      }
+    },
+    {
+      "id": "node-ans-summary",
+      "name": "Answer: pipeline summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        1040
+      ],
+      "parameters": {
+        "jsCode": "const rows = $('Load startups for analyst').all().map((i) => i.json || {}).filter((r) => r.entityName);\nif (rows.length === 0) {\n  return [{ json: { response: 'Pipeline is currently empty. Run the weekday trigger once to populate funded_startups_master.' } }];\n}\n\nconst byTier = { HOT: 0, WARM: 0, WATCH: 0 };\nconst byIndustry = {};\nconst byState = {};\nlet totalOffering = 0;\nlet hiringCount = 0;\n\nfor (const r of rows) {\n  const t = String(r.tier || 'WATCH');\n  byTier[t] = (byTier[t] || 0) + 1;\n  const ind = String(r.industryGroup || 'Other');\n  byIndustry[ind] = (byIndustry[ind] || 0) + 1;\n  const st = String(r.state || 'N/A');\n  byState[st] = (byState[st] || 0) + 1;\n  totalOffering += Number(r.totalOfferingAmountUsd || 0);\n  if (Number(r.openJobsCount || 0) > 0) hiringCount += 1;\n}\n\nconst topInds = Object.entries(byIndustry).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `${k} (${v})`).join(', ');\nconst topStates = Object.entries(byState).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `${k} (${v})`).join(', ');\n\nreturn [{\n  json: {\n    response: [\n      `Tracked Operating Startups: ${rows.length} (HOT: ${byTier.HOT}, WARM: ${byTier.WARM}, WATCH: ${byTier.WATCH})`,\n      `Total Offering Volume: $${totalOffering.toLocaleString()} | Actively Hiring on ATS: ${hiringCount}`,\n      `Top Industries: ${topInds}`,\n      `Top States: ${topStates}`,\n    ].join('\\n'),\n  },\n}];"
+      }
+    }
+  ],
+  "connections": {
+    "Weekday 08:00 UTC Trigger": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When the agent uses a tool": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Account sheet configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Account sheet configured?": {
+      "main": [
+        [
+          {
+            "node": "Read account exclusion sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Collect exclusion list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read account exclusion sheet": {
+      "main": [
+        [
+          {
+            "node": "Collect exclusion list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect exclusion list": {
+      "main": [
+        [
+          {
+            "node": "Scheduled run or tool call?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled run or tool call?": {
+      "main": [
+        [
+          {
+            "node": "Create startups master table",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Load startups for analyst",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create startups master table": {
+      "main": [
+        [
+          {
+            "node": "Create signal history table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create signal history table": {
+      "main": [
+        [
+          {
+            "node": "Prune expired history rows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Load existing startups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load existing startups": {
+      "main": [
+        [
+          {
+            "node": "Fetch Form D filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Form D filings": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate & build candidates",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Compose failure alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate & build candidates": {
+      "main": [
+        [
+          {
+            "node": "Any new funded startups?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any new funded startups?": {
+      "main": [
+        [
+          {
+            "node": "Audit candidate domains",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No new filings today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit candidate domains": {
+      "main": [
+        [
+          {
+            "node": "Check ATS hiring signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check ATS hiring signals": {
+      "main": [
+        [
+          {
+            "node": "Score & draft outreach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score & draft outreach": {
+      "main": [
+        [
+          {
+            "node": "Upsert startups master",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log signal history",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HOT lead with verified email?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Compose HOT deals Slack digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HOT lead with verified email?": {
+      "main": [
+        [
+          {
+            "node": "Create Gmail outreach draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Compose HOT deals Slack digest": {
+      "main": [
+        [
+          {
+            "node": "Anything HOT to post?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything HOT to post?": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Compose failure alert": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When a chat message arrives": {
+      "main": [
+        [
+          {
+            "node": "Deal-Flow Analyst Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Deal-Flow Analyst Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Deal-Flow Analyst Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find_funded_startups": {
+      "ai_tool": [
+        [
+          {
+            "node": "Deal-Flow Analyst Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inspect_startup_signals": {
+      "ai_tool": [
+        [
+          {
+            "node": "Deal-Flow Analyst Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pipeline_summary": {
+      "ai_tool": [
+        [
+          {
+            "node": "Deal-Flow Analyst Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load startups for analyst": {
+      "main": [
+        [
+          {
+            "node": "Which analyst tool?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which analyst tool?": {
+      "main": [
+        [
+          {
+            "node": "Answer: find startups",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Load signal history",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Answer: pipeline summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load signal history": {
+      "main": [
+        [
+          {
+            "node": "Answer: inspect startup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "Sales"
+    },
+    {
+      "name": "Lead Generation"
+    },
+    {
+      "name": "AI"
+    },
+    {
+      "name": "Market Research"
+    }
+  ]
+}
