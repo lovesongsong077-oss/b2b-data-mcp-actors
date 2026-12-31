@@ -1,34 +1,13 @@
 {
   "mcpServers": {
-    "b2b-domain-auditor": {
-      "url": "https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier",
-      "headers": {
-        "Authorization": "Bearer ${env:APIFY_TOKEN}"
-      }
-    },
-    "b2b-ats-intent-jobs": {
-      "url": "https://mcp.apify.com?tools=lafa800/b2b-ats-buying-intent-jobs",
-      "headers": {
-        "Authorization": "Bearer ${env:APIFY_TOKEN}"
-      }
-    },
-    "shopify-price-diff-monitor": {
-      "url": "https://mcp.apify.com?tools=lafa800/shopify-catalog-price-diff-monitor",
-      "headers": {
-        "Authorization": "Bearer ${env:APIFY_TOKEN}"
-      }
-    },
-    "geo-ai-search-auditor": {
-      "url": "https://mcp.apify.com?tools=lafa800/geo-ai-search-readiness-auditor",
-      "headers": {
-        "Authorization": "Bearer ${env:APIFY_TOKEN}"
-      }
-    },
-    "us-form-d-funding-leads": {
-      "url": "https://mcp.apify.com?tools=lafa800/us-form-d-funding-leads",
-      "headers": {
-        "Authorization": "Bearer ${env:APIFY_TOKEN}"
-      }
+    "b2b-data-mcp": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "b2b-data-mcp"
+      ]
     }
   }
 }

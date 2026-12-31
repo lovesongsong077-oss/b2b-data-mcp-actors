@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+docs
+n8n-templates
+ops
+scripts
+tests
+mcp-configs
+*.egg-info
+dist
+build
