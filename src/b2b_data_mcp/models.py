@@ -159,6 +159,8 @@ class FormDFilingItem(BaseModel):
     companyName: str = Field(description="Legal issuer company name.")
     entityType: str = Field(description="Entity structure (e.g., Corporation, Limited Liability Company).")
     industryGroup: str = Field(description="SEC Form D industry group classification.")
+    entityClassification: str = Field(description="Operating vs passive entity class (e.g., 'operating_startup', 'operating_company', 'spv_holding', 'real_estate_syndication', 'pooled_fund').")
+    roundStage: str = Field(description="Inferred funding stage (e.g., 'Pre-Seed', 'Seed', 'Series A', 'SAFE / Convertible Bridge', 'Debt / Credit Facility').")
     isPooledInvestmentFund: bool = Field(description="Whether SEC metadata identifies the issuer as a pooled/hedge/PE fund.")
     state: str = Field(description="Issuer state/jurisdiction code.")
     city: str = Field(description="Issuer city.")

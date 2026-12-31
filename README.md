@@ -118,6 +118,83 @@ Or using Docker (zero local Python dependencies):
 
 ---
 
+## Example Tool Inputs & Verified Outputs
+
+### 1. `audit_geo_ai_readiness` — Input & Excerpt of Live Output (`python.org`)
+
+```json
+// Tool call arguments
+{
+  "url": "https://python.org",
+  "generate_fix_pack": true,
+  "max_discovery_pages": 4
+}
+```
+
+```json
+{
+  "status": "ok",
+  "domain": "python.org",
+  "geoScore": 61,
+  "geoGrade": "C",
+  "scoreBreakdown": { "aiCrawler": 25, "llmsTxt": 0, "structuredData": 14, "citationContent": 22 },
+  "csrRiskLevel": "low",
+  "discoveredSubpagesCount": 4,
+  "generatedLlmsTxt": "# Python\n\n> The official home of the Python Programming Language\n\n## Core Pages\n...",
+  "generatedRobotsTxtPatch": "User-agent: GPTBot\nAllow: /\n...",
+  "generatedJsonLd": { "@context": "https://schema.org", "@graph": [{ "@type": "Organization" }, { "@type": "WebSite" }] }
+}
+```
+
+### 2. `audit_b2b_domain` — Input & Excerpt of Live Output (`stripe.com`)
+
+```json
+// Tool call arguments
+{ "target": "stripe.com", "max_contact_pages": 1 }
+```
+
+```json
+{
+  "status": "ok",
+  "domain": "stripe.com",
+  "emailProvider": "Google Workspace",
+  "hasMx": true,
+  "hasSpf": true,
+  "hasDmarc": true,
+  "deliverabilityScore": 100,
+  "deliverabilityTier": "high",
+  "techStack": ["Apple Business", "Atlassian Cloud", "DocuSign", "Google Analytics 4", "Google Workspace", "Microsoft 365"],
+  "dnsFixRecommendations": []
+}
+```
+
+### 3. `search_sec_form_d_filings` — Input & Excerpt of Live Output
+
+```json
+// Tool call arguments
+{ "days_back": 14, "max_results": 3, "exclude_pooled_funds": true, "exclude_spv_and_real_estate": true }
+```
+
+```json
+{
+  "status": "ok",
+  "totalEftsHits": 2701,
+  "filings": [
+    {
+      "companyName": "Small Step, Inc.",
+      "entityClassification": "operating_startup",
+      "roundStage": "SAFE / Convertible Bridge",
+      "industryGroup": "Other Technology",
+      "totalAmountSoldUsd": 2090000.0,
+      "isPooledInvestmentFund": false,
+      "leadScore": 80
+    }
+  ]
+}
+```
+
+---
+
 ## Configuration (All Optional)
 
 This server requires **zero environment variables** to start or run all 5 tools. Optional overrides:

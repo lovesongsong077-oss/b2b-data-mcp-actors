@@ -802,14 +802,14 @@ async def inspect_shopify_catalog_diff(
     title="Search US SEC Form D Startup Funding Filings",
     description=(
         "Query live US SEC EDGAR Form D private-placement XML filings to discover freshly funded "
-        "operating startups with offering size, capital raised USD, executive roster, state, "
-        "phone, and deterministic B2B lead score (0-100), automatically filtering out pooled "
-        "investment, hedge, and private-equity funds by default. Use when prospecting newly "
-        "funded US private companies; do NOT use for public-company 10-K/10-Q filings or job "
-        "board hiring signals (use fetch_ats_buying_intent_jobs instead). No API key required; "
-        "queries official SEC EDGAR endpoints (efts.sec.gov, www.sec.gov) with a compliant "
-        "User-Agent and built-in <=5 req/s rate limiting. Interactive cap is 25 qualified filings "
-        "per call."
+        "operating startups with offering size, capital raised USD, inferred roundStage, "
+        "executive roster, state, phone, and deterministic B2B lead score (0-100), automatically "
+        "filtering out pooled investment/hedge/PE funds and passive real-estate/SPV shells by "
+        "default. Use when prospecting newly funded US private companies; do NOT use for "
+        "public-company 10-K/10-Q filings or job board hiring signals (use "
+        "fetch_ats_buying_intent_jobs instead). No API key required; queries official SEC EDGAR "
+        "endpoints (efts.sec.gov, www.sec.gov) with a compliant User-Agent and built-in <=4.5 "
+        "req/s rate limiting. Interactive cap is 25 qualified filings per call."
     ),
     annotations=ToolAnnotations(
         title="Search US SEC Form D Startup Funding Filings",
@@ -844,6 +844,13 @@ async def search_sec_form_d_filings(
         Field(
             default=True,
             description="When true (default), automatically exclude hedge funds, PE/VC funds, and REITs.",
+        ),
+    ] = True,
+    exclude_spv_and_real_estate: Annotated[
+        bool,
+        Field(
+            default=True,
+            description="When true (default), also exclude real-estate syndication LPs, oil/gas partnerships, and acquisition SPV/holding shells.",
         ),
     ] = True,
     include_amendments: Annotated[
@@ -910,8 +917,8 @@ async def search_sec_form_d_filings(
             timeout=httpx.Timeout(18.0, connect=8.0),
             follow_redirects=True,
         ) as client:
-            # Scan up to 40 raw hits to satisfy filters while staying fast (<12s) and respectful to SEC EDGAR.
-            raw_scan_budget = min(45, max(15, max_results * 3))
+            # Scan up to 50 raw hits to satisfy 2-layer filters while staying fast and respectful to SEC EDGAR.
+            raw_scan_budget = min(50, max(20, max_results * 5))
             hits, total_hits = await formd_engine.search_efts_hits(
                 client,
                 limiter,
@@ -937,13 +944,16 @@ async def search_sec_form_d_filings(
                     continue
                 inspected += 1
 
-                if exclude_pooled_funds and parsed.get("isPooledInvestmentFund"):
+                if (exclude_pooled_funds and parsed.get("isPooledInvestmentFund")) or (
+                    exclude_spv_and_real_estate and parsed.get("isPassiveVehicle")
+                ):
                     excluded_funds += 1
                     continue
 
                 if not formd_engine.matches_lead_filters(
                     parsed,
                     exclude_pooled_funds=exclude_pooled_funds,
+                    exclude_spv_and_real_estate=exclude_spv_and_real_estate,
                     industry_groups=industry_terms,
                     states=state_terms,
                     min_offering_usd=None,
@@ -969,6 +979,8 @@ async def search_sec_form_d_filings(
                         companyName=str(parsed.get("entityName") or ""),
                         entityType=str(parsed.get("entityType") or ""),
                         industryGroup=str(parsed.get("industryGroup") or ""),
+                        entityClassification=str(parsed.get("entityClassification") or "operating_company"),
+                        roundStage=str(parsed.get("roundStage") or "Undisclosed / Indefinite"),
                         isPooledInvestmentFund=bool(parsed.get("isPooledInvestmentFund")),
                         state=str(parsed.get("state") or ""),
                         city=str(parsed.get("city") or ""),
