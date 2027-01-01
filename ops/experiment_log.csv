@@ -26,3 +26,8 @@ date_utc,sku,actor_slug,is_public,is_listed,days_since_launch,total_users,u7,u30
 2026-12-31,SKU-4,lafa800/shopify-catalog-price-diff-monitor,True,True,3,1,0,0,4,0,0,0,0.0,0,0.0,PAY_PER_EVENT,YELLOW,Day 3: u30=0
 2026-12-31,SKU-5,lafa800/geo-ai-search-readiness-auditor,True,True,3,1,0,0,2,0,0,0,0.0,0,0.0,PAY_PER_EVENT,YELLOW,Day 3: u30=0
 2026-12-31,SKU-6,lafa800/us-form-d-funding-leads,True,True,3,1,0,0,2,0,0,0,0.0,0,0.0,PAY_PER_EVENT,YELLOW,Day 3: u30=0
+2027-01-01,SKU-1,lafa800/b2b-domain-contact-tech-verifier,True,True,6,1,0,0,2,0,0,0,0.0,0,0.0,PAY_PER_EVENT,YELLOW,Day 6: u30=0
+2027-01-01,SKU-3,lafa800/b2b-ats-buying-intent-jobs,True,True,6,1,0,0,2,0,0,0,0.0,0,0.0,PAY_PER_EVENT,YELLOW,Day 6: u30=0
+2027-01-01,SKU-4,lafa800/shopify-catalog-price-diff-monitor,True,True,4,1,0,0,4,0,0,0,0.0,0,0.0,PAY_PER_EVENT,YELLOW,Day 4: u30=0
+2027-01-01,SKU-5,lafa800/geo-ai-search-readiness-auditor,True,True,4,1,0,0,2,0,0,0,0.0,0,0.0,PAY_PER_EVENT,YELLOW,Day 4: u30=0
+2027-01-01,SKU-6,lafa800/us-form-d-funding-leads,True,True,4,1,0,0,2,0,0,0,0.0,0,0.0,PAY_PER_EVENT,YELLOW,Day 4: u30=0
