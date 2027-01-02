@@ -62,6 +62,15 @@ class GeoAuditResult(BaseModel):
         description="RFC 9309 status ('allowed', 'blocked', 'partial', 'unspecified') for 10 major AI crawlers.",
     )
     blockedAiCrawlers: list[str] = Field(default_factory=list, description="AI crawler user-agents explicitly blocked by robots.txt.")
+    liveAiBotMatrix: dict[str, Any] = Field(
+        default_factory=dict,
+        description="Live HTTP simulation results across 6 AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Googlebot) vs Chrome baseline.",
+    )
+    liveAiBotSummary: dict[str, Any] = Field(
+        default_factory=dict,
+        description="Rollup of live AI-bot reachability, silent WAF blocks, edge provider, and robotsVsLiveMismatch flag.",
+    )
+    siteAvgAeoCitability: float = Field(default=0.0, description="Average 0-100 Answer-Engine Optimization (AEO) citability score across audited pages.")
     hasLlmsTxt: bool = Field(description="Whether a valid non-HTML /llms.txt exists.")
     llmsTxtValidFormat: bool = Field(description="Whether /llms.txt conforms to llmstxt.org Markdown H1 + link structure.")
     llmsTxtLinkCount: int = Field(description="Number of structured Markdown links inside /llms.txt.")
@@ -69,16 +78,25 @@ class GeoAuditResult(BaseModel):
     hasSitemap: bool = Field(description="Whether sitemap.xml (or robots.txt Sitemap directive) was reachable.")
     sitemapEntryCount: int = Field(description="Count of <loc> entries found in the inspected sitemap.")
     jsonLdTypes: list[str] = Field(default_factory=list, description="Schema.org @type values detected in JSON-LD blocks.")
+    schemaValidationIssues: list[dict[str, Any]] = Field(
+        default_factory=list,
+        description="Missing required Schema.org rich-result properties detected in JSON-LD blocks.",
+    )
     wordCount: int = Field(description="Visible static HTML word count on the homepage.")
     csrRiskLevel: str = Field(description="Client-side rendering / JS-shell blindspot risk: 'low', 'medium', 'high', or 'unknown'.")
     textToHtmlRatio: float = Field(description="Ratio of visible text characters to raw HTML bytes.")
     discoveredSubpagesCount: int = Field(description="Count of key internal subpages discovered and inspected.")
-    discoveredSubpages: list[dict[str, Any]] = Field(default_factory=list, description="Inspected key internal pages (category, url, title, description).")
+    discoveredSubpages: list[dict[str, Any]] = Field(default_factory=list, description="Inspected key internal pages with per-page AEO citability scores.")
     recommendations: list[dict[str, Any]] = Field(default_factory=list, description="Prioritized remediation items with severity, category, and actionable message.")
     generatedLlmsTxt: str | None = Field(default=None, description="Ready-to-deploy llmstxt.org compliant /llms.txt file synthesized from live pages.")
     generatedRobotsTxtPatch: str | None = Field(default=None, description="Ready-to-paste robots.txt patch enabling core AI search bots while isolating private paths.")
     generatedJsonLd: dict[str, Any] | None = Field(default=None, description="Ready-to-embed Schema.org JSON-LD @graph object (Organization, WebSite, and real FAQPage if present).")
+    generatedWafPatch: str | None = Field(default=None, description="Ready-to-paste Cloudflare/CDN WAF allowlist expression when live edge bot blocking is detected.")
     executiveAuditMarkdown: str | None = Field(default=None, description="Stakeholder-ready Markdown audit summary.")
+    cloudScaleNote: str = Field(
+        default="Single-site interactive audit complete. For multi-site batches, head-to-head competitor gap benchmarks, broken-link checks, and white-label print-to-PDF Agency HTML reports, run https://apify.com/lafa800/geo-ai-search-readiness-auditor",
+        description="Guidance for scaling single-site MCP checks to bulk/agency cloud runs.",
+    )
     errorCode: str | None = Field(default=None, description="Machine-readable error code when status is 'error' (e.g., WAF_BLOCKED_HTTP_403, UNREACHABLE_OR_TIMEOUT).")
     auditedAt: str = Field(description="UTC ISO-8601 timestamp of the audit.")
 

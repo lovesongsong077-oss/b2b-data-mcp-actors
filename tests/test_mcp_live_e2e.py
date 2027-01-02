@@ -55,6 +55,10 @@ async def test_live_all_five_tools_normal_and_negative_paths() -> None:
             assert geo_data["generatedRobotsTxtPatch"] and "GPTBot" in geo_data["generatedRobotsTxtPatch"]
             assert geo_data["generatedJsonLd"] and "@graph" in geo_data["generatedJsonLd"]
             assert geo_data["discoveredSubpagesCount"] >= 2
+            assert geo_data["liveAiBotSummary"]["botsTested"] == 6
+            assert geo_data["liveAiBotSummary"]["verifiedAccessibleCount"] == 6
+            assert geo_data["siteAvgAeoCitability"] > 0
+            assert "lafa800/geo-ai-search-readiness-auditor" in geo_data["cloudScaleNote"]
 
             geo_waf = await session.call_tool(
                 "audit_geo_ai_readiness",

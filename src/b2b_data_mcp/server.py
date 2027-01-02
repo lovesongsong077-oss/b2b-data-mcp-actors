@@ -321,15 +321,16 @@ async def audit_b2b_domain(
     title="Audit Website GEO AI-Search Readiness & Generate Fix Pack",
     description=(
         "Audit a public website's Generative Engine Optimization (GEO) and AI-search readiness "
-        "(0-100 score, grade A+ to F) across 10 AI crawlers in robots.txt (GPTBot, OAI-SearchBot, "
-        "ClaudeBot, PerplexityBot, etc.), /llms.txt, sitemap.xml, Schema.org JSON-LD, and SPA/CSR "
-        "blindspots, and optionally synthesize ready-to-deploy llms.txt, robots.txt patch, and "
-        "JSON-LD fix files from live subpages. Use when evaluating AI-search visibility or "
-        "generating GEO remediation files; do NOT use for DNS MX/SPF/DMARC email checks or B2B "
-        "contact lookup (use audit_b2b_domain instead). No API key required; performs read-only "
-        "static HTTPS fetches without executing JavaScript (reports csrRiskLevel honestly) and "
-        "blocks private/loopback/metadata IPs. WAF-blocked (403/429) or dead URLs return "
-        "status='error' with explicit errorCode."
+        "(0-100 score, grade A+ to F) by live-testing 6 AI crawler HTTP requests (GPTBot, "
+        "OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Googlebot) against Chrome "
+        "baseline to catch silent Cloudflare/WAF blocks, plus robots.txt, /llms.txt, sitemap.xml, "
+        "Schema.org required-field validation, multi-page AEO citability, and SPA/CSR risk; "
+        "optionally synthesizes deployable /llms.txt, robots.txt, JSON-LD, and Cloudflare WAF "
+        "fix files. Use when evaluating AI-search visibility or generating GEO remediation files; "
+        "do NOT use for DNS MX/SPF/DMARC email checks or B2B contact lookup (use audit_b2b_domain "
+        "instead). No API key required; performs read-only static HTTPS fetches without executing "
+        "JavaScript and blocks private/loopback/metadata IPs. WAF-blocked (403/429) or dead URLs "
+        "return status='error' with explicit errorCode."
     ),
     annotations=ToolAnnotations(
         title="Audit Website GEO AI-Search Readiness & Generate Fix Pack",
@@ -358,22 +359,23 @@ async def audit_geo_ai_readiness(
             default=True,
             description=(
                 "When true (default), crawls key public subpages and synthesizes ready-to-deploy "
-                "generatedLlmsTxt, generatedRobotsTxtPatch, generatedJsonLd, and executiveAuditMarkdown."
+                "generatedLlmsTxt, generatedRobotsTxtPatch, generatedJsonLd, generatedWafPatch, "
+                "and executiveAuditMarkdown."
             ),
         ),
     ] = True,
     max_discovery_pages: Annotated[
         int,
         Field(
-            default=4,
+            default=3,
             ge=0,
             le=6,
             description=(
                 "Maximum internal key subpages (/docs, /pricing, /about, /blog, /faq) to probe "
-                "when generate_fix_pack is true (0 to 6; default 4)."
+                "for multi-page AEO citability and /llms.txt generation (0 to 6; default 3)."
             ),
         ),
-    ] = 4,
+    ] = 3,
     check_sitemap: Annotated[
         bool,
         Field(
@@ -399,6 +401,8 @@ async def audit_geo_ai_readiness(
             client=client,
             generate_fix_pack=generate_fix_pack,
             max_discovery_pages=max_discovery_pages,
+            test_live_ai_bots=True,
+            check_broken_links=False,
             check_sitemap=check_sitemap,
             check_llms_full=True,
             timeout_secs=timeout_secs,
@@ -423,6 +427,9 @@ async def audit_geo_ai_readiness(
         hasRobotsTxt=bool(raw.get("hasRobotsTxt")),
         aiCrawlers=raw.get("aiCrawlers") or {},
         blockedAiCrawlers=raw.get("blockedAiCrawlers") or [],
+        liveAiBotMatrix=raw.get("liveAiBotMatrix") or {},
+        liveAiBotSummary=raw.get("liveAiBotSummary") or {},
+        siteAvgAeoCitability=float(raw.get("siteAvgAeoCitability") or 0.0),
         hasLlmsTxt=bool(raw.get("hasLlmsTxt")),
         llmsTxtValidFormat=bool(raw.get("llmsTxtValid")),
         llmsTxtLinkCount=int(raw.get("llmsTxtLinkCount") or 0),
@@ -430,6 +437,7 @@ async def audit_geo_ai_readiness(
         hasSitemap=bool(raw.get("hasSitemap")),
         sitemapEntryCount=int(raw.get("sitemapEntryCount") or 0),
         jsonLdTypes=raw.get("schemaTypes") or [],
+        schemaValidationIssues=raw.get("schemaValidationIssues") or [],
         wordCount=int(raw.get("wordCount") or 0),
         csrRiskLevel=raw.get("csrRiskLevel") or "unknown",
         textToHtmlRatio=float(raw.get("textToHtmlRatio") or 0.0),
@@ -439,6 +447,7 @@ async def audit_geo_ai_readiness(
         generatedLlmsTxt=raw.get("generatedLlmsTxt"),
         generatedRobotsTxtPatch=raw.get("generatedRobotsTxtPatch"),
         generatedJsonLd=raw.get("generatedJsonLd"),
+        generatedWafPatch=raw.get("generatedWafPatch"),
         executiveAuditMarkdown=raw.get("executiveAuditMarkdown"),
         errorCode=raw.get("errorCode"),
         auditedAt=raw["auditedAt"],
