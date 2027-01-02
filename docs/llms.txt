@@ -1,45 +1,24 @@
-# B2B Sales, E-Commerce & GEO Data MCP Toolkit (lafa800)
+# B2B Sales, E-Commerce & GEO Intelligence MCP Server (`b2b-data-mcp`)
 
-> Five zero-proxy, zero-browser Apify Actors exposed over Streamable-HTTP MCP (`https://mcp.apify.com`) and REST API. Pay-Per-Event billing with $0.00 on invalid targets, filtered rows, or dead domains.
+> Standalone, zero-API-key open-source Python MCP server (`stdio` and `streamable-http`, Docker-ready) exposing 5 read-only deterministic intelligence tools, 2 resources, and 3 workflow prompts.
 
-## Hosted MCP Endpoint (All 5 Tools)
-- URL: https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier,lafa800/b2b-ats-buying-intent-jobs,lafa800/shopify-catalog-price-diff-monitor,lafa800/geo-ai-search-readiness-auditor,lafa800/us-form-d-funding-leads
-- Auth: `Authorization: Bearer YOUR_APIFY_TOKEN`
+## Install & Run Locally (Zero API Keys)
+- Package: `pip install -e .` then `b2b-data-mcp` (default `stdio`) or `b2b-data-mcp --transport streamable-http --host 127.0.0.1 --port 8000`
+- Docker: `docker build -t b2b-data-mcp . && docker run -i --rm b2b-data-mcp`
+- Glama Ownership Manifest: https://raw.githubusercontent.com/lovesongsong077-oss/b2b-data-mcp-actors/main/glama.json
 
-## Tools
+## MCP Tools (Read-Only, Typed outputSchema, SSRF-Protected)
+- `audit_b2b_domain`: Live DNS MX/SPF/DMARC deliverability score (0-100), copy-paste DNS TXT fix records, 35+ web/DNS SaaS technologies, public emails & socials.
+- `audit_geo_ai_readiness`: Live 0-100 GEO score across 10 AI crawlers in robots.txt, `/llms.txt`, sitemap, JSON-LD, CSR/SPA risk, plus ready-to-deploy `generatedLlmsTxt`, `generatedRobotsTxtPatch`, and `generatedJsonLd`.
+- `fetch_ats_buying_intent_jobs`: Live public Greenhouse, Lever, and Ashby job boards with bare-slug auto-discovery, normalized salaries, and 40+ B2B tech buying-intent signals.
+- `inspect_shopify_catalog_diff`: Public Shopify `/products.json` + `/meta.json` catalog inspector with snapshot diffing (`price_drop`, `price_increase`, `restocked`, `out_of_stock`, `new`, `removed`).
+- `search_sec_form_d_filings`: Live US SEC EDGAR Form D private-placement XML search with automatic pooled-fund exclusion, executive roster, and 0-100 B2B startup lead score.
 
-### 1. B2B Domain Contact, Tech Stack & Email Deliverability Auditor (SKU-1)
-- Store: https://apify.com/lafa800/b2b-domain-contact-tech-verifier
-- MCP: https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier
-- Price: $0.35 / 1,000 valid domains (`domain-audited`: $0.00035, `apify-actor-start`: $0.00005). Dead/NXDOMAIN: $0.00.
-- Capabilities: Public emails, social links, 35+ web & DNS-TXT SaaS tech stack signals, MX/SPF/DMARC deliverability score, `/llms.txt` check.
+## MCP Resources & Prompts
+- Resources: `b2b://scoring/rubrics`, `b2b://reference/scale-guide`
+- Prompts: `prospect_account_brief`, `geo_fix_plan`, `weekly_funding_pipeline`
 
-### 2. B2B Buying-Intent ATS Jobs Feed — Greenhouse, Lever & Ashby (SKU-3)
-- Store: https://apify.com/lafa800/b2b-ats-buying-intent-jobs
-- MCP: https://mcp.apify.com?tools=lafa800/b2b-ats-buying-intent-jobs
-- Price: $0.30 / 1,000 matched jobs (`job-extracted`: $0.00030, `apify-actor-start`: $0.00005). Filtered jobs & 404 boards: $0.00.
-- Capabilities: Unified Greenhouse/Lever/Ashby feed, bare company slug auto-discovery, normalized salaries, 40+ tech buying-intent signals.
-
-### 3. Shopify Product Catalog, Inventory & Price Diff Monitor (SKU-4)
-- Store: https://apify.com/lafa800/shopify-catalog-price-diff-monitor
-- MCP: https://mcp.apify.com?tools=lafa800/shopify-catalog-price-diff-monitor
-- Price: $1.00 / 1,000 matched products (`product-extracted`: $0.001, `apify-actor-start`: $0.00005). Non-Shopify/filtered: $0.00.
-- Capabilities: Zero-proxy `/products.json` + `/meta.json` catalog extraction, variant SKUs, discount %, and stateful `CATALOG_SNAPSHOT` diffing (`price_drop`, `price_increase`, `restocked`, `out_of_stock`, `new`, `removed`).
-
-### 4. GEO, AI Search Readiness, llms.txt & Technical SEO Auditor (SKU-5)
-- Store: https://apify.com/lafa800/geo-ai-search-readiness-auditor
-- MCP: https://mcp.apify.com?tools=lafa800/geo-ai-search-readiness-auditor
-- Price: $2.50 / 1,000 audited sites (`site-audited`: $0.0025, `apify-actor-start`: $0.00005). Unreachable URLs: $0.00.
-- Capabilities: Deterministic 0–100 GEO readiness score (A+ to F), RFC 9309 `robots.txt` check for 10 AI crawlers (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, etc.), `/llms.txt` & `/llms-full.txt` spec validator, Schema.org JSON-LD audit, sitemap check, and prioritized fix recommendations.
-
-### 5. US Form D Startup Funding & Private Placement Leads (SKU-6)
-- Store: https://apify.com/lafa800/us-form-d-funding-leads
-- MCP: https://mcp.apify.com?tools=lafa800/us-form-d-funding-leads
-- Price: $3.00 / 1,000 qualified leads (`filing-extracted`: $0.003, `apify-actor-start`: $0.00005). Excluded hedge/PE funds: $0.00.
-- Capabilities: Live public US Form D XML extraction with offering & capital raised USD, executive/founder names, phone, state, federal exemptions, B2B startup lead score (0–100), and automatic server-side pooled-fund exclusion before billing.
-
-## Resources
+## Optional Bulk Cloud Scale (1,000+ Targets)
 - GitHub Repository: https://github.com/lovesongsong077-oss/b2b-data-mcp-actors
-- Live Showcase Page: https://lovesongsong077-oss.github.io/b2b-data-mcp-actors/
-- Official MCP Registry Manifest: https://raw.githubusercontent.com/lovesongsong077-oss/b2b-data-mcp-actors/main/server.json
 - n8n Workflow Templates: https://github.com/lovesongsong077-oss/b2b-data-mcp-actors/tree/main/n8n-templates
+- Companion Apify Actors: https://apify.com/lafa800

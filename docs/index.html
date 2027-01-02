@@ -3,22 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>B2B Sales, E-Commerce & GEO Data MCP Toolkit | 5 Zero-Proxy Apify Actors</title>
-  <meta name="description" content="Five zero-proxy Apify Actors & MCP tools for B2B domain enrichment, ATS buying-intent jobs, Shopify price diffing, GEO & llms.txt audits, and US Form D funding leads." />
+  <title>b2b-data-mcp | Standalone Zero-API-Key B2B, E-Commerce &amp; GEO MCP Server</title>
+  <meta name="description" content="Standalone open-source Python MCP server (stdio, Streamable HTTP, Docker) with zero API keys required for B2B domain/DMARC audits, GEO/llms.txt fix packs, ATS buying-intent jobs, Shopify catalog diffs, and US SEC Form D leads." />
   <link rel="canonical" href="https://lovesongsong077-oss.github.io/b2b-data-mcp-actors/" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "B2B Sales, E-Commerce & GEO Data MCP Toolkit",
+    "name": "B2B Sales, E-Commerce & GEO Intelligence MCP Server (b2b-data-mcp)",
     "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Cloud",
+    "operatingSystem": "Linux, macOS, Windows, Docker",
     "url": "https://lovesongsong077-oss.github.io/b2b-data-mcp-actors/",
     "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "USD",
-      "lowPrice": "0.30",
-      "highPrice": "3.00"
+      "@type": "Offer",
+      "price": "0.00",
+      "priceCurrency": "USD"
     }
   }
   </script>
@@ -56,13 +55,14 @@
 <body>
   <main class="wrap">
     <header>
-      <span class="badge">5 LIVE ZERO-PROXY APIFY ACTORS · MCP + n8n READY</span>
-      <h1>B2B Sales, E-Commerce &amp; GEO Data MCP Toolkit</h1>
-      <p class="sub">Zero headless browsers. Zero residential proxies. Connect all 5 production data pipelines to Claude Desktop, Cursor, n8n, or REST workflows with transparent Pay-Per-Event pricing and $0.00 billing on invalid or filtered targets.</p>
+      <span class="badge">OPEN-SOURCE STANDALONE MCP SERVER · ZERO API KEYS · DOCKER &amp; STDIO READY</span>
+      <h1>B2B Sales, E-Commerce &amp; GEO Intelligence MCP Server</h1>
+      <p class="sub">Run 5 deterministic public-intelligence MCP tools locally over stdio, Streamable HTTP, or Docker with zero API keys and zero headless browsers — plus optional Apify cloud Actors and n8n templates for 1,000+ scheduled bulk runs.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/lovesongsong077-oss/b2b-data-mcp-actors">View GitHub Repo &amp; 6 n8n Templates</a>
+        <a class="btn btn-primary" href="https://github.com/lovesongsong077-oss/b2b-data-mcp-actors">Install Standalone MCP Server (GitHub)</a>
+        <a class="btn btn-ghost" href="./geo-2027-benchmark-report.html">Live 2027 GEO Report (15 Sites)</a>
         <a class="btn btn-ghost" href="./llms.txt">Inspect /llms.txt</a>
-        <a class="btn btn-ghost" href="https://apify.com/lafa800">Apify Creator Profile</a>
+        <a class="btn btn-ghost" href="https://apify.com/lafa800">Hosted Cloud Actors (Apify)</a>
       </div>
     </header>
 
@@ -114,15 +114,15 @@
 
       <article class="card">
         <div>
-          <div class="sku">SKU-5 · GEO &amp; AI SEARCH</div>
-          <h2>GEO, AI Search Readiness &amp; llms.txt Auditor</h2>
-          <p>Deterministic 0–100 GEO score: audits 10 AI crawlers in robots.txt (GPTBot, ClaudeBot, PerplexityBot), /llms.txt spec, Schema.org JSON-LD, sitemap &amp; fixes.</p>
+          <div class="sku">FLAGSHIP #1 · GEO v3.0 &amp; LIVE AI-BOT WAF</div>
+          <h2>GEO, Live AI-Bot WAF Auditor &amp; White-Label Report</h2>
+          <p>Live-test GPTBot, ClaudeBot &amp; PerplexityBot HTTP/WAF access vs Chrome, audit multi-page AEO citability &amp; competitors, and auto-generate /llms.txt, WAF rules &amp; white-label HTML reports.</p>
         </div>
         <div>
-          <div class="price"><span>$2.50</span> / 1,000 sites · 16× cheaper than incumbents</div>
+          <div class="price"><span>$2.50</span> / 1,000 reachable sites · $0 on dead/WAF-blocked URLs</div>
           <div class="links">
             <a href="https://apify.com/lafa800/geo-ai-search-readiness-auditor">Apify Store →</a>
-            <a href="https://apify.com/lafa800/geo-ai-search-readiness-auditor/examples/llms-txt-ai-crawler-checker">Preset Demo →</a>
+            <a href="./geo-2027-benchmark-report.html">Live 15-Site HTML Report →</a>
           </div>
         </div>
       </article>
@@ -144,12 +144,12 @@
     </section>
 
     <section>
-      <h3>1-Click MCP Configuration (All 5 Tools)</h3>
+      <h3>Run Locally with Zero API Keys (Claude Desktop / Cursor / Docker)</h3>
       <pre>{
   "mcpServers": {
-    "b2b-data-mcp-suite": {
-      "url": "https://mcp.apify.com?tools=lafa800/b2b-domain-contact-tech-verifier,lafa800/b2b-ats-buying-intent-jobs,lafa800/shopify-catalog-price-diff-monitor,lafa800/geo-ai-search-readiness-auditor,lafa800/us-form-d-funding-leads",
-      "headers": { "Authorization": "Bearer YOUR_APIFY_TOKEN" }
+    "b2b-data-mcp": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "b2b-data-mcp"]
     }
   }
 }</pre>

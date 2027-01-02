@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 SaaS &amp; AI Search GEO Readiness Benchmark (15 Live Sites)</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --accent:#2563eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; padding:28px 18px; }
+  .wrap { max-width:1060px; margin:0 auto; }
+  header { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; padding:28px 32px; border-radius:14px; margin-bottom:22px; }
+  header h1 { margin:0 0 6px; font-size:24px; letter-spacing:-0.01em; }
+  header p { margin:0; opacity:0.86; font-size:13px; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:22px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .kpi span { display:block; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+  .kpi strong { font-size:24px; color:var(--ink); }
+  .site-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px; page-break-inside:avoid; }
+  .site-head { display:flex; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:14px; }
+  .site-head h3 { margin:0 0 6px; font-size:19px; }
+  .sub-url { font-size:12px; font-weight:400; color:var(--muted); margin-left:8px; }
+  .meta-strip { display:flex; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--muted); }
+  .pillars { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
+  .pillar { background:#f1f5f9; border-radius:8px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; font-size:13px; }
+  h4 { margin:18px 0 8px; font-size:14px; color:#1e293b; text-transform:uppercase; letter-spacing:0.03em; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:12px; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { background:#f8fafc; font-weight:700; color:#334155; font-size:12px; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12px; }
+  .tag { font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; margin-left:6px; }
+  .tag-primary { background:#dbeafe; color:#1d4ed8; }
+  .tag-comp { background:#f3e8ff; color:#7e22ce; }
+  .rec-list { padding-left:18px; margin:6px 0 14px; }
+  .rec-list li { margin-bottom:8px; font-size:13px; }
+  .cat-lbl { color:var(--muted); font-size:12px; font-weight:600; }
+  .fix-box { border:1px solid var(--border); border-radius:8px; padding:8px 12px; margin:8px 0; background:#f8fafc; }
+  .fix-box summary { cursor:pointer; font-weight:700; font-size:13px; color:#1e3a8a; }
+  pre { background:#0f172a; color:#e2e8f0; padding:12px; border-radius:8px; overflow-x:auto; font-size:12px; line-height:1.45; white-space:pre-wrap; }
+  footer { text-align:center; font-size:12px; color:var(--muted); margin-top:24px; }
+  @media (max-width:720px) { .kpis,.pillars { grid-template-columns:repeat(2,1fr); } }
+  @media print { body { background:#fff; padding:0; } .fix-box { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>2027 SaaS &amp; AI Search GEO Readiness Benchmark (15 Live Sites)</h1>
+    <p>Deterministic Multi-Page GEO, Live AI-Bot HTTP/WAF Verification &amp; AEO Citability Audit · Generated 2027-01-02T02:26:10Z</p>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><span>Reachable Sites Audited</span><strong>13</strong></div>
+    <div class="kpi"><span>Fleet Avg GEO Score</span><strong style="color:#10b981;">88.7/100</strong></div>
+    <div class="kpi"><span>Fleet Avg AEO Citability</span><strong>68.4/100</strong></div>
+    <div class="kpi"><span>Robots vs Live Mismatches</span><strong style="color:#10b981;">0</strong></div>
+  </div>
+
+  <section class="site-card">
+    <h3>Head-to-Head Competitor GEO Benchmark</h3>
+    <table>
+      <thead><tr><th>Rank</th><th>Domain</th><th>GEO Score</th><th>Gap to #1</th><th>AEO Avg</th><th>Live AI Bots</th><th>Robots vs Live</th></tr></thead>
+      <tbody><tr><td><strong>#1</strong></td><td><code>zapier.com</code> <span class="tag tag-primary">TARGET</span></td><td><strong>100/100</strong> (A+)</td><td style='color:#10b981;font-weight:700;'>LEADER</td><td>86.8/100</td><td>6/6</td><td><span style="color:#15803d;">Aligned</span></td></tr><tr><td><strong>#2</strong></td><td><code>supabase.com</code> <span class="tag tag-primary">TARGET</span></td><td><strong>100/100</strong> (A+)</td><td style='color:#10b981;font-weight:700;'>LEADER</td><td>79.6/100</td><td>6/6</td><td><span style="color:#15803d;">Aligned</span></td></tr><tr><td><strong>#3</strong></td><td><code>www.atlassian.com</code> <span class="tag tag-primary">TARGET</span></td><td><strong>100/100</strong> (A+)</td><td style='color:#10b981;font-weight:700;'>LEADER</td><td>43.8/100</td><td>6/6</td><td><span style="color:#15803d;">Aligned</span></td></tr><tr><td><strong>#4</strong></td><td><code>www.cloudflare.com</code> <span class="tag tag-primary">TARGET</span></td><td><strong>96/100</strong> (A+)</td><td style='color:#ef4444;font-weight:700;'>-4 pts</td><td>53.6/100</td><td>6/6</td><td><span style="color:#15803d;">Aligned</span></td></tr><tr><td><strong>#5</strong></td><td><code>apify.com</code> <span class="tag tag-primary">TARGET</span></td><td><strong>95/100</strong> (A+)</td><td style='color:#ef4444;font-weight:700;'>-5 pts</td><td>88.8/100</td><td>6/6</td><td><span style="color:#15803d;">Aligned</span></td></tr><tr><td><strong>#6</strong></td><td><code>vercel.com</code> <span class="tag tag-primary">TARGET</span></td><td><strong>95/100</strong> (A+)</td><td style='color:#ef4444;font-weight:700;'>-5 pts</td><td>74.2/100</td><td>6/6</td><td><span style="color:#15803d;">Aligned</span></td></tr><tr><td><strong>#7</strong></td><td><code>www.datadoghq.com</code> <span class="tag tag-primary">TARGET</span></td><td><strong>95/100</strong> (A+)</td><td style='color:#ef4444;font-weight:700;'>-5 pts</td><td>73.6/100</td><td>6/6</td><td><span style="color:#15803d;">Aligned</span></td></tr><tr><td><strong>#8</strong></td><td><code>www.hubspot.com</code> <span class="tag tag-primary">TARGET</span></td><td><strong>95/100</strong> (A+)</td><td style='color:#ef4444;font-weight:700;'>-5 pts</td><td>40.2/100</td><td>6/6</td><td><span style="color:#15803d;">Aligned</span></td></tr><tr><td><strong>#9</strong></td><td><code>stripe.com</code> <span class="tag tag-primary">TARGET</span></td><td><strong>91/100</strong> (A+)</td><td style='color:#ef4444;font-weight:700;'>-9 pts</td><td>62.6/100</td><td>6/6</td><td><span style="color:#15803d;">Aligned</span></td></tr><tr><td><strong>#10</strong></td><td><code>www.shopify.com</code> <span class="tag tag-primary">TARGET</span></td><td><strong>87/100</strong> (A)</td><td style='color:#ef4444;font-weight:700;'>-13 pts</td><td>70.0/100</td><td>6/6</td><td><span style="color:#15803d;">Aligned</span></td></tr><tr><td><strong>#11</strong></td><td><code>linear.app</code> <span class="tag tag-primary">TARGET</span></td><td><strong>82/100</strong> (A)</td><td style='color:#ef4444;font-weight:700;'>-18 pts</td><td>68.6/100</td><td>6/6</td><td><span style="color:#15803d;">Aligned</span></td></tr><tr><td><strong>#12</strong></td><td><code>python.org</code> <span class="tag tag-primary">TARGET</span></td><td><strong>59/100</strong> (C)</td><td style='color:#ef4444;font-weight:700;'>-41 pts</td><td>72.4/100</td><td>6/6</td><td><span style="color:#15803d;">Aligned</span></td></tr><tr><td><strong>#13</strong></td><td><code>www.figma.com</code> <span class="tag tag-primary">TARGET</span></td><td><strong>58/100</strong> (C)</td><td style='color:#ef4444;font-weight:700;'>-42 pts</td><td>75.4/100</td><td>1/6</td><td><span style="color:#15803d;">Aligned</span></td></tr></tbody>
+    </table>
+  </section>
+
+  
+        <section class="site-card">
+          <div class="site-head">
+            <div>
+              <h3>supabase.com <span class="sub-url">https://supabase.com/</span></h3>
+              <div class="meta-strip">
+                <span>Role: <strong>PRIMARY</strong></span>
+                <span>Pages Audited: <strong>5</strong></span>
+                <span>Site AEO Avg: <strong>79.6/100</strong></span>
+                <span>Schema Coverage: <strong>80.0%</strong></span>
+                <span>CSR Risk: <strong>LOW</strong></span>
+                <span>Edge: <strong>Vercel</strong></span>
+              </div>
+            </div>
+            <div class="ring-wrap"><svg width="86" height="86" viewBox="0 0 86 86" aria-label="GEO Score 100"><circle cx="43" cy="43" r="34" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="213.6 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">100</text><text x="43" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">A+</text></svg></div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar"><span>Live AI Crawlers</span><strong>25/25</strong></div>
+            <div class="pillar"><span>/llms.txt Spec</span><strong>25/25</strong></div>
+            <div class="pillar"><span>Structured Data</span><strong>25/25</strong></div>
+            <div class="pillar"><span>Citation &amp; AEO</span><strong>25/25</strong></div>
+          </div>
+
+          <h4>Robots.txt vs Live AI-Bot HTTP Verification Matrix</h4>
+          <table>
+            <thead><tr><th>Bot Identity</th><th>robots.txt</th><th>Live HTTP</th><th>Visible Words vs Chrome</th><th>X-Robots-Tag</th><th>Effective Verdict</th></tr></thead>
+            <tbody><tr><td><strong>GPTBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1386 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>OAI-SearchBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1386 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>ClaudeBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1386 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>PerplexityBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1386 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Google-Extended</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1386 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Googlebot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1386 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr></tbody>
+          </table>
+
+          <h4>Multi-Page AEO Citability &amp; Schema Audit (4 Key Subpages)</h4>
+          <table>
+            <thead><tr><th>Section</th><th>Page</th><th>HTTP</th><th>AEO Score</th><th>Words</th><th>Schema.org Types</th></tr></thead>
+            <tbody><tr><td>Documentation</td><td><a href="https://supabase.com/docs" target="_blank" rel="noopener">Supabase Docs</a></td><td>200</td><td><strong>82</strong>/100</td><td>820</td><td>None</td></tr><tr><td>Pricing</td><td><a href="https://supabase.com/pricing" target="_blank" rel="noopener">Pricing &amp; Fees | Supabase</a></td><td>200</td><td><strong>88</strong>/100</td><td>2235</td><td>BreadcrumbList, ListItem</td></tr><tr><td>Product</td><td><a href="https://supabase.com/features" target="_blank" rel="noopener">Supabase Features</a></td><td>200</td><td><strong>72</strong>/100</td><td>1229</td><td>BreadcrumbList, ListItem</td></tr><tr><td>About</td><td><a href="https://supabase.com/company" target="_blank" rel="noopener">One of the world&#x27;s fastest-growing open source communities | Supabase</a></td><td>200</td><td><strong>68</strong>/100</td><td>590</td><td>BreadcrumbList, ListItem</td></tr></tbody>
+          </table>
+
+          <h4>Prioritized Remediation Roadmap</h4>
+          <ul class="rec-list"><li><strong>No high-priority gaps detected.</strong> Core GEO &amp; live AI crawler checks passed.</li></ul>
+
+          <h4>Ready-to-Deploy Engineering Fix Pack</h4><details class='fix-box'><summary>Ready-to-Deploy /llms.txt (Generated from Real Crawled Pages)</summary><pre># Supabase
+
+&gt; Build production-grade applications with a Postgres database, Authentication, instant APIs, Realtime, Functions, Storage and Vector embeddings. Start for free.
+
+## Core Pages
+- [Homepage](https://supabase.com/): Build production-grade applications with a Postgres database, Authentication, instant APIs, Realtime, Functions, Storage and Vector embeddings. Start for free.
+
+## Documentation
+- [Supabase Docs](https://supabase.com/docs): Supabase is the Postgres development platform providing all the backend features you need to build a product.
+
+## Pricing
+- [Pricing &amp; Fees | Supabase](https://supabase.com/pricing): Explore Supabase fees and pricing information. Find our competitive pricing Plans, with no hidden pricing. We have a generous Free Plan for those getting started, and Pay As You Go for those scaling u
+
+## Product
+- [Supabase Features](https://supabase.com/features): From authentication to storage, everything you need to build and ship your next project.
+
+## About
+- [One of the world&#x27;s fastest-growing open source communities | Supabase](https://supabase.com/company): Supabase is the community that builds the infrastructure for your applications. Build using Supabase for any size project—from a new startup to even large growing companies
+
+## Machine-Readable Indexes
+- [XML Sitemap](https://supabase.com/sitemap.xml): Complete crawlable URL index.
+</pre></details><details class='fix-box'><summary>Recommended /robots.txt AI Crawler Patch</summary><pre># Recommended AI Search Crawler Rules (add to /robots.txt)
+# Explicitly enables AI search &amp; citation crawlers while shielding private paths.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+Sitemap: https://supabase.com/sitemap.xml
+</pre></details><details class='fix-box'><summary>Validated Schema.org JSON-LD @graph</summary><pre>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://supabase.com/#organization&quot;,
+      &quot;name&quot;: &quot;Supabase&quot;,
+      &quot;url&quot;: &quot;https://supabase.com/&quot;,
+      &quot;description&quot;: &quot;Build production-grade applications with a Postgres database, Authentication, instant APIs, Realtime, Functions, Storage and Vector embeddings. Start for free.&quot;,
+      &quot;logo&quot;: &quot;https://supabase.com/images/og/supabase-og.png&quot;,
+      &quot;sameAs&quot;: [
+        &quot;https://github.com/supabase&quot;,
+        &quot;https://twitter.com/supabase&quot;,
+        &quot;https://youtube.com/c/supabase&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://supabase.com/#website&quot;,
+      &quot;name&quot;: &quot;Supabase&quot;,
+      &quot;url&quot;: &quot;https://supabase.com/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://supabase.com/#organization&quot;
+      }
+    }
+  ]
+}</pre></details>
+        </section>
+        
+        <section class="site-card">
+          <div class="site-head">
+            <div>
+              <h3>www.atlassian.com <span class="sub-url">https://www.atlassian.com/</span></h3>
+              <div class="meta-strip">
+                <span>Role: <strong>PRIMARY</strong></span>
+                <span>Pages Audited: <strong>5</strong></span>
+                <span>Site AEO Avg: <strong>43.8/100</strong></span>
+                <span>Schema Coverage: <strong>40.0%</strong></span>
+                <span>CSR Risk: <strong>LOW</strong></span>
+                <span>Edge: <strong>AWS CloudFront</strong></span>
+              </div>
+            </div>
+            <div class="ring-wrap"><svg width="86" height="86" viewBox="0 0 86 86" aria-label="GEO Score 100"><circle cx="43" cy="43" r="34" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="213.6 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">100</text><text x="43" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">A+</text></svg></div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar"><span>Live AI Crawlers</span><strong>25/25</strong></div>
+            <div class="pillar"><span>/llms.txt Spec</span><strong>25/25</strong></div>
+            <div class="pillar"><span>Structured Data</span><strong>25/25</strong></div>
+            <div class="pillar"><span>Citation &amp; AEO</span><strong>25/25</strong></div>
+          </div>
+
+          <h4>Robots.txt vs Live AI-Bot HTTP Verification Matrix</h4>
+          <table>
+            <thead><tr><th>Bot Identity</th><th>robots.txt</th><th>Live HTTP</th><th>Visible Words vs Chrome</th><th>X-Robots-Tag</th><th>Effective Verdict</th></tr></thead>
+            <tbody><tr><td><strong>GPTBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1869 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>OAI-SearchBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1869 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>ClaudeBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1869 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>PerplexityBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1869 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Google-Extended</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1869 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Googlebot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1869 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr></tbody>
+          </table>
+
+          <h4>Multi-Page AEO Citability &amp; Schema Audit (4 Key Subpages)</h4>
+          <table>
+            <thead><tr><th>Section</th><th>Page</th><th>HTTP</th><th>AEO Score</th><th>Words</th><th>Schema.org Types</th></tr></thead>
+            <tbody><tr><td>Documentation</td><td><a href="https://www.atlassian.com/developers" target="_blank" rel="noopener">Atlassian Developers Build Apps and Integrations | Atlassian</a></td><td>200</td><td><strong>100</strong>/100</td><td>1337</td><td>Audience, BreadcrumbList, ItemList, ListItem, OfferCatalog, Organization, ReadAction, Service, Thing, WebPage, WebSite</td></tr><tr><td>Pricing</td><td><a href="https://www.atlassian.com/enterprise/success/fde" target="_blank" rel="noopener">Forward Deployed Engineering for Enterprise AI | Atlassian</a></td><td>200</td><td><strong>9</strong>/100</td><td>7</td><td>None</td></tr><tr><td>Product</td><td><a href="https://www.atlassian.com/platform/teamwork-graph" target="_blank" rel="noopener">Atlassian Teamwork Graph</a></td><td>200</td><td><strong>9</strong>/100</td><td>3</td><td>None</td></tr><tr><td>About</td><td><a href="https://www.atlassian.com/company/contact/general-inquiries" target="_blank" rel="noopener">General Inquiries - Contact Atlassian</a></td><td>200</td><td><strong>9</strong>/100</td><td>4</td><td>None</td></tr></tbody>
+          </table>
+
+          <h4>Prioritized Remediation Roadmap</h4>
+          <ul class="rec-list"><li><strong>No high-priority gaps detected.</strong> Core GEO &amp; live AI crawler checks passed.</li></ul>
+
+          <h4>Ready-to-Deploy Engineering Fix Pack</h4><details class='fix-box'><summary>Ready-to-Deploy /llms.txt (Generated from Real Crawled Pages)</summary><pre># Atlassian
+
+&gt; Atlassian&#x27;s team collaboration software like Jira, Confluence and Trello help teams organize, discuss, and complete shared work.
+
+## Core Pages
+- [Homepage](https://www.atlassian.com/): Atlassian&#x27;s team collaboration software like Jira, Confluence and Trello help teams organize, discuss, and complete shared work.
+
+## Documentation
+- [Atlassian Developers Build Apps and Integrations | Atlassian](https://www.atlassian.com/developers): Atlassian&#x27;s development platform gives you the tools and resources to extend and monetize Atlassian&#x27;s products with custom apps and integrations.
+
+## Pricing
+- [Forward Deployed Engineering for Enterprise AI | Atlassian](https://www.atlassian.com/enterprise/success/fde): Atlassian FDEs embed with your teams to build, deploy, and scale AI, taking enterprise projects from experiment to production.
+
+## Product
+- [Atlassian Teamwork Graph](https://www.atlassian.com/platform/teamwork-graph): Teamwork Graph is Atlassian&#x27;s intelligent context layer that unifies, understands, and connects the teamwork data that unleashes AI productivity.
+
+## About
+- [General Inquiries - Contact Atlassian](https://www.atlassian.com/company/contact/general-inquiries): Have a general question for Atlassian? Contact our team about your account, privacy and security, or product advice, or find investor and press info.
+
+## Machine-Readable Indexes
+- [XML Sitemap](https://www.atlassian.com/sitemap.xml): Complete crawlable URL index.
+</pre></details><details class='fix-box'><summary>Recommended /robots.txt AI Crawler Patch</summary><pre># Recommended AI Search Crawler Rules (add to /robots.txt)
+# Explicitly enables AI search &amp; citation crawlers while shielding private paths.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+Sitemap: https://www.atlassian.com/sitemap.xml
+</pre></details><details class='fix-box'><summary>Validated Schema.org JSON-LD @graph</summary><pre>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://www.atlassian.com/#organization&quot;,
+      &quot;name&quot;: &quot;Atlassian&quot;,
+      &quot;url&quot;: &quot;https://www.atlassian.com/&quot;,
+      &quot;description&quot;: &quot;Atlassian&#x27;s team collaboration software like Jira, Confluence and Trello help teams organize, discuss, and complete shared work.&quot;,
+      &quot;logo&quot;: &quot;https://dam-cdn.atl.orangelogic.com/AssetLink/5140xb7orvf7timubceisv3470t0305a.webp&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://www.atlassian.com/#website&quot;,
+      &quot;name&quot;: &quot;Atlassian&quot;,
+      &quot;url&quot;: &quot;https://www.atlassian.com/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://www.atlassian.com/#organization&quot;
+      }
+    }
+  ]
+}</pre></details>
+        </section>
+        
+        <section class="site-card">
+          <div class="site-head">
+            <div>
+              <h3>zapier.com <span class="sub-url">https://zapier.com/</span></h3>
+              <div class="meta-strip">
+                <span>Role: <strong>PRIMARY</strong></span>
+                <span>Pages Audited: <strong>5</strong></span>
+                <span>Site AEO Avg: <strong>86.8/100</strong></span>
+                <span>Schema Coverage: <strong>80.0%</strong></span>
+                <span>CSR Risk: <strong>LOW</strong></span>
+                <span>Edge: <strong>Vercel</strong></span>
+              </div>
+            </div>
+            <div class="ring-wrap"><svg width="86" height="86" viewBox="0 0 86 86" aria-label="GEO Score 100"><circle cx="43" cy="43" r="34" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="213.6 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">100</text><text x="43" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">A+</text></svg></div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar"><span>Live AI Crawlers</span><strong>25/25</strong></div>
+            <div class="pillar"><span>/llms.txt Spec</span><strong>25/25</strong></div>
+            <div class="pillar"><span>Structured Data</span><strong>25/25</strong></div>
+            <div class="pillar"><span>Citation &amp; AEO</span><strong>25/25</strong></div>
+          </div>
+
+          <h4>Robots.txt vs Live AI-Bot HTTP Verification Matrix</h4>
+          <table>
+            <thead><tr><th>Bot Identity</th><th>robots.txt</th><th>Live HTTP</th><th>Visible Words vs Chrome</th><th>X-Robots-Tag</th><th>Effective Verdict</th></tr></thead>
+            <tbody><tr><td><strong>GPTBot</strong></td><td><code>allowed</code></td><td>200</td><td>4248 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>OAI-SearchBot</strong></td><td><code>allowed</code></td><td>200</td><td>4248 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>ClaudeBot</strong></td><td><code>allowed</code></td><td>200</td><td>4248 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>PerplexityBot</strong></td><td><code>allowed</code></td><td>200</td><td>4248 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Google-Extended</strong></td><td><code>allowed</code></td><td>200</td><td>4248 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Googlebot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>4248 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr></tbody>
+          </table>
+
+          <h4>Multi-Page AEO Citability &amp; Schema Audit (4 Key Subpages)</h4>
+          <table>
+            <thead><tr><th>Section</th><th>Page</th><th>HTTP</th><th>AEO Score</th><th>Words</th><th>Schema.org Types</th></tr></thead>
+            <tbody><tr><td>Pricing</td><td><a href="https://zapier.com/pricing" target="_blank" rel="noopener">Plans &amp; Pricing | Zapier</a></td><td>200</td><td><strong>82</strong>/100</td><td>971</td><td>ImageObject, Offer, Organization, Person, PostalAddress, SoftwareApplication, WebSite</td></tr><tr><td>Resources</td><td><a href="https://zapier.com/changelog" target="_blank" rel="noopener">Zapier changelog: New features and improvements</a></td><td>200</td><td><strong>92</strong>/100</td><td>1238</td><td>None</td></tr><tr><td>Pricing</td><td><a href="https://zapier.com/enterprise" target="_blank" rel="noopener">Zapier Enterprise | Scale AI workflows fast and securely | Zapier</a></td><td>200</td><td><strong>88</strong>/100</td><td>1687</td><td>BusinessAudience, ImageObject, Organization, Person, PostalAddress, SoftwareApplication, WebSite</td></tr><tr><td>Resources</td><td><a href="https://zapier.com/blog/" target="_blank" rel="noopener">AI and Workflow Automation Tips | Zapier Blog</a></td><td>200</td><td><strong>84</strong>/100</td><td>1192</td><td>ContactPoint, Organization, Person, PostalAddress</td></tr></tbody>
+          </table>
+
+          <h4>Prioritized Remediation Roadmap</h4>
+          <ul class="rec-list"><li><strong>No high-priority gaps detected.</strong> Core GEO &amp; live AI crawler checks passed.</li></ul>
+
+          <h4>Ready-to-Deploy Engineering Fix Pack</h4><details class='fix-box'><summary>Ready-to-Deploy /llms.txt (Generated from Real Crawled Pages)</summary><pre># Zapier: Automate AI Workflows, Agents, and Apps
+
+&gt; Build and scale AI workflows and agents across 10,000+ apps with Zapier—the most connected AI orchestration platform. Trusted by 3 million+ businesses.
+
+## Core Pages
+- [Homepage](https://zapier.com/): Build and scale AI workflows and agents across 10,000+ apps with Zapier—the most connected AI orchestration platform. Trusted by 3 million+ businesses.
+
+## Pricing
+- [Plans &amp; Pricing | Zapier](https://zapier.com/pricing): Explore Zapier pricing and plans. Build simple automations or complex workflows in your agent or on Zapier. Secure, reliable automation as you scale.
+- [Zapier Enterprise | Scale AI workflows fast and securely | Zapier](https://zapier.com/enterprise): Turn every employee into your best employee. Zapier transforms what your best people build into governed systems for everyone.
+
+## Resources
+- [Zapier changelog: New features and improvements](https://zapier.com/changelog): See what&#x27;s new in Zapier. New features and improvements across Zaps, Zapier MCP, AI by Zapier, Tables, and more, newest first.
+- [AI and Workflow Automation Tips | Zapier Blog](https://zapier.com/blog/): Daily advice on the best AI and automation tools, AI-powered workflow automation, and more.
+
+## Machine-Readable Indexes
+- [XML Sitemap](https://zapier.com/uag6x9zaeydnbfy75xsggcsb37h8cgzf-two-service-sitemap.xml): Complete crawlable URL index.
+</pre></details><details class='fix-box'><summary>Recommended /robots.txt AI Crawler Patch</summary><pre># Recommended AI Search Crawler Rules (add to /robots.txt)
+# Explicitly enables AI search &amp; citation crawlers while shielding private paths.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+Sitemap: https://zapier.com/uag6x9zaeydnbfy75xsggcsb37h8cgzf-two-service-sitemap.xml
+</pre></details><details class='fix-box'><summary>Validated Schema.org JSON-LD @graph</summary><pre>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://zapier.com/#organization&quot;,
+      &quot;name&quot;: &quot;Zapier: Automate AI Workflows, Agents, and Apps&quot;,
+      &quot;url&quot;: &quot;https://zapier.com/&quot;,
+      &quot;description&quot;: &quot;Build and scale AI workflows and agents across 10,000+ apps with Zapier\u2014the most connected AI orchestration platform. Trusted by 3 million+ businesses.&quot;,
+      &quot;logo&quot;: &quot;https://res.cloudinary.com/zapier-media/image/upload/q_auto/f_auto/v1795565037/OG%20images/NGZ_-_Homepage_OG_g6z8ba.png&quot;,
+      &quot;sameAs&quot;: [
+        &quot;https://github.com/zapier&quot;,
+        &quot;https://www.linkedin.com/company/zapier/&quot;,
+        &quot;https://x.com/zapier&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://zapier.com/#website&quot;,
+      &quot;name&quot;: &quot;Zapier: Automate AI Workflows, Agents, and Apps&quot;,
+      &quot;url&quot;: &quot;https://zapier.com/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://zapier.com/#organization&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;FAQPage&quot;,
+      &quot;mainEntity&quot;: [
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Platform&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;On every plan Zaps Zapier MCP Integrations Tables What you can do Build with your agent Run it on Zapier Maintain your workflows Govern in one place More from Zapier Zapier SDK&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Resources&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Learn Zapier blog Zapier Academy Help Center Webinars Industry comparisons Get help Contact Support Solution Partners Status Zapier Community Go deeper Webhooks and Zapier How to use Zapier MCP&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Make this Zap yourself&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Claude ChatGPT Muse Grok Bot Claude Code Codex 1 Install Zapier in Claude First time Setup prompt Connect to Zapier MCP for me. If I haven&#x27;t already connected to Zapier, prompt me to install the connector. After the connector is installed, use the Zapier MCP list skills tool to find the onboarding skill, then run it to set me up in a flash! Copy setup prompt Copied Still copied Open Claude Details&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;What happens next&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Paste the Zap prompt into your Claude chat. If Gmail isn\u2019t connected to Zapier yet, Claude gives you a sign-in link first. Claude builds and tests your Zap in a few minutes. Follow along in the chat. When you approve your Zap, Claude turns the Zap on and gives you a link to it in Zapier. Now, every morning, reply drafts appear in their threads, and your recap lands where you chose.&quot;
+          }
+        }
+      ]
+    }
+  ]
+}</pre></details>
+        </section>
+        
+        <section class="site-card">
+          <div class="site-head">
+            <div>
+              <h3>www.cloudflare.com <span class="sub-url">https://www.cloudflare.com/</span></h3>
+              <div class="meta-strip">
+                <span>Role: <strong>PRIMARY</strong></span>
+                <span>Pages Audited: <strong>5</strong></span>
+                <span>Site AEO Avg: <strong>53.6/100</strong></span>
+                <span>Schema Coverage: <strong>100.0%</strong></span>
+                <span>CSR Risk: <strong>LOW</strong></span>
+                <span>Edge: <strong>Cloudflare</strong></span>
+              </div>
+            </div>
+            <div class="ring-wrap"><svg width="86" height="86" viewBox="0 0 86 86" aria-label="GEO Score 96"><circle cx="43" cy="43" r="34" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="205.1 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">96</text><text x="43" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">A+</text></svg></div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar"><span>Live AI Crawlers</span><strong>25/25</strong></div>
+            <div class="pillar"><span>/llms.txt Spec</span><strong>25/25</strong></div>
+            <div class="pillar"><span>Structured Data</span><strong>24/25</strong></div>
+            <div class="pillar"><span>Citation &amp; AEO</span><strong>22/25</strong></div>
+          </div>
+
+          <h4>Robots.txt vs Live AI-Bot HTTP Verification Matrix</h4>
+          <table>
+            <thead><tr><th>Bot Identity</th><th>robots.txt</th><th>Live HTTP</th><th>Visible Words vs Chrome</th><th>X-Robots-Tag</th><th>Effective Verdict</th></tr></thead>
+            <tbody><tr><td><strong>GPTBot</strong></td><td><code>allowed</code></td><td>200</td><td>1211 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>OAI-SearchBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1211 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>ClaudeBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1211 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>PerplexityBot</strong></td><td><code>allowed</code></td><td>200</td><td>1211 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Google-Extended</strong></td><td><code>allowed</code></td><td>200</td><td>1211 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Googlebot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1211 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr></tbody>
+          </table>
+
+          <h4>Multi-Page AEO Citability &amp; Schema Audit (4 Key Subpages)</h4>
+          <table>
+            <thead><tr><th>Section</th><th>Page</th><th>HTTP</th><th>AEO Score</th><th>Words</th><th>Schema.org Types</th></tr></thead>
+            <tbody><tr><td>Pricing</td><td><a href="https://www.cloudflare.com/plans/" target="_blank" rel="noopener">Pricing</a></td><td>200</td><td><strong>62</strong>/100</td><td>151</td><td>Organization, SearchAction, WebPage, WebSite</td></tr><tr><td>Product</td><td><a href="https://www.cloudflare.com/products/" target="_blank" rel="noopener">Products | Cloudflare</a></td><td>200</td><td><strong>42</strong>/100</td><td>196</td><td>Organization, SearchAction, WebPage, WebSite</td></tr><tr><td>About</td><td><a href="https://www.cloudflare.com/about/" target="_blank" rel="noopener">About us | Cloudflare</a></td><td>200</td><td><strong>73</strong>/100</td><td>761</td><td>Organization, SearchAction, WebPage, WebSite</td></tr><tr><td>Resources</td><td><a href="https://www.cloudflare.com/case-studies/" target="_blank" rel="noopener">Customer Case Studies | Cloudflare</a></td><td>200</td><td><strong>14</strong>/100</td><td>96</td><td>Organization, SearchAction, WebPage, WebSite</td></tr></tbody>
+          </table>
+
+          <h4>Prioritized Remediation Roadmap</h4>
+          <ul class="rec-list"><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#e0f2fe;color:#075985;text-transform:uppercase;">low</span> <span class='cat-lbl'>[citation_content]</span> Use one primary &lt;h1&gt; and structured &lt;h2&gt;/&lt;h3&gt; subsections matching buyer questions.</li></ul>
+
+          <h4>Ready-to-Deploy Engineering Fix Pack</h4><details class='fix-box'><summary>Ready-to-Deploy /llms.txt (Generated from Real Crawled Pages)</summary><pre># Cloudflare: Build for the agent era
+
+&gt; Welcome to Cloudflare - Powering the next generation of applications
+
+## Core Pages
+- [Homepage](https://www.cloudflare.com/): Welcome to Cloudflare - Powering the next generation of applications
+
+## Pricing
+- [Pricing](https://www.cloudflare.com/plans/): Transparent pricing for Cloudflare compute, storage, AI, and more — pay for what you use.
+
+## Product
+- [Products | Cloudflare](https://www.cloudflare.com/products/): Explore the full Cloudflare developer platform — compute, storage, AI, media, networking, and security products to build and scale any application.
+
+## About
+- [About us | Cloudflare](https://www.cloudflare.com/about/): Cloudflare is on a mission to help build a better Internet. Learn about our story, our team, and the connectivity cloud powering millions of properties worldwide.
+
+## Resources
+- [Customer Case Studies | Cloudflare](https://www.cloudflare.com/case-studies/): Learn how companies like yours leverage Cloudflare for security, performance, and reliability.
+
+## Machine-Readable Indexes
+- [XML Sitemap](https://www.cloudflare.com/sitemap.xml): Complete crawlable URL index.
+</pre></details><details class='fix-box'><summary>Recommended /robots.txt AI Crawler Patch</summary><pre># Recommended AI Search Crawler Rules (add to /robots.txt)
+# Explicitly enables AI search &amp; citation crawlers while shielding private paths.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+Sitemap: https://www.cloudflare.com/sitemap.xml
+</pre></details><details class='fix-box'><summary>Validated Schema.org JSON-LD @graph</summary><pre>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://www.cloudflare.com/#organization&quot;,
+      &quot;name&quot;: &quot;Cloudflare: Build for the agent era&quot;,
+      &quot;url&quot;: &quot;https://www.cloudflare.com/&quot;,
+      &quot;description&quot;: &quot;Welcome to Cloudflare - Powering the next generation of applications&quot;,
+      &quot;logo&quot;: &quot;https://www.cloudflare.com/preview.png&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://www.cloudflare.com/#website&quot;,
+      &quot;name&quot;: &quot;Cloudflare: Build for the agent era&quot;,
+      &quot;url&quot;: &quot;https://www.cloudflare.com/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://www.cloudflare.com/#organization&quot;
+      }
+    }
+  ]
+}</pre></details>
+        </section>
+        
+        <section class="site-card">
+          <div class="site-head">
+            <div>
+              <h3>apify.com <span class="sub-url">https://apify.com/</span></h3>
+              <div class="meta-strip">
+                <span>Role: <strong>PRIMARY</strong></span>
+                <span>Pages Audited: <strong>5</strong></span>
+                <span>Site AEO Avg: <strong>88.8/100</strong></span>
+                <span>Schema Coverage: <strong>100.0%</strong></span>
+                <span>CSR Risk: <strong>LOW</strong></span>
+                <span>Edge: <strong>AWS CloudFront</strong></span>
+              </div>
+            </div>
+            <div class="ring-wrap"><svg width="86" height="86" viewBox="0 0 86 86" aria-label="GEO Score 95"><circle cx="43" cy="43" r="34" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="202.9 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">95</text><text x="43" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">A+</text></svg></div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar"><span>Live AI Crawlers</span><strong>25/25</strong></div>
+            <div class="pillar"><span>/llms.txt Spec</span><strong>20/25</strong></div>
+            <div class="pillar"><span>Structured Data</span><strong>25/25</strong></div>
+            <div class="pillar"><span>Citation &amp; AEO</span><strong>25/25</strong></div>
+          </div>
+
+          <h4>Robots.txt vs Live AI-Bot HTTP Verification Matrix</h4>
+          <table>
+            <thead><tr><th>Bot Identity</th><th>robots.txt</th><th>Live HTTP</th><th>Visible Words vs Chrome</th><th>X-Robots-Tag</th><th>Effective Verdict</th></tr></thead>
+            <tbody><tr><td><strong>GPTBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2094 (1.01x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>OAI-SearchBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2094 (1.01x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>ClaudeBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2094 (1.01x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>PerplexityBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2094 (1.01x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Google-Extended</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2076 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Googlebot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2094 (1.01x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr></tbody>
+          </table>
+
+          <h4>Multi-Page AEO Citability &amp; Schema Audit (4 Key Subpages)</h4>
+          <table>
+            <thead><tr><th>Section</th><th>Page</th><th>HTTP</th><th>AEO Score</th><th>Words</th><th>Schema.org Types</th></tr></thead>
+            <tbody><tr><td>Documentation</td><td><a href="https://apify.com/api" target="_blank" rel="noopener">Turn any website into an API · Apify</a></td><td>200</td><td><strong>88</strong>/100</td><td>862</td><td>Answer, ContactPoint, FAQPage, ImageObject, Organization, PostalAddress, Question</td></tr><tr><td>Pricing</td><td><a href="https://apify.com/enterprise" target="_blank" rel="noopener">Apify for Enterprise · Apify</a></td><td>200</td><td><strong>88</strong>/100</td><td>1300</td><td>ContactPoint, ImageObject, Organization, PostalAddress, WebPage</td></tr><tr><td>About</td><td><a href="https://apify.com/about" target="_blank" rel="noopener">About · Apify</a></td><td>200</td><td><strong>88</strong>/100</td><td>779</td><td>ContactPoint, ImageObject, Organization, PostalAddress, WebPage</td></tr><tr><td>Resources</td><td><a href="https://apify.com/resources/startups" target="_blank" rel="noopener">Apify for startups · Apify</a></td><td>200</td><td><strong>92</strong>/100</td><td>998</td><td>Answer, ContactPoint, FAQPage, ImageObject, Organization, PostalAddress, Question</td></tr></tbody>
+          </table>
+
+          <h4>Prioritized Remediation Roadmap</h4>
+          <ul class="rec-list"><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#e0f2fe;color:#075985;text-transform:uppercase;">low</span> <span class='cat-lbl'>[llms_txt]</span> Add /llms-full.txt with consolidated plain-Markdown docs for single-shot RAG retrieval.</li></ul>
+
+          <h4>Ready-to-Deploy Engineering Fix Pack</h4><details class='fix-box'><summary>Ready-to-Deploy /llms.txt (Generated from Real Crawled Pages)</summary><pre># Apify
+
+&gt; Thousands of tools to automate your business. Get real-time web data, track competitors, generate leads, and integrate your apps and AI agents.
+
+## Core Pages
+- [Homepage](https://apify.com/): Thousands of tools to automate your business. Get real-time web data, track competitors, generate leads, and integrate your apps and AI agents.
+
+## Documentation
+- [Turn any website into an API · Apify](https://apify.com/api): Do you need to get data through the API? At Apify, we have over 5,000 different APIs that you can use in your applications.
+
+## Pricing
+- [Apify for Enterprise · Apify](https://apify.com/enterprise): Accurate, reliable, and compliant web data for your business. From any website. At any scale.
+
+## About
+- [About · Apify](https://apify.com/about): We&#x27;re building the largest marketplace of tools for AI: the place where builders, businesses, and agents find ready-to-run tools for work on the web.
+
+## Resources
+- [Apify for startups · Apify](https://apify.com/resources/startups): Building an AI product on a startup budget? Get 30% off the Apify Scale plan and the tools your agents need to work with the web.
+
+## Machine-Readable Indexes
+- [XML Sitemap](https://apify.com/sitemap.xml): Complete crawlable URL index.
+</pre></details><details class='fix-box'><summary>Recommended /robots.txt AI Crawler Patch</summary><pre># Recommended AI Search Crawler Rules (add to /robots.txt)
+# Explicitly enables AI search &amp; citation crawlers while shielding private paths.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+Sitemap: https://apify.com/sitemap.xml
+</pre></details><details class='fix-box'><summary>Validated Schema.org JSON-LD @graph</summary><pre>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://apify.com/#organization&quot;,
+      &quot;name&quot;: &quot;Apify&quot;,
+      &quot;url&quot;: &quot;https://apify.com/&quot;,
+      &quot;description&quot;: &quot;Thousands of tools to automate your business. Get real-time web data, track competitors, generate leads, and integrate your apps and AI agents.&quot;,
+      &quot;logo&quot;: &quot;https://apify.com/og-image?title=Thousands+of+tools%0Afor+your+AI&quot;,
+      &quot;sameAs&quot;: [
+        &quot;http://linkedin.com/company/apify/&quot;,
+        &quot;https://github.com/apify&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://apify.com/#website&quot;,
+      &quot;name&quot;: &quot;Apify&quot;,
+      &quot;url&quot;: &quot;https://apify.com/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://apify.com/#organization&quot;
+      }
+    }
+  ]
+}</pre></details>
+        </section>
+        
+        <section class="site-card">
+          <div class="site-head">
+            <div>
+              <h3>vercel.com <span class="sub-url">https://vercel.com/</span></h3>
+              <div class="meta-strip">
+                <span>Role: <strong>PRIMARY</strong></span>
+                <span>Pages Audited: <strong>5</strong></span>
+                <span>Site AEO Avg: <strong>74.2/100</strong></span>
+                <span>Schema Coverage: <strong>40.0%</strong></span>
+                <span>CSR Risk: <strong>LOW</strong></span>
+                <span>Edge: <strong>Vercel</strong></span>
+              </div>
+            </div>
+            <div class="ring-wrap"><svg width="86" height="86" viewBox="0 0 86 86" aria-label="GEO Score 95"><circle cx="43" cy="43" r="34" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="202.9 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">95</text><text x="43" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">A+</text></svg></div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar"><span>Live AI Crawlers</span><strong>25/25</strong></div>
+            <div class="pillar"><span>/llms.txt Spec</span><strong>20/25</strong></div>
+            <div class="pillar"><span>Structured Data</span><strong>25/25</strong></div>
+            <div class="pillar"><span>Citation &amp; AEO</span><strong>25/25</strong></div>
+          </div>
+
+          <h4>Robots.txt vs Live AI-Bot HTTP Verification Matrix</h4>
+          <table>
+            <thead><tr><th>Bot Identity</th><th>robots.txt</th><th>Live HTTP</th><th>Visible Words vs Chrome</th><th>X-Robots-Tag</th><th>Effective Verdict</th></tr></thead>
+            <tbody><tr><td><strong>GPTBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>568 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>OAI-SearchBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>568 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>ClaudeBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>568 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>PerplexityBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>568 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Google-Extended</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>568 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Googlebot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>568 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr></tbody>
+          </table>
+
+          <h4>Multi-Page AEO Citability &amp; Schema Audit (4 Key Subpages)</h4>
+          <table>
+            <thead><tr><th>Section</th><th>Page</th><th>HTTP</th><th>AEO Score</th><th>Words</th><th>Schema.org Types</th></tr></thead>
+            <tbody><tr><td>Documentation</td><td><a href="https://vercel.com/docs" target="_blank" rel="noopener">Vercel Documentation | Vercel Documentation</a></td><td>200</td><td><strong>86</strong>/100</td><td>1059</td><td>None</td></tr><tr><td>Pricing</td><td><a href="https://vercel.com/enterprise" target="_blank" rel="noopener">Enterprise - Vercel</a></td><td>200</td><td><strong>73</strong>/100</td><td>431</td><td>None</td></tr><tr><td>Product</td><td><a href="https://vercel.com/products/previews" target="_blank" rel="noopener">Vercel&#x27;s toolkit for fueling iteration.</a></td><td>200</td><td><strong>78</strong>/100</td><td>809</td><td>None</td></tr><tr><td>About</td><td><a href="https://vercel.com/about" target="_blank" rel="noopener">About Us - Vercel</a></td><td>200</td><td><strong>54</strong>/100</td><td>533</td><td>ContactPoint, ImageObject, Organization, Person, PostalAddress</td></tr></tbody>
+          </table>
+
+          <h4>Prioritized Remediation Roadmap</h4>
+          <ul class="rec-list"><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#e0f2fe;color:#075985;text-transform:uppercase;">low</span> <span class='cat-lbl'>[llms_txt]</span> Add /llms-full.txt with consolidated plain-Markdown docs for single-shot RAG retrieval.</li></ul>
+
+          <h4>Ready-to-Deploy Engineering Fix Pack</h4><details class='fix-box'><summary>Ready-to-Deploy /llms.txt (Generated from Real Crawled Pages)</summary><pre># Vercel
+
+&gt; The autonomous stack for every app and agent.
+
+## Core Pages
+- [Homepage](https://vercel.com/): The autonomous stack for every app and agent.
+
+## Documentation
+- [Vercel Documentation | Vercel Documentation](https://vercel.com/docs): Find guides and reference documentation for building, deploying, and managing applications with Vercel, including the CLI, SDKs, and APIs.
+
+## Pricing
+- [Enterprise - Vercel](https://vercel.com/enterprise): Build, deploy, and govern enterprise apps and agents with centralized identity, security, observability, and spend controls on Vercel.
+
+## Product
+- [Vercel&#x27;s toolkit for fueling iteration.](https://vercel.com/products/previews): Vercel&#x27;s DX Platform gives your team everything to develop, preview, and ship the best web experiences to the world.
+
+## About
+- [About Us - Vercel](https://vercel.com/about): At Vercel, our mission is to enable developers to build and publish wonderful, high-performant apps and websites. Learn more about Vercel here.
+
+## Machine-Readable Indexes
+- [XML Sitemap](https://vercel.com/crawled-sitemap.xml): Complete crawlable URL index.
+</pre></details><details class='fix-box'><summary>Recommended /robots.txt AI Crawler Patch</summary><pre># Recommended AI Search Crawler Rules (add to /robots.txt)
+# Explicitly enables AI search &amp; citation crawlers while shielding private paths.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+Sitemap: https://vercel.com/crawled-sitemap.xml
+</pre></details><details class='fix-box'><summary>Validated Schema.org JSON-LD @graph</summary><pre>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://vercel.com/#organization&quot;,
+      &quot;name&quot;: &quot;Vercel&quot;,
+      &quot;url&quot;: &quot;https://vercel.com/&quot;,
+      &quot;description&quot;: &quot;The autonomous stack for every app and agent.&quot;,
+      &quot;logo&quot;: &quot;https://lishhsx6kmthaacj.public.blob.vercel-storage.com/og-home-not-x.png&quot;,
+      &quot;sameAs&quot;: [
+        &quot;https://github.com/vercel&quot;,
+        &quot;https://x.com/vercel&quot;,
+        &quot;https://linkedin.com/company/vercel&quot;,
+        &quot;https://youtube.com/@VercelHQ&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://vercel.com/#website&quot;,
+      &quot;name&quot;: &quot;Vercel&quot;,
+      &quot;url&quot;: &quot;https://vercel.com/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://vercel.com/#organization&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;FAQPage&quot;,
+      &quot;mainEntity&quot;: [
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Products&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Agent Stack AI SDK AI Gateway Sandbox Passport Connect eve Core Platform Build and deploy Vercel CI Fluid Compute Content Delivery Observability Workflows Security Tools Next.js Vercel Agent Vercel Plugin Open Source Domains \u2197 v0 \u2197&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Resources&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Learn Docs About Blog Changelog Knowledge Base Build AI Apps Web Apps Marketing Sites Platforms Commerce Explore Customers Marketplace Partner Finder AWS Community \u2197&quot;
+          }
+        }
+      ]
+    }
+  ]
+}</pre></details>
+        </section>
+        
+        <section class="site-card">
+          <div class="site-head">
+            <div>
+              <h3>www.hubspot.com <span class="sub-url">https://www.hubspot.com/</span></h3>
+              <div class="meta-strip">
+                <span>Role: <strong>PRIMARY</strong></span>
+                <span>Pages Audited: <strong>5</strong></span>
+                <span>Site AEO Avg: <strong>40.2/100</strong></span>
+                <span>Schema Coverage: <strong>40.0%</strong></span>
+                <span>CSR Risk: <strong>LOW</strong></span>
+                <span>Edge: <strong>Cloudflare</strong></span>
+              </div>
+            </div>
+            <div class="ring-wrap"><svg width="86" height="86" viewBox="0 0 86 86" aria-label="GEO Score 95"><circle cx="43" cy="43" r="34" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="202.9 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">95</text><text x="43" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">A+</text></svg></div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar"><span>Live AI Crawlers</span><strong>25/25</strong></div>
+            <div class="pillar"><span>/llms.txt Spec</span><strong>20/25</strong></div>
+            <div class="pillar"><span>Structured Data</span><strong>25/25</strong></div>
+            <div class="pillar"><span>Citation &amp; AEO</span><strong>25/25</strong></div>
+          </div>
+
+          <h4>Robots.txt vs Live AI-Bot HTTP Verification Matrix</h4>
+          <table>
+            <thead><tr><th>Bot Identity</th><th>robots.txt</th><th>Live HTTP</th><th>Visible Words vs Chrome</th><th>X-Robots-Tag</th><th>Effective Verdict</th></tr></thead>
+            <tbody><tr><td><strong>GPTBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2470 (1.08x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>OAI-SearchBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2470 (1.08x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>ClaudeBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2470 (1.08x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>PerplexityBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2470 (1.08x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Google-Extended</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2294 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Googlebot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2470 (1.08x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr></tbody>
+          </table>
+
+          <h4>Multi-Page AEO Citability &amp; Schema Audit (4 Key Subpages)</h4>
+          <table>
+            <thead><tr><th>Section</th><th>Page</th><th>HTTP</th><th>AEO Score</th><th>Words</th><th>Schema.org Types</th></tr></thead>
+            <tbody><tr><td>Pricing</td><td><a href="https://www.hubspot.com/pricing/marketing" target="_blank" rel="noopener">Pricing | HubSpot</a></td><td>200</td><td><strong>9</strong>/100</td><td>2</td><td>None</td></tr><tr><td>Product</td><td><a href="https://www.hubspot.com/products/crm" target="_blank" rel="noopener">Free CRM Software for Small Businesses | HubSpot</a></td><td>200</td><td><strong>12</strong>/100</td><td>50</td><td>AggregateRating, Brand, DefinedRegion, ImageObject, MediaObject, MerchantReturnPolicy, MonetaryAmount, Offer, OfferShippingDetails, Organization, PostalAddress, Product, PropertyValue, QuantitativeValue, ShippingDeliveryTime, SoftwareApplication, UnitPriceSpecification, VideoObject, WebPage, WebSite</td></tr><tr><td>About</td><td><a href="https://www.hubspot.com/company/contact" target="_blank" rel="noopener">Contact Us | HubSpot</a></td><td>200</td><td><strong>44</strong>/100</td><td>235</td><td>None</td></tr><tr><td>Resources</td><td><a href="https://www.hubspot.com/case-studies" target="_blank" rel="noopener">Case Studies | HubSpot</a></td><td>200</td><td><strong>44</strong>/100</td><td>278</td><td>None</td></tr></tbody>
+          </table>
+
+          <h4>Prioritized Remediation Roadmap</h4>
+          <ul class="rec-list"><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#e0f2fe;color:#075985;text-transform:uppercase;">low</span> <span class='cat-lbl'>[llms_txt]</span> Add /llms-full.txt with consolidated plain-Markdown docs for single-shot RAG retrieval.</li></ul>
+
+          <h4>Ready-to-Deploy Engineering Fix Pack</h4><details class='fix-box'><summary>Ready-to-Deploy /llms.txt (Generated from Real Crawled Pages)</summary><pre># HubSpot
+
+&gt; HubSpot&#x27;s customer platform includes all the marketing, sales, customer service, and CRM software you need to grow your business.
+
+## Core Pages
+- [Homepage](https://www.hubspot.com/): HubSpot&#x27;s customer platform includes all the marketing, sales, customer service, and CRM software you need to grow your business.
+
+## Pricing
+- [Pricing | HubSpot](https://www.hubspot.com/pricing/marketing): HubSpot pricing page
+
+## Product
+- [Free CRM Software for Small Businesses | HubSpot](https://www.hubspot.com/products/crm): Get free CRM software for small businesses to organize your contacts, track deals, and close more sales with built-in AI. No credit card required.
+
+## About
+- [Contact Us | HubSpot](https://www.hubspot.com/company/contact): All of HubSpot&#x27;s marketing, sales, and customer service software on one agentic platform.
+
+## Resources
+- [Case Studies | HubSpot](https://www.hubspot.com/case-studies): Real success stories, Remarkable growth. Learn from the customers who move faster, work smarter, and make customer loyalty look easy.
+
+## Machine-Readable Indexes
+- [XML Sitemap](https://www.hubspot.com/sitemap.xml): Complete crawlable URL index.
+</pre></details><details class='fix-box'><summary>Recommended /robots.txt AI Crawler Patch</summary><pre># Recommended AI Search Crawler Rules (add to /robots.txt)
+# Explicitly enables AI search &amp; citation crawlers while shielding private paths.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+Sitemap: https://www.hubspot.com/sitemap.xml
+</pre></details><details class='fix-box'><summary>Validated Schema.org JSON-LD @graph</summary><pre>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://www.hubspot.com/#organization&quot;,
+      &quot;name&quot;: &quot;HubSpot&quot;,
+      &quot;url&quot;: &quot;https://www.hubspot.com/&quot;,
+      &quot;description&quot;: &quot;HubSpot&#x27;s customer platform includes all the marketing, sales, customer service, and CRM software you need to grow your business.&quot;,
+      &quot;logo&quot;: &quot;https://www.hubspot.com/hubfs/assets/hubspot.com/homepage/hero-backgrounds-2025/HS_Full_Bleed_1.jpg&quot;,
+      &quot;sameAs&quot;: [
+        &quot;https://x.com/HubSpot&quot;,
+        &quot;https://www.linkedin.com/company/hubspot&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://www.hubspot.com/#website&quot;,
+      &quot;name&quot;: &quot;HubSpot&quot;,
+      &quot;url&quot;: &quot;https://www.hubspot.com/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://www.hubspot.com/#organization&quot;
+      }
+    }
+  ]
+}</pre></details>
+        </section>
+        
+        <section class="site-card">
+          <div class="site-head">
+            <div>
+              <h3>www.datadoghq.com <span class="sub-url">https://www.datadoghq.com/</span></h3>
+              <div class="meta-strip">
+                <span>Role: <strong>PRIMARY</strong></span>
+                <span>Pages Audited: <strong>5</strong></span>
+                <span>Site AEO Avg: <strong>73.6/100</strong></span>
+                <span>Schema Coverage: <strong>40.0%</strong></span>
+                <span>CSR Risk: <strong>LOW</strong></span>
+                <span>Edge: <strong>AWS CloudFront</strong></span>
+              </div>
+            </div>
+            <div class="ring-wrap"><svg width="86" height="86" viewBox="0 0 86 86" aria-label="GEO Score 95"><circle cx="43" cy="43" r="34" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="202.9 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">95</text><text x="43" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">A+</text></svg></div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar"><span>Live AI Crawlers</span><strong>25/25</strong></div>
+            <div class="pillar"><span>/llms.txt Spec</span><strong>20/25</strong></div>
+            <div class="pillar"><span>Structured Data</span><strong>25/25</strong></div>
+            <div class="pillar"><span>Citation &amp; AEO</span><strong>25/25</strong></div>
+          </div>
+
+          <h4>Robots.txt vs Live AI-Bot HTTP Verification Matrix</h4>
+          <table>
+            <thead><tr><th>Bot Identity</th><th>robots.txt</th><th>Live HTTP</th><th>Visible Words vs Chrome</th><th>X-Robots-Tag</th><th>Effective Verdict</th></tr></thead>
+            <tbody><tr><td><strong>GPTBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1913 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>OAI-SearchBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1913 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>ClaudeBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1913 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>PerplexityBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1913 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Google-Extended</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1913 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Googlebot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1913 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr></tbody>
+          </table>
+
+          <h4>Multi-Page AEO Citability &amp; Schema Audit (4 Key Subpages)</h4>
+          <table>
+            <thead><tr><th>Section</th><th>Page</th><th>HTTP</th><th>AEO Score</th><th>Words</th><th>Schema.org Types</th></tr></thead>
+            <tbody><tr><td>Pricing</td><td><a href="https://www.datadoghq.com/pricing/" target="_blank" rel="noopener">Pricing | Datadog</a></td><td>200</td><td><strong>74</strong>/100</td><td>1769</td><td>None</td></tr><tr><td>Product</td><td><a href="https://www.datadoghq.com/product/" target="_blank" rel="noopener">Infrastructure &amp; Application Monitoring as a Service | Datadog</a></td><td>200</td><td><strong>82</strong>/100</td><td>2141</td><td>Brand, Product, WebPage</td></tr><tr><td>About</td><td><a href="https://www.datadoghq.com/about/leadership/" target="_blank" rel="noopener">Leadership | Datadog</a></td><td>200</td><td><strong>70</strong>/100</td><td>5846</td><td>None</td></tr><tr><td>Resources</td><td><a href="https://www.datadoghq.com/resources/gartner-magic-quadrant-caifm-2026/" target="_blank" rel="noopener">2026 Gartner® Magic Quadrant™ for Cloud and AI Financial Management Tools | Datadog</a></td><td>200</td><td><strong>60</strong>/100</td><td>1352</td><td>None</td></tr></tbody>
+          </table>
+
+          <h4>Prioritized Remediation Roadmap</h4>
+          <ul class="rec-list"><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#e0f2fe;color:#075985;text-transform:uppercase;">low</span> <span class='cat-lbl'>[llms_txt]</span> Add /llms-full.txt with consolidated plain-Markdown docs for single-shot RAG retrieval.</li></ul>
+
+          <h4>Ready-to-Deploy Engineering Fix Pack</h4><details class='fix-box'><summary>Ready-to-Deploy /llms.txt (Generated from Real Crawled Pages)</summary><pre># Datadog
+
+&gt; See inside any stack, any app, at any scale, anywhere.
+
+## Core Pages
+- [Homepage](https://www.datadoghq.com/): See inside any stack, any app, at any scale, anywhere.
+
+## Pricing
+- [Pricing | Datadog](https://www.datadoghq.com/pricing/): Flexible, transparent pricing designed to scale with your business
+
+## Product
+- [Infrastructure &amp; Application Monitoring as a Service | Datadog](https://www.datadoghq.com/product/): Monitor infrastructure metrics, distributed traces, logs, and more in one unified platform with Datadog.
+
+## About
+- [Leadership | Datadog](https://www.datadoghq.com/about/leadership/): Prior to founding Datadog, Olivier Pomel built data systems for K-12 teachers as a VP, Technology for Wireless Generation, where he grew the development team from a handful of...
+
+## Resources
+- [2026 Gartner® Magic Quadrant™ for Cloud and AI Financial Management Tools | Datadog](https://www.datadoghq.com/resources/gartner-magic-quadrant-caifm-2026/): Find out why Datadog is positioned as a Leader in this Gartner® report. Learn more.
+
+## Machine-Readable Indexes
+- [XML Sitemap](https://www.datadoghq.com/sitemap.xml): Complete crawlable URL index.
+</pre></details><details class='fix-box'><summary>Recommended /robots.txt AI Crawler Patch</summary><pre># Recommended AI Search Crawler Rules (add to /robots.txt)
+# Explicitly enables AI search &amp; citation crawlers while shielding private paths.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+Sitemap: https://www.datadoghq.com/sitemap.xml
+</pre></details><details class='fix-box'><summary>Validated Schema.org JSON-LD @graph</summary><pre>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://www.datadoghq.com/#organization&quot;,
+      &quot;name&quot;: &quot;Datadog&quot;,
+      &quot;url&quot;: &quot;https://www.datadoghq.com/&quot;,
+      &quot;description&quot;: &quot;See inside any stack, any app, at any scale, anywhere.&quot;,
+      &quot;logo&quot;: &quot;https://corp.dd-static.net/img/og/og-image-10-25.png?fit=crop&amp;w=1200&amp;h=630&quot;,
+      &quot;sameAs&quot;: [
+        &quot;https://twitter.com/datadoghq&quot;,
+        &quot;https://www.linkedin.com/company/datadog&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://www.datadoghq.com/#website&quot;,
+      &quot;name&quot;: &quot;Datadog&quot;,
+      &quot;url&quot;: &quot;https://www.datadoghq.com/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://www.datadoghq.com/#organization&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;FAQPage&quot;,
+      &quot;mainEntity&quot;: [
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Infrastructure&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;From overview to deep details,\u00a0fast Learn more&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Log Management&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Analyze and explore your logs for rapid troubleshooting Learn more&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Security&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Outpace AI-powered attacks with unified security and observability Learn more&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;Network Monitoring&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;Analyze network traffic patterns across your cloud environments Learn more&quot;
+          }
+        }
+      ]
+    }
+  ]
+}</pre></details>
+        </section>
+        
+        <section class="site-card">
+          <div class="site-head">
+            <div>
+              <h3>stripe.com <span class="sub-url">https://stripe.com/</span></h3>
+              <div class="meta-strip">
+                <span>Role: <strong>PRIMARY</strong></span>
+                <span>Pages Audited: <strong>5</strong></span>
+                <span>Site AEO Avg: <strong>62.6/100</strong></span>
+                <span>Schema Coverage: <strong>20.0%</strong></span>
+                <span>CSR Risk: <strong>LOW</strong></span>
+                <span>Edge: <strong>nginx</strong></span>
+              </div>
+            </div>
+            <div class="ring-wrap"><svg width="86" height="86" viewBox="0 0 86 86" aria-label="GEO Score 91"><circle cx="43" cy="43" r="34" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="194.4 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">91</text><text x="43" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">A+</text></svg></div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar"><span>Live AI Crawlers</span><strong>25/25</strong></div>
+            <div class="pillar"><span>/llms.txt Spec</span><strong>20/25</strong></div>
+            <div class="pillar"><span>Structured Data</span><strong>24/25</strong></div>
+            <div class="pillar"><span>Citation &amp; AEO</span><strong>22/25</strong></div>
+          </div>
+
+          <h4>Robots.txt vs Live AI-Bot HTTP Verification Matrix</h4>
+          <table>
+            <thead><tr><th>Bot Identity</th><th>robots.txt</th><th>Live HTTP</th><th>Visible Words vs Chrome</th><th>X-Robots-Tag</th><th>Effective Verdict</th></tr></thead>
+            <tbody><tr><td><strong>GPTBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2117 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>OAI-SearchBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2117 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>ClaudeBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2117 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>PerplexityBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2117 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Google-Extended</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2117 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Googlebot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>2117 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr></tbody>
+          </table>
+
+          <h4>Multi-Page AEO Citability &amp; Schema Audit (4 Key Subpages)</h4>
+          <table>
+            <thead><tr><th>Section</th><th>Page</th><th>HTTP</th><th>AEO Score</th><th>Words</th><th>Schema.org Types</th></tr></thead>
+            <tbody><tr><td>Documentation</td><td><a href="https://stripe.com/guides/best-practices-for-launching-and-scaling-platform-payments" target="_blank" rel="noopener">Report: Best practices for launching and scaling platform payments in 2027 | Stripe</a></td><td>200</td><td><strong>20</strong>/100</td><td>302</td><td>None</td></tr><tr><td>Pricing</td><td><a href="https://stripe.com/pricing" target="_blank" rel="noopener">Stripe Pricing &amp; Fees | Simple, Transparent Pricing</a></td><td>200</td><td><strong>73</strong>/100</td><td>389</td><td>None</td></tr><tr><td>Product</td><td><a href="https://stripe.com/products" target="_blank" rel="noopener">Stripe Products and Features | Stripe</a></td><td>200</td><td><strong>84</strong>/100</td><td>469</td><td>None</td></tr><tr><td>About</td><td><a href="https://stripe.com/about" target="_blank" rel="noopener">About Us | Stripe</a></td><td>200</td><td><strong>50</strong>/100</td><td>367</td><td>None</td></tr></tbody>
+          </table>
+
+          <h4>Prioritized Remediation Roadmap</h4>
+          <ul class="rec-list"><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#e0f2fe;color:#075985;text-transform:uppercase;">low</span> <span class='cat-lbl'>[llms_txt]</span> Add /llms-full.txt with consolidated plain-Markdown docs for single-shot RAG retrieval.</li><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#e0f2fe;color:#075985;text-transform:uppercase;">low</span> <span class='cat-lbl'>[citation_content]</span> Use one primary &lt;h1&gt; and structured &lt;h2&gt;/&lt;h3&gt; subsections matching buyer questions.</li></ul>
+
+          <h4>Ready-to-Deploy Engineering Fix Pack</h4><details class='fix-box'><summary>Ready-to-Deploy /llms.txt (Generated from Real Crawled Pages)</summary><pre># Stripe
+
+&gt; Stripe is a financial services platform that helps all types of businesses accept payments, build flexible billing models, and manage money movement.
+
+## Core Pages
+- [Homepage](https://stripe.com/): Stripe is a financial services platform that helps all types of businesses accept payments, build flexible billing models, and manage money movement.
+
+## Documentation
+- [Report: Best practices for launching and scaling platform payments in 2027 | Stripe](https://stripe.com/guides/best-practices-for-launching-and-scaling-platform-payments): How platforms design, build, and grow their payments business
+
+## Pricing
+- [Stripe Pricing &amp; Fees | Simple, Transparent Pricing](https://stripe.com/pricing): View Stripe fees and pricing for every product. Choose pay-as-you-go pricing, subscription plans, or custom pricing for your business.
+
+## Product
+- [Stripe Products and Features | Stripe](https://stripe.com/products): Browse Stripe’s full product catalog to find the products you need, from accepting payments and preventing fraud to automating billing and moving money.
+
+## About
+- [About Us | Stripe](https://stripe.com/about): Stripe is a technology company focused on improving the conditions for economic growth and prosperity.
+
+## Machine-Readable Indexes
+- [XML Sitemap](https://stripe.com/sitemap/sitemap.xml): Complete crawlable URL index.
+</pre></details><details class='fix-box'><summary>Recommended /robots.txt AI Crawler Patch</summary><pre># Recommended AI Search Crawler Rules (add to /robots.txt)
+# Explicitly enables AI search &amp; citation crawlers while shielding private paths.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+Sitemap: https://stripe.com/sitemap/sitemap.xml
+</pre></details><details class='fix-box'><summary>Validated Schema.org JSON-LD @graph</summary><pre>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://stripe.com/#organization&quot;,
+      &quot;name&quot;: &quot;Stripe&quot;,
+      &quot;url&quot;: &quot;https://stripe.com/&quot;,
+      &quot;description&quot;: &quot;Stripe is a financial services platform that helps all types of businesses accept payments, build flexible billing models, and manage money movement.&quot;,
+      &quot;logo&quot;: &quot;https://b.stripecdn.com/mkt-ssr-statics/assets/stripe-c6inukeo.jpg&quot;,
+      &quot;sameAs&quot;: [
+        &quot;https://github.com/stripe&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://stripe.com/#website&quot;,
+      &quot;name&quot;: &quot;Stripe&quot;,
+      &quot;url&quot;: &quot;https://stripe.com/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://stripe.com/#organization&quot;
+      }
+    }
+  ]
+}</pre></details>
+        </section>
+        
+        <section class="site-card">
+          <div class="site-head">
+            <div>
+              <h3>www.shopify.com <span class="sub-url">https://www.shopify.com/</span></h3>
+              <div class="meta-strip">
+                <span>Role: <strong>PRIMARY</strong></span>
+                <span>Pages Audited: <strong>5</strong></span>
+                <span>Site AEO Avg: <strong>70.0/100</strong></span>
+                <span>Schema Coverage: <strong>0.0%</strong></span>
+                <span>CSR Risk: <strong>LOW</strong></span>
+                <span>Edge: <strong>Cloudflare</strong></span>
+              </div>
+            </div>
+            <div class="ring-wrap"><svg width="86" height="86" viewBox="0 0 86 86" aria-label="GEO Score 87"><circle cx="43" cy="43" r="34" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="185.9 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">87</text><text x="43" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#10b981">A</text></svg></div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar"><span>Live AI Crawlers</span><strong>25/25</strong></div>
+            <div class="pillar"><span>/llms.txt Spec</span><strong>25/25</strong></div>
+            <div class="pillar"><span>Structured Data</span><strong>12/25</strong></div>
+            <div class="pillar"><span>Citation &amp; AEO</span><strong>25/25</strong></div>
+          </div>
+
+          <h4>Robots.txt vs Live AI-Bot HTTP Verification Matrix</h4>
+          <table>
+            <thead><tr><th>Bot Identity</th><th>robots.txt</th><th>Live HTTP</th><th>Visible Words vs Chrome</th><th>X-Robots-Tag</th><th>Effective Verdict</th></tr></thead>
+            <tbody><tr><td><strong>GPTBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1082 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>OAI-SearchBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1082 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>ClaudeBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1082 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>PerplexityBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1082 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Google-Extended</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1082 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Googlebot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1082 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr></tbody>
+          </table>
+
+          <h4>Multi-Page AEO Citability &amp; Schema Audit (4 Key Subpages)</h4>
+          <table>
+            <thead><tr><th>Section</th><th>Page</th><th>HTTP</th><th>AEO Score</th><th>Words</th><th>Schema.org Types</th></tr></thead>
+            <tbody><tr><td>Pricing</td><td><a href="https://www.shopify.com/enterprise" target="_blank" rel="noopener">Shopify Enterprise | Commerce Without Compromise - Shopify</a></td><td>200</td><td><strong>68</strong>/100</td><td>907</td><td>None</td></tr><tr><td>Product</td><td><a href="https://www.shopify.com/solutions/b2b" target="_blank" rel="noopener">B2B on Shopify</a></td><td>200</td><td><strong>92</strong>/100</td><td>2144</td><td>None</td></tr><tr><td>Resources</td><td><a href="https://www.shopify.com/blog/what-is-shopify" target="_blank" rel="noopener">What Is Shopify and How Does It Work? (2027) - Shopify</a></td><td>200</td><td><strong>100</strong>/100</td><td>2857</td><td>None</td></tr><tr><td>Pricing</td><td><a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">Shopify Pricing: Find the Right Plan for Your Business - Shopify</a></td><td>200</td><td><strong>2</strong>/100</td><td>10</td><td>None</td></tr></tbody>
+          </table>
+
+          <h4>Prioritized Remediation Roadmap</h4>
+          <ul class="rec-list"><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#fee2e2;color:#991b1b;text-transform:uppercase;">high</span> <span class='cat-lbl'>[structured_data]</span> Embed valid JSON-LD Schema.org markup (ready-to-paste @graph provided in generatedJsonLd).</li></ul>
+
+          <h4>Ready-to-Deploy Engineering Fix Pack</h4><details class='fix-box'><summary>Ready-to-Deploy /llms.txt (Generated from Real Crawled Pages)</summary><pre># Shopify
+
+&gt; Try Shopify free. Build or grow your business fast with AI. Get more than ecommerce software with tools to manage every part of your business.
+
+## Core Pages
+- [Homepage](https://www.shopify.com/): Try Shopify free. Build or grow your business fast with AI. Get more than ecommerce software with tools to manage every part of your business.
+
+## Pricing
+- [Shopify Enterprise | Commerce Without Compromise - Shopify](https://www.shopify.com/enterprise): Shopify is the commerce platform for the world’s boldest brands, with Shopify Plus and Enterprise plans built for unrivaled scale.
+- [Shopify Pricing: Find the Right Plan for Your Business - Shopify](https://www.shopify.com/pricing): Get detailed information on Shopify pricing and features. Find the right plan for you and start your business in seconds.
+
+## Product
+- [B2B on Shopify](https://www.shopify.com/solutions/b2b): Shopify helps manufacturers, wholesalers, and distributors quickly deploy the best self-serve purchasing experience at a surprisingly low cost.
+
+## Resources
+- [What Is Shopify and How Does It Work? (2027) - Shopify](https://www.shopify.com/blog/what-is-shopify): Shopify is a commerce platform for selling online and in person. See what it does, who uses it, what it costs, and how to decide if it fits.
+
+## Machine-Readable Indexes
+- [XML Sitemap](https://www.shopify.com/sitemaps_list.xml): Complete crawlable URL index.
+</pre></details><details class='fix-box'><summary>Recommended /robots.txt AI Crawler Patch</summary><pre># Recommended AI Search Crawler Rules (add to /robots.txt)
+# Explicitly enables AI search &amp; citation crawlers while shielding private paths.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+Sitemap: https://www.shopify.com/sitemaps_list.xml
+</pre></details><details class='fix-box'><summary>Validated Schema.org JSON-LD @graph</summary><pre>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://www.shopify.com/#organization&quot;,
+      &quot;name&quot;: &quot;Shopify&quot;,
+      &quot;url&quot;: &quot;https://www.shopify.com/&quot;,
+      &quot;description&quot;: &quot;Try Shopify free. Build or grow your business fast with AI. Get more than ecommerce software with tools to manage every part of your business.&quot;,
+      &quot;logo&quot;: &quot;https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/d617483c5e5cdd01ae8b4f2571c76f34.png?originalWidth=2400&amp;originalHeight=1260&quot;,
+      &quot;sameAs&quot;: [
+        &quot;https://twitter.com/shopify&quot;,
+        &quot;https://www.linkedin.com/company/shopify&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://www.shopify.com/#website&quot;,
+      &quot;name&quot;: &quot;Shopify&quot;,
+      &quot;url&quot;: &quot;https://www.shopify.com/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://www.shopify.com/#organization&quot;
+      }
+    }
+  ]
+}</pre></details>
+        </section>
+        
+        <section class="site-card">
+          <div class="site-head">
+            <div>
+              <h3>linear.app <span class="sub-url">https://linear.app/</span></h3>
+              <div class="meta-strip">
+                <span>Role: <strong>PRIMARY</strong></span>
+                <span>Pages Audited: <strong>5</strong></span>
+                <span>Site AEO Avg: <strong>68.6/100</strong></span>
+                <span>Schema Coverage: <strong>20.0%</strong></span>
+                <span>CSR Risk: <strong>LOW</strong></span>
+                <span>Edge: <strong>Cloudflare</strong></span>
+              </div>
+            </div>
+            <div class="ring-wrap"><svg width="86" height="86" viewBox="0 0 86 86" aria-label="GEO Score 82"><circle cx="43" cy="43" r="34" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="#3b82f6" stroke-width="8" stroke-dasharray="175.2 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">82</text><text x="43" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#3b82f6">A</text></svg></div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar"><span>Live AI Crawlers</span><strong>25/25</strong></div>
+            <div class="pillar"><span>/llms.txt Spec</span><strong>20/25</strong></div>
+            <div class="pillar"><span>Structured Data</span><strong>12/25</strong></div>
+            <div class="pillar"><span>Citation &amp; AEO</span><strong>25/25</strong></div>
+          </div>
+
+          <h4>Robots.txt vs Live AI-Bot HTTP Verification Matrix</h4>
+          <table>
+            <thead><tr><th>Bot Identity</th><th>robots.txt</th><th>Live HTTP</th><th>Visible Words vs Chrome</th><th>X-Robots-Tag</th><th>Effective Verdict</th></tr></thead>
+            <tbody><tr><td><strong>GPTBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>772 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>OAI-SearchBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>772 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>ClaudeBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>772 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>PerplexityBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>772 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Google-Extended</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>772 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Googlebot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>772 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr></tbody>
+          </table>
+
+          <h4>Multi-Page AEO Citability &amp; Schema Audit (4 Key Subpages)</h4>
+          <table>
+            <thead><tr><th>Section</th><th>Page</th><th>HTTP</th><th>AEO Score</th><th>Words</th><th>Schema.org Types</th></tr></thead>
+            <tbody><tr><td>Documentation</td><td><a href="https://linear.app/docs" target="_blank" rel="noopener">https://linear.app/docs</a></td><td>200</td><td><strong>63</strong>/100</td><td>236</td><td>None</td></tr><tr><td>Pricing</td><td><a href="https://linear.app/pricing" target="_blank" rel="noopener">Pricing – Linear</a></td><td>200</td><td><strong>47</strong>/100</td><td>241</td><td>Offer, SoftwareApplication, UnitPriceSpecification, WebPage</td></tr><tr><td>Product</td><td><a href="https://linear.app/download" target="_blank" rel="noopener">https://linear.app/download</a></td><td>200</td><td><strong>63</strong>/100</td><td>127</td><td>None</td></tr><tr><td>About</td><td><a href="https://linear.app/about" target="_blank" rel="noopener">About – Linear</a></td><td>200</td><td><strong>86</strong>/100</td><td>810</td><td>None</td></tr></tbody>
+          </table>
+
+          <h4>Prioritized Remediation Roadmap</h4>
+          <ul class="rec-list"><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#fee2e2;color:#991b1b;text-transform:uppercase;">high</span> <span class='cat-lbl'>[structured_data]</span> Embed valid JSON-LD Schema.org markup (ready-to-paste @graph provided in generatedJsonLd).</li><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#e0f2fe;color:#075985;text-transform:uppercase;">low</span> <span class='cat-lbl'>[llms_txt]</span> Add /llms-full.txt with consolidated plain-Markdown docs for single-shot RAG retrieval.</li></ul>
+
+          <h4>Ready-to-Deploy Engineering Fix Pack</h4><details class='fix-box'><summary>Ready-to-Deploy /llms.txt (Generated from Real Crawled Pages)</summary><pre># Linear – Plan, build, and review software
+
+&gt; Linear is the product development system for teams and agents. Bring customers, plans, code, and reviews together in one purpose-built system.
+
+## Core Pages
+- [Homepage](https://linear.app/): Linear is the product development system for teams and agents. Bring customers, plans, code, and reviews together in one purpose-built system.
+
+## Documentation
+- [Documentation](https://linear.app/docs): Get an overview of Linear’s features, integrations, and how to use them.
+
+## Pricing
+- [Pricing – Linear](https://linear.app/pricing): Use Linear for free with your whole team. Upgrade to enable unlimited issues, enhanced security controls, and additional features.
+
+## Product
+- [Product](https://linear.app/download): Available for macOS, Windows, iOS, and Android.
+
+## About
+- [About – Linear](https://linear.app/about): We’re bringing magic back to software.
+
+## Machine-Readable Indexes
+- [XML Sitemap](https://linear.app/sitemap.xml): Complete crawlable URL index.
+</pre></details><details class='fix-box'><summary>Recommended /robots.txt AI Crawler Patch</summary><pre># Recommended AI Search Crawler Rules (add to /robots.txt)
+# Explicitly enables AI search &amp; citation crawlers while shielding private paths.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+Sitemap: https://linear.app/sitemap.xml
+</pre></details><details class='fix-box'><summary>Validated Schema.org JSON-LD @graph</summary><pre>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://linear.app/#organization&quot;,
+      &quot;name&quot;: &quot;Linear \u2013 Plan, build, and review software&quot;,
+      &quot;url&quot;: &quot;https://linear.app/&quot;,
+      &quot;description&quot;: &quot;Linear is the product development system for teams and agents. Bring customers, plans, code, and reviews together in one purpose-built system.&quot;,
+      &quot;logo&quot;: &quot;https://linear.app/api/og/main?title=Linear&amp;v=4&quot;,
+      &quot;sameAs&quot;: [
+        &quot;https://x.com/linear&quot;,
+        &quot;https://github.com/linear&quot;,
+        &quot;https://www.youtube.com/@linear&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://linear.app/#website&quot;,
+      &quot;name&quot;: &quot;Linear \u2013 Plan, build, and review software&quot;,
+      &quot;url&quot;: &quot;https://linear.app/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://linear.app/#organization&quot;
+      }
+    }
+  ]
+}</pre></details>
+        </section>
+        
+        <section class="site-card">
+          <div class="site-head">
+            <div>
+              <h3>python.org <span class="sub-url">https://www.python.org/</span></h3>
+              <div class="meta-strip">
+                <span>Role: <strong>PRIMARY</strong></span>
+                <span>Pages Audited: <strong>5</strong></span>
+                <span>Site AEO Avg: <strong>72.4/100</strong></span>
+                <span>Schema Coverage: <strong>100.0%</strong></span>
+                <span>CSR Risk: <strong>LOW</strong></span>
+                <span>Edge: <strong>Fastly</strong></span>
+              </div>
+            </div>
+            <div class="ring-wrap"><svg width="86" height="86" viewBox="0 0 86 86" aria-label="GEO Score 59"><circle cx="43" cy="43" r="34" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="#f59e0b" stroke-width="8" stroke-dasharray="126.0 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">59</text><text x="43" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#f59e0b">C</text></svg></div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar"><span>Live AI Crawlers</span><strong>25/25</strong></div>
+            <div class="pillar"><span>/llms.txt Spec</span><strong>0/25</strong></div>
+            <div class="pillar"><span>Structured Data</span><strong>12/25</strong></div>
+            <div class="pillar"><span>Citation &amp; AEO</span><strong>22/25</strong></div>
+          </div>
+
+          <h4>Robots.txt vs Live AI-Bot HTTP Verification Matrix</h4>
+          <table>
+            <thead><tr><th>Bot Identity</th><th>robots.txt</th><th>Live HTTP</th><th>Visible Words vs Chrome</th><th>X-Robots-Tag</th><th>Effective Verdict</th></tr></thead>
+            <tbody><tr><td><strong>GPTBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1026 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>OAI-SearchBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1026 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>ClaudeBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1026 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>PerplexityBot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1026 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Google-Extended</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1026 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr><tr><td><strong>Googlebot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>1026 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr></tbody>
+          </table>
+
+          <h4>Multi-Page AEO Citability &amp; Schema Audit (4 Key Subpages)</h4>
+          <table>
+            <thead><tr><th>Section</th><th>Page</th><th>HTTP</th><th>AEO Score</th><th>Words</th><th>Schema.org Types</th></tr></thead>
+            <tbody><tr><td>Product</td><td><a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Download Python | Python.org</a></td><td>200</td><td><strong>76</strong>/100</td><td>3966</td><td>SearchAction, WebSite</td></tr><tr><td>About</td><td><a href="https://www.python.org/about/" target="_blank" rel="noopener">About Python™ | Python.org</a></td><td>200</td><td><strong>82</strong>/100</td><td>704</td><td>SearchAction, WebSite</td></tr><tr><td>Support</td><td><a href="https://www.python.org/community/" target="_blank" rel="noopener">Our Community | Python.org</a></td><td>200</td><td><strong>74</strong>/100</td><td>613</td><td>SearchAction, WebSite</td></tr><tr><td>Product</td><td><a href="https://www.python.org/downloads/source/" target="_blank" rel="noopener">Python Source Releases | Python.org</a></td><td>200</td><td><strong>54</strong>/100</td><td>5559</td><td>SearchAction, WebSite</td></tr></tbody>
+          </table>
+
+          <h4>Prioritized Remediation Roadmap</h4>
+          <ul class="rec-list"><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#fee2e2;color:#991b1b;text-transform:uppercase;">high</span> <span class='cat-lbl'>[llms_txt]</span> Deploy /llms.txt at the domain root so AI agents index pricing, docs, and core pages (ready-to-deploy file provided in generatedLlmsTxt).</li><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;text-transform:uppercase;">medium</span> <span class='cat-lbl'>[structured_data]</span> Complete 1 missing required Schema.org property(s) (WebSite.name).</li><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;text-transform:uppercase;">medium</span> <span class='cat-lbl'>[structured_data]</span> Expose a valid XML /sitemap.xml and declare it inside /robots.txt.</li><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#e0f2fe;color:#075985;text-transform:uppercase;">low</span> <span class='cat-lbl'>[structured_data]</span> Add a self-referencing &lt;link rel=&#x27;canonical&#x27;&gt; tag.</li><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#e0f2fe;color:#075985;text-transform:uppercase;">low</span> <span class='cat-lbl'>[citation_content]</span> Use one primary &lt;h1&gt; and structured &lt;h2&gt;/&lt;h3&gt; subsections matching buyer questions.</li></ul>
+
+          <h4>Ready-to-Deploy Engineering Fix Pack</h4><details class='fix-box'><summary>Ready-to-Deploy /llms.txt (Generated from Real Crawled Pages)</summary><pre># Python.org
+
+&gt; The official home of the Python Programming Language
+
+## Core Pages
+- [Homepage](https://www.python.org/): The official home of the Python Programming Language
+
+## Product
+- [Download Python | Python.org](https://www.python.org/downloads/): Or get the standalone installer for Python 3.15.3
+- [Python Source Releases | Python.org](https://www.python.org/downloads/source/): Python Source Releases
+
+## About
+- [About Python™ | Python.org](https://www.python.org/about/): These are some of the reasons people who use Python would rather not use anything else.
+
+## Support
+- [Our Community | Python.org](https://www.python.org/community/): Great software is supported by great people, and Python is no exception. Our user base is enthusiastic and dedicated to spreading use of the language far and wide. Our community...
+</pre></details><details class='fix-box'><summary>Recommended /robots.txt AI Crawler Patch</summary><pre># Recommended AI Search Crawler Rules (add to /robots.txt)
+# Explicitly enables AI search &amp; citation crawlers while shielding private paths.
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+Sitemap: https://python.org/sitemap.xml
+</pre></details><details class='fix-box'><summary>Validated Schema.org JSON-LD @graph</summary><pre>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://www.python.org/#organization&quot;,
+      &quot;name&quot;: &quot;Python.org&quot;,
+      &quot;url&quot;: &quot;https://www.python.org/&quot;,
+      &quot;description&quot;: &quot;The official home of the Python Programming Language&quot;,
+      &quot;logo&quot;: &quot;https://www.python.org/static/opengraph-icon-200x200.png&quot;,
+      &quot;sameAs&quot;: [
+        &quot;https://www.linkedin.com/company/python-software-foundation/&quot;,
+        &quot;https://twitter.com/ThePSF&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://www.python.org/#website&quot;,
+      &quot;name&quot;: &quot;Python.org&quot;,
+      &quot;url&quot;: &quot;https://www.python.org/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://www.python.org/#organization&quot;
+      }
+    }
+  ]
+}</pre></details>
+        </section>
+        
+        <section class="site-card">
+          <div class="site-head">
+            <div>
+              <h3>www.figma.com <span class="sub-url">https://www.figma.com/</span></h3>
+              <div class="meta-strip">
+                <span>Role: <strong>PRIMARY</strong></span>
+                <span>Pages Audited: <strong>5</strong></span>
+                <span>Site AEO Avg: <strong>75.4/100</strong></span>
+                <span>Schema Coverage: <strong>20.0%</strong></span>
+                <span>CSR Risk: <strong>LOW</strong></span>
+                <span>Edge: <strong>AWS CloudFront</strong></span>
+              </div>
+            </div>
+            <div class="ring-wrap"><svg width="86" height="86" viewBox="0 0 86 86" aria-label="GEO Score 58"><circle cx="43" cy="43" r="34" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="43" cy="43" r="34" fill="none" stroke="#f59e0b" stroke-width="8" stroke-dasharray="123.9 213.6" stroke-linecap="round" transform="rotate(-90 43 43)"/><text x="43" y="42" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">58</text><text x="43" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="#f59e0b">C</text></svg></div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar"><span>Live AI Crawlers</span><strong>11/25</strong></div>
+            <div class="pillar"><span>/llms.txt Spec</span><strong>0/25</strong></div>
+            <div class="pillar"><span>Structured Data</span><strong>22/25</strong></div>
+            <div class="pillar"><span>Citation &amp; AEO</span><strong>25/25</strong></div>
+          </div>
+
+          <h4>Robots.txt vs Live AI-Bot HTTP Verification Matrix</h4>
+          <table>
+            <thead><tr><th>Bot Identity</th><th>robots.txt</th><th>Live HTTP</th><th>Visible Words vs Chrome</th><th>X-Robots-Tag</th><th>Effective Verdict</th></tr></thead>
+            <tbody><tr><td><strong>GPTBot</strong></td><td><code>blocked</code></td><td>200</td><td>660 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#f3f4f6;color:#374151;white-space:nowrap;">ROBOTS.TXT BLOCK</span></td></tr><tr><td><strong>OAI-SearchBot</strong></td><td><code>blocked</code></td><td>200</td><td>660 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#f3f4f6;color:#374151;white-space:nowrap;">ROBOTS.TXT BLOCK</span></td></tr><tr><td><strong>ClaudeBot</strong></td><td><code>blocked</code></td><td>200</td><td>660 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#f3f4f6;color:#374151;white-space:nowrap;">ROBOTS.TXT BLOCK</span></td></tr><tr><td><strong>PerplexityBot</strong></td><td><code>blocked</code></td><td>200</td><td>660 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#f3f4f6;color:#374151;white-space:nowrap;">ROBOTS.TXT BLOCK</span></td></tr><tr><td><strong>Google-Extended</strong></td><td><code>blocked</code></td><td>200</td><td>660 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#f3f4f6;color:#374151;white-space:nowrap;">ROBOTS.TXT BLOCK</span></td></tr><tr><td><strong>Googlebot</strong></td><td><code>allowed_via_wildcard</code></td><td>200</td><td>660 (1.00x)</td><td>—</td><td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;white-space:nowrap;">VERIFIED 200</span></td></tr></tbody>
+          </table>
+
+          <h4>Multi-Page AEO Citability &amp; Schema Audit (4 Key Subpages)</h4>
+          <table>
+            <thead><tr><th>Section</th><th>Page</th><th>HTTP</th><th>AEO Score</th><th>Words</th><th>Schema.org Types</th></tr></thead>
+            <tbody><tr><td>Documentation</td><td><a href="https://developers.figma.com/" target="_blank" rel="noopener">Figma Developer Docs | Developer Docs</a></td><td>200</td><td><strong>65</strong>/100</td><td>360</td><td>None</td></tr><tr><td>Pricing</td><td><a href="https://www.figma.com/enterprise/" target="_blank" rel="noopener">Figma Enterprise | Building Great Products at Scale</a></td><td>200</td><td><strong>82</strong>/100</td><td>694</td><td>None</td></tr><tr><td>Product</td><td><a href="https://www.figma.com/downloads/" target="_blank" rel="noopener">Figma Downloads | Web Design App for Desktops &amp; Mobile</a></td><td>200</td><td><strong>58</strong>/100</td><td>486</td><td>None</td></tr><tr><td>Resources</td><td><a href="https://www.figma.com/customers/" target="_blank" rel="noopener">Customer Stories | Figma</a></td><td>200</td><td><strong>88</strong>/100</td><td>971</td><td>None</td></tr></tbody>
+          </table>
+
+          <h4>Prioritized Remediation Roadmap</h4>
+          <ul class="rec-list"><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#fee2e2;color:#991b1b;text-transform:uppercase;">high</span> <span class='cat-lbl'>[ai_crawlers]</span> Multiple core AI crawlers are blocked in /robots.txt (Claude-SearchBot, ClaudeBot, GPTBot, Google-Extended, OAI-SearchBot, PerplexityBot), preventing AI search indexing.</li><li><span style="display:inline-block;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#fee2e2;color:#991b1b;text-transform:uppercase;">high</span> <span class='cat-lbl'>[llms_txt]</span> Deploy /llms.txt at the domain root so AI agents index pricing, docs, and core pages (ready-to-deploy file provided in generatedLlmsTxt).</li></ul>
+
+          <h4>Ready-to-Deploy Engineering Fix Pack</h4><details class='fix-box'><summary>Ready-to-Deploy /llms.txt (Generated from Real Crawled Pages)</summary><pre># Figma
+
+&gt; Figma is the canvas where design, code, and AI come together. From first idea to shipped product — go from concept to production with your whole team, in one place.
+
+## Core Pages
+- [Homepage](https://www.figma.com/): Figma is the canvas where design, code, and AI come together. From first idea to shipped product — go from concept to production with your whole team, in one place.
+
+## Documentation
+- [Figma Developer Docs | Developer Docs](https://developers.figma.com/): Figma Developer Documentation
+
+## Pricing
+- [Figma Enterprise | Building Great Products at Scale](https://www.figma.com/enterprise/): Figma Enterprise is a design platform built for scale. Connect everyone in the product development process to go from idea to reality, faster.
+
+## Product
+- [Figma Downloads | Web Design App for Desktops &amp; Mobile](https://www.figma.com/downloads/): Download the Figma web design app on desktop for macOS or Windows, plus the font installer and device preview apps.
+
+## Resources
+- [Customer Stories | Figma](https://www.figma.com/customers/): Join the thousands of teams from around the world that are scaling and powering design with Figma.
+
+## Machine-Readable Indexes
+- [XML Sitemap](https://www.figma.com/sitemap.xml): Complete crawlable URL index.
+</pre></details><details class='fix-box'><summary>Recommended /robots.txt AI Crawler Patch</summary><pre># Recommended AI Search Crawler Rules (add to /robots.txt)
+# Explicitly enables AI search &amp; citation crawlers while shielding private paths.
+User-agent: OAI-SearchBot # currently blocked in robots.txt
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: PerplexityBot # currently blocked in robots.txt
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Claude-SearchBot # currently blocked in robots.txt
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot # currently blocked in robots.txt
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: ClaudeBot # currently blocked in robots.txt
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: Google-Extended # currently blocked in robots.txt
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+Sitemap: https://www.figma.com/sitemap.xml
+</pre></details><details class='fix-box'><summary>Validated Schema.org JSON-LD @graph</summary><pre>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://www.figma.com/#organization&quot;,
+      &quot;name&quot;: &quot;Figma&quot;,
+      &quot;url&quot;: &quot;https://www.figma.com/&quot;,
+      &quot;description&quot;: &quot;Figma is the canvas where design, code, and AI come together. From first idea to shipped product \u2014 go from concept to production with your whole team, in one place.&quot;,
+      &quot;logo&quot;: &quot;https://cdn.sanity.io/images/599r6htc/regionalized/b08d37520f7d5ad8d6562975b5932dd2d9a862bb-1200x630.gif?w=1200&amp;q=70&amp;fit=max&amp;auto=format&quot;,
+      &quot;sameAs&quot;: [
+        &quot;https://x.com/figma&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://www.figma.com/#website&quot;,
+      &quot;name&quot;: &quot;Figma&quot;,
+      &quot;url&quot;: &quot;https://www.figma.com/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://www.figma.com/#organization&quot;
+      }
+    }
+  ]
+}</pre></details>
+        </section>
+        
+  <section class='site-card'><h3>Unreachable / WAF-Blocked Targets ($0.00 Charged)</h3><ul class='rec-list'><li><code>https://www.reddit.com</code> — <strong>WAF_BLOCKED_HTTP_403</strong> ($0.00 charged)</li><li><code>https://www.nytimes.com</code> — <strong>WAF_BLOCKED_HTTP_403</strong> ($0.00 charged)<details class='fix-box'><summary>Generated WAF Allowlist Patch (www.nytimes.com)</summary><pre># Fastly AI Search Crawler Allowlist Rule for www.nytimes.com
+# Detected live HTTP block/challenge on: Googlebot
+# Cloudflare Dashboard -&gt; Security -&gt; WAF -&gt; Custom Rules -&gt; Create Rule -&gt; Action: Skip
+# Recommended: combine with Cloudflare Verified Bot check (`cf.client.bot`) to block spoofed UAs.
+
+(cf.client.bot and ((http.user_agent contains &quot;Googlebot&quot;)))
+
+# Skip components: Managed Rules, Super Bot Fight Mode, Rate Limiting (keep DDoS active).
+</pre></details></li></ul></section>
+
+  <footer>
+    Prepared with deterministic HTTP, robots.txt RFC 9309, Schema.org JSON-LD, and live AI-crawler verification (no LLM hallucination). Valid /llms.txt count: 11/13.
+  </footer>
+</div>
+</body>
+</html>

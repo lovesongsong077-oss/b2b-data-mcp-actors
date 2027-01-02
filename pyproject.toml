@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "b2b-data-mcp"
+version = "2.0.0"
+description = "Standalone, zero-API-key MCP server for B2B domain deliverability & tech-stack audits, GEO/AI-search readiness audits with deployable fix packs, ATS buying-intent job feeds, Shopify catalog price/stock diffs, and US SEC EDGAR Form D startup funding."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+  { name = "lovesongsong077-oss" }
+]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "b2b",
+  "geo",
+  "llms-txt",
+  "seo",
+  "shopify",
+  "ats",
+  "sec-edgar",
+  "form-d",
+  "deliverability",
+  "dmarc",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+  "mcp>=2.0.0,<3.0.0",
+  "httpx>=0.27.0,<1.0.0",
+  "beautifulsoup4>=4.12.0,<5.0.0",
+  "dnspython>=2.6.0,<3.0.0",
+  "pydantic>=2.7.0,<3.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.24.0",
+]
+
+[project.urls]
+Homepage = "https://lovesongsong077-oss.github.io/b2b-data-mcp-actors/"
+Repository = "https://github.com/lovesongsong077-oss/b2b-data-mcp-actors"
+Issues = "https://github.com/lovesongsong077-oss/b2b-data-mcp-actors/issues"
+
+[project.scripts]
+b2b-data-mcp = "b2b_data_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
